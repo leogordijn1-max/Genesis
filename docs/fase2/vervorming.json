@@ -1,0 +1,196 @@
+{
+ "meetlaag": 1,
+ "doorsnijdingen_in_rust": 848,
+ "houdingen": {
+  "slurf": {
+   "volume_heel_pct": 0.014,
+   "volume_deel_pct": 0.6,
+   "rek_p01": 0.77,
+   "rek_p99": 1.67,
+   "rek_max": 1.93,
+   "rek_min": 0.26,
+   "nieuwe_doorsnijdingen": 284,
+   "nieuwe_scherpe_vouwen": 23,
+   "waar": [
+    [
+     287,
+     23,
+     194
+    ],
+    [
+     88,
+     32,
+     284
+    ],
+    [
+     286,
+     29,
+     187
+    ],
+    [
+     297,
+     23,
+     190
+    ],
+    [
+     83,
+     27,
+     286
+    ],
+    [
+     288,
+     -51,
+     174
+    ]
+   ]
+  },
+  "knipperen": {
+   "volume_heel_pct": 0.002,
+   "volume_deel_pct": null,
+   "rek_p01": 0.54,
+   "rek_p99": 1.92,
+   "rek_max": 1.98,
+   "rek_min": 0.35,
+   "nieuwe_doorsnijdingen": 156,
+   "nieuwe_scherpe_vouwen": 10,
+   "waar": [
+    [
+     336,
+     50,
+     100
+    ],
+    [
+     331,
+     51,
+     100
+    ],
+    [
+     327,
+     51,
+     99
+    ],
+    [
+     334,
+     49,
+     100
+    ],
+    [
+     327,
+     -55,
+     96
+    ],
+    [
+     333,
+     -57,
+     98
+    ]
+   ]
+  },
+  "oor": {
+   "volume_heel_pct": 0.01,
+   "volume_deel_pct": null,
+   "rek_p01": 0.6,
+   "rek_p99": 1.18,
+   "rek_max": 1.28,
+   "rek_min": 0.57,
+   "nieuwe_doorsnijdingen": 34,
+   "nieuwe_scherpe_vouwen": 12,
+   "waar": [
+    [
+     392,
+     56,
+     56
+    ],
+    [
+     399,
+     71,
+     111
+    ],
+    [
+     398,
+     72,
+     110
+    ],
+    [
+     396,
+     70,
+     115
+    ],
+    [
+     398,
+     71,
+     111
+    ],
+    [
+     400,
+     -70,
+     105
+    ]
+   ]
+  },
+  "voorpoot": {
+   "volume_heel_pct": 0.25,
+   "volume_deel_pct": 8.28,
+   "rek_p01": 0.33,
+   "rek_p99": 1.76,
+   "rek_max": 1.89,
+   "rek_min": 0.25,
+   "nieuwe_doorsnijdingen": 2,
+   "nieuwe_scherpe_vouwen": 3,
+   "waar": [
+    [
+     483,
+     -41,
+     285
+    ],
+    [
+     483,
+     -41,
+     285
+    ]
+   ]
+  },
+  "achterpoot": {
+   "volume_heel_pct": -1.965,
+   "volume_deel_pct": -44.89,
+   "rek_p01": 0.29,
+   "rek_p99": 1.43,
+   "rek_max": 1.93,
+   "rek_min": 0.17,
+   "nieuwe_doorsnijdingen": 10,
+   "nieuwe_scherpe_vouwen": 3,
+   "waar": [
+    [
+     853,
+     6,
+     208
+    ],
+    [
+     853,
+     5,
+     208
+    ],
+    [
+     853,
+     5,
+     208
+    ],
+    [
+     853,
+     4,
+     210
+    ],
+    [
+     853,
+     4,
+     210
+    ],
+    [
+     692,
+     -18,
+     300
+    ]
+   ]
+  }
+ }
+}

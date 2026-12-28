@@ -1,0 +1,50 @@
+{
+ "basis": {
+  "punten": 8258,
+  "vlakken": 8256
+ },
+ "open_ribben": 0,
+ "meervoudige_ribben": 0,
+ "polen": {
+  "3": 72,
+  "5": 64
+ },
+ "fijnste_laag": {
+  "laag": 3,
+  "vlakken": 528384
+ },
+ "volume_m3": 9.42,
+ "langste_ribbe_mm": 44.3,
+ "laagste_punt_mm": -0.0,
+ "maten_m": {
+  "lengte_huid": 4.55,
+  "hoogte": 3.197
+ },
+ "naden": 797,
+ "groepen": [
+  "deel_slurf",
+  "deel_poot_voor",
+  "deel_zool",
+  "deel_poot_achter",
+  "deel_oor",
+  "deel_ooglid",
+  "deel_kas",
+  "deel_mond",
+  "deel_staart",
+  "holte",
+  "lid_boven.R",
+  "lid_boven.L",
+  "lid_onder.R",
+  "lid_onder.L",
+  "oorschelp.R",
+  "oorschelp.L",
+  "vacht_dichtheid",
+  "vacht_lengte"
+ ],
+ "materialen": [
+  "huid_voorbereid",
+  "slijmvlies_voorbereid",
+  "zool_voorbereid"
+ ],
+ "fouten": []
+}

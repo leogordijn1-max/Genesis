@@ -1,0 +1,12 @@
+{
+ "eilanden": 24,
+ "vulling_pct": 66.3,
+ "overlap_pct": 0.271,
+ "omgeklapt": 0,
+ "rek_p05": 0.84,
+ "rek_p95": 1.33,
+ "rek_max": 11.31,
+ "verhouding_p95": 1.45,
+ "oppervlak_m2": 35.1,
+ "mm_per_pixel_8k": 0.89
+}

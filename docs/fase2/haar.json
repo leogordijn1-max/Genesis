@@ -1,0 +1,44 @@
+{
+ "rust": {
+  "wortel_mediaan_mm": 0.21,
+  "wortel_p99_mm": 3.76,
+  "wortel_max_mm": 17.5,
+  "bewogen_haren": 0,
+  "grootste_verplaatsing_m": 0.0
+ },
+ "slurf": {
+  "wortel_mediaan_mm": 0.21,
+  "wortel_p99_mm": 3.69,
+  "wortel_max_mm": 18.1,
+  "bewogen_haren": 415,
+  "grootste_verplaatsing_m": 2.02
+ },
+ "knipperen": {
+  "wortel_mediaan_mm": 0.21,
+  "wortel_p99_mm": 3.76,
+  "wortel_max_mm": 17.5,
+  "bewogen_haren": 0,
+  "grootste_verplaatsing_m": 0.0
+ },
+ "oor": {
+  "wortel_mediaan_mm": 0.21,
+  "wortel_p99_mm": 3.76,
+  "wortel_max_mm": 17.5,
+  "bewogen_haren": 54,
+  "grootste_verplaatsing_m": 0.09
+ },
+ "voorpoot": {
+  "wortel_mediaan_mm": 0.22,
+  "wortel_p99_mm": 3.83,
+  "wortel_max_mm": 17.5,
+  "bewogen_haren": 695,
+  "grootste_verplaatsing_m": 0.89
+ },
+ "achterpoot": {
+  "wortel_mediaan_mm": 0.22,
+  "wortel_p99_mm": 3.88,
+  "wortel_max_mm": 17.5,
+  "bewogen_haren": 911,
+  "grootste_verplaatsing_m": 0.43
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "lagen": {
+  "laag0": {
+   "vlakken": 8256,
+   "mediaan_mm": 2.04,
+   "p95_mm": 13.18,
+   "p99_mm": 27.09,
+   "grootst_mm": 80.5,
+   "per_streek_p95_mm": {
+    "hersteld": 55.6,
+    "kop": 18.81,
+    "oog": 6.75,
+    "oor": 8.11,
+    "poten": 5.4,
+    "romp": 14.4,
+    "slagtandrand": 11.46,
+    "slurf": 4.04,
+    "staart": 6.31,
+    "voeten": 21.71
+   }
+  },
+  "laag1": {
+   "vlakken": 33024,
+   "mediaan_mm": 0.47,
+   "p95_mm": 3.71,
+   "p99_mm": 8.3,
+   "grootst_mm": 80.5,
+   "per_streek_p95_mm": {
+    "hersteld": 54.31,
+    "kop": 4.83,
+    "oog": 8.32,
+    "oor": 4.84,
+    "poten": 1.87,
+    "romp": 3.23,
+    "slagtandrand": 12.34,
+    "slurf": 2.66,
+    "staart": 1.94,
+    "voeten": 8.69
+   }
+  },
+  "laag2": {
+   "vlakken": 132096,
+   "mediaan_mm": 0.12,
+   "p95_mm": 1.34,
+   "p99_mm": 5.99,
+   "grootst_mm": 80.5,
+   "per_streek_p95_mm": {
+    "hersteld": 53.1,
+    "kop": 1.81,
+    "oog": 8.64,
+    "oor": 1.14,
+    "poten": 0.67,
+    "romp": 0.83,
+    "slagtandrand": 11.67,
+    "slurf": 1.45,
+    "staart": 0.51,
+    "voeten": 7.25
+   }
+  },
+  "laag3": {
+   "vlakken": 528384,
+   "mediaan_mm": 0.03,
+   "p95_mm": 0.45,
+   "p99_mm": 5.39,
+   "grootst_mm": 80.5,
+   "per_streek_p95_mm": {
+    "hersteld": 52.04,
+    "kop": 1.56,
+    "oog": 8.7,
+    "oor": 0.33,
+    "poten": 0.16,
+    "romp": 0.2,
+    "slagtandrand": 11.44,
+    "slurf": 0.77,
+    "staart": 0.18,
+    "voeten": 7.02
+   }
+  }
+ },
+ "multires_fout_mm": 0.0006
+}
