@@ -1,0 +1,74 @@
+{
+ "A": {
+  "slurf": {
+   "bewogen_punten": 170258,
+   "verst_mm": 2036,
+   "patroon_verschoven_mm": 0.0,
+   "uv_verschoven": 0.0,
+   "rek_p01_p50_p99": [
+    0.79,
+    1.0,
+    1.54
+   ]
+  },
+  "oog": {
+   "bewogen_punten": 15833,
+   "verst_mm": 25,
+   "patroon_verschoven_mm": 0.0,
+   "uv_verschoven": 0.0,
+   "rek_p01_p50_p99": [
+    0.66,
+    1.02,
+    1.66
+   ]
+  }
+ },
+ "B": {
+  "slurf": {
+   "bewogen_punten": 170239,
+   "verst_mm": 2036,
+   "patroon_verschoven_mm": 0.0,
+   "uv_verschoven": 0.0,
+   "rek_p01_p50_p99": [
+    0.79,
+    1.0,
+    1.53
+   ]
+  },
+  "oog": {
+   "bewogen_punten": 15833,
+   "verst_mm": 25,
+   "patroon_verschoven_mm": 0.0,
+   "uv_verschoven": 0.0,
+   "rek_p01_p50_p99": [
+    0.66,
+    1.02,
+    1.66
+   ]
+  }
+ },
+ "C": {
+  "slurf": {
+   "bewogen_punten": 170239,
+   "verst_mm": 2036,
+   "patroon_verschoven_mm": 0.0,
+   "uv_verschoven": 0.0,
+   "rek_p01_p50_p99": [
+    0.79,
+    1.0,
+    1.53
+   ]
+  },
+  "oog": {
+   "bewogen_punten": 15833,
+   "verst_mm": 25,
+   "patroon_verschoven_mm": 0.0,
+   "uv_verschoven": 0.0,
+   "rek_p01_p50_p99": [
+    0.66,
+    1.02,
+    1.66
+   ]
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "A": {
+  "slurf": {
+   "seconden": 238.3,
+   "piek_mb": 3162,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0
+  },
+  "oog": {
+   "seconden": 300.2,
+   "piek_mb": 3572,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0
+  },
+  "kop": {
+   "seconden": 181.2,
+   "piek_mb": 1731,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0
+  },
+  "macro": {
+   "seconden": 294.4,
+   "piek_mb": 7866,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0
+  }
+ },
+ "B": {
+  "slurf": {
+   "seconden": 182.7,
+   "piek_mb": 4952,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0
+  },
+  "oog": {
+   "seconden": 220.6,
+   "piek_mb": 5604,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0
+  },
+  "kop": {
+   "seconden": 154.1,
+   "piek_mb": 2730,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0
+  },
+  "macro": {
+   "seconden": 215.4,
+   "piek_mb": 12173,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0
+  }
+ },
+ "C": {
+  "slurf": {
+   "seconden": 383.3,
+   "piek_mb": 5068,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0
+  },
+  "oog": {
+   "seconden": 304.0,
+   "piek_mb": 5744,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0
+  },
+  "kop": {
+   "seconden": 282.9,
+   "piek_mb": 2759,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0
+  }
+ }
+}
