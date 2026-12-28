@@ -36,11 +36,23 @@ De verbinding is optioneel, de vormcheck werkt zonder. Getest met Blender 5.3.1,
 ```
 
 3. Open Blender en ga naar Edit > Preferences. Zet onder System de optie Allow Online Access aan. Zonder die optie start de server van de add-on niet, ook al luistert die alleen op localhost, poort 9876. Zet onder Add-ons MCP en Node Wrangler aan. De server start daarna automatisch met Blender.
-4. Leg het pad naar Blender vast voor de achtergrondtools en start Claude daarna volledig opnieuw.
+4. Voeg de Blender-map toe aan je gebruikers-PATH, zodat de achtergrondtools blender.exe vinden. Bestaande vermeldingen blijven staan en een dubbele vermelding wordt overgeslagen. Herhaal dit als een nieuwe Blender-versie in een andere map komt.
 
 ```powershell
+$map = Split-Path $blender
+$sleutel = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment', $true)
+$oud = [string]$sleutel.GetValue('Path', '', 'DoNotExpandEnvironmentNames')
+if (($oud -split ';').TrimEnd('\') -contains $map) {
+    'Blender staat al in PATH.'
+} else {
+    $sleutel.SetValue('Path', ($oud.TrimEnd(';') + ';' + $map).TrimStart(';'), 'ExpandString')
+    'Blender toegevoegd aan PATH.'
+}
+$sleutel.Close()
 [Environment]::SetEnvironmentVariable('BLENDER_PATH', $blender, 'User')
 ```
+
+De laatste regel legt BLENDER_PATH vast en meldt de wijziging aan Windows. Alleen BLENDER_PATH was in de test met connector 1.0.1 niet genoeg, omdat die variabele de connector niet bereikte. Sluit Claude daarna af via het pictogram in het systeemvak (Quit) en start opnieuw. Het venster sluiten is geen herstart.
 
 5. Controleer met een geopende Blender of Claude de objecten in de scène kan noemen. Bij de melding Cannot connect to Blender at localhost:9876 staat Blender niet open of draait de server niet.
 
