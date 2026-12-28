@@ -1,0 +1,24 @@
+# Eerste project · wolharige mammoet
+
+Eindbeeld voor de proef is één volwassen dier dat door een dunne laag sneeuw stapt. Lage camera, een warm licht langs de haren en een donkere achtergrond achter de slagtanden. Het eerste leerdoel is een herkenbare kale vorm. Start in fase 1.
+
+| Fase | Opdracht | Bewijs om door te gaan |
+|---|---|---|
+| 1 | /creature-anatomy en /vormcheck | Vier kleibeelden, schouder en bekken benoemd, voeten op het gekozen grondvlak |
+| 2 | /organic-sculpting | Voor en na van één schouder, een huidplooi en een slurfbocht |
+| 3 | /retopology en /creature-rigging | Gebogen slurf en geteste steunpoot, zonder openingen of ingeklapte ringen |
+| 4 | /biomechanics | Korte gewichtsverplaatsing met vaste steunvoet |
+| 5 | /skin-materials en /fur-grooming | Close-up van oog en wang, lichtproef van één behaarde schouder |
+| 6 | /environment en /cinematography | Schaduw en afdruk sluiten aan op de voet, slagtanden los van de horizon |
+| 7 | /performance | Proef op eindresolutie met tijdschatting voor één shot |
+
+## Eerste kwartier
+
+1. Open een leeg Blender-bestand. Maak in models/local de eerste versie mammoth-v001.blend. Gebruik meters, Z omhoog en de snuit naar negatieve X.
+2. Zet een zijaanzicht van een skelet en een frontale referentie naast je viewport. Noteer de bron. Markeer grond, schouder, heup, oog en slagtandbasis. Kies de schouderhoogte als meeteenheid.
+3. Maak borstkas, bekken, schoudermassa en kop als vier afzonderlijke bollen. Rek ze per as uit. Bekijk van voren of de schedel tussen de schouders past. Verbeter één verhouding.
+4. Sla op en voer /vormcheck models/local/mammoth-v001.blend uit. Voeg in de volgende versie poten en slurf toe. Bewaar ook het eerste beeld zodat je later ziet welke ingreep werkte.
+
+## Verder dan de mammoet
+
+Kies voor een eigen dier eerst massa, ondergrond en manier van bewegen. Teken een zij- en vooraanzicht met gedeelde grondlijn. Markeer welke poten tegelijk dragen en waar spieren en pezen ruimte nodig hebben. Test een extra ledemaat met losse volumes voordat je aan de huid begint.
