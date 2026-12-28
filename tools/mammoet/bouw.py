@@ -3,55 +3,64 @@
 blender -b --factory-startup --python-exit-code 1 -P tools/mammoet/bouw.py -- UIT.blend [opties]
   --fase 1a|1b      losse volumes met gewrichten, of de organische vorm
   --stand neutraal|referentie
-  --voxel 0.008     maaswijdte in meters (0.02 = snelle proef)
+  --voxel 0.009     maaswijdte in meters (0.02 = snelle proef)
+  --symmetrisch     zonder de kleine asymmetrie, handig voor retopologie
 """
 import argparse, sys, time
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import bpy, numpy as np
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import maten as M, sdf
+import maten as M, sdf, veld
 from vorm import Mammoet
 
 LO, HI = np.array([215., -142., -8.]), np.array([890., 142., 462.])
 B = 8
 
 
-def meet_veld(f, h, werkers=8):
+def rasteras(lo, hi, h, dichtheid):
+    """Rasterlijnen met wisselende afstand: fijn bij kop, slurf en voeten, grover op de flank."""
+    p = [lo]
+    while p[-1] < hi or len(p) % B: p.append(p[-1] + h * dichtheid(p[-1]))
+    return np.array(p)
+
+
+def assen(h, lo, hi):
+    f = lambda q, a, b, v0, v1: v0 + (v1 - v0) * float(sdf.smooth(np.float64(q), a, b))
+    return [rasteras(lo[0], hi[0], h, lambda q: f(q, 405, 450, .66, 1.2)),
+            rasteras(lo[1], hi[1], h, lambda q: f(abs(q), 74, 100, .84, 1.2)),
+            rasteras(lo[2], hi[2], h, lambda q: .84)]
+
+
+def meet_veld(pool, as_):
     """Reken alleen blokken rond het oppervlak uit. De rest krijgt een teken."""
-    nb = np.ceil((HI - LO) / h / B).astype(int); n = nb * B
+    n = np.array([len(a) for a in as_]); nb = n // B
     D = np.empty(n, np.float32)
     idx = np.stack(np.meshgrid(*map(np.arange, nb), indexing="ij"), -1).reshape(-1, 3)
-    mid = LO + (idx * B + (B - 1) / 2) * h
+    blok = [a.reshape(-1, B) for a in as_]; m_, r_ = [b.mean(1) for b in blok], [np.ptp(b, axis=1) / 2 + .8 for b in blok]
+    mid = np.stack([m_[i][idx[:, i]] for i in range(3)], -1)
+    half = np.sqrt(sum(r_[i][idx[:, i]] ** 2 for i in range(3)))
     # sorteer in ruimtelijke pakketten zodat ver gelegen lichaamsdelen overgeslagen worden
-    orde = np.lexsort((idx[:, 1], idx[:, 2] // 6, idx[:, 0] // 4)); idx, mid = idx[orde], mid[orde]
-    pakket = lambda P: f((P[:, 0], P[:, 1], P[:, 2]))
-    with ThreadPoolExecutor(werkers) as ex:
-        c = np.concatenate(list(ex.map(pakket, [mid[i:i + 4096] for i in range(0, len(mid), 4096)])))
-        half = np.sqrt(3) * B * h / 2
-        actief = np.abs(c) < half * 1.25 + 5
-        vol = np.repeat(np.where(c < 0, -5., 5.)[:, None], 1, 1)
-        lok = np.stack(np.meshgrid(*[np.arange(B)] * 3, indexing="ij"), -1).reshape(-1, 3)
-        for (i, j, k), v, a in zip(idx, vol[:, 0], actief):
-            if not a: D[i*B:i*B+B, j*B:j*B+B, k*B:k*B+B] = v
-        A = idx[actief]
+    orde = np.lexsort(((idx % 4) @ [16, 4, 1], idx[:, 1] // 4, idx[:, 2] // 4, idx[:, 0] // 4)); idx, mid, half = idx[orde], mid[orde], half[orde]
+    c = np.concatenate(pool.map(veld.afstand, [mid[i:i + 2048] for i in range(0, len(mid), 2048)], 1))
+    actief = np.abs(c) < half * 1.15 + 1.5
+    vol = np.repeat(np.where(c < 0, -5., 5.)[:, None], 1, 1)
+    lok = np.stack(np.meshgrid(*[np.arange(B)] * 3, indexing="ij"), -1).reshape(-1, 3)
+    for (i, j, k), v, a in zip(idx, vol[:, 0], actief):
+        if not a: D[i*B:i*B+B, j*B:j*B+B, k*B:k*B+B] = v
+    A = idx[actief]
 
-        def doe(blk):
-            P = LO + ((blk[:, None] * B + lok[None]) * h).reshape(-1, 3)
-            w = np.clip(f((P[:, 0], P[:, 1], P[:, 2])), -5, 5).reshape(len(blk), B, B, B)
-            for (i, j, k), q in zip(blk, w): D[i*B:i*B+B, j*B:j*B+B, k*B:k*B+B] = q
-        list(ex.map(doe, [A[i:i + 96] for i in range(0, len(A), 96)]))
+    def punten(blk):
+        I = (blk[:, None] * B + lok[None]).reshape(-1, 3); return np.stack([as_[i][I[:, i]] for i in range(3)], -1)
+    delen = [A[i:i + 48] for i in range(0, len(A), 48)]
+    for blk, w in zip(delen, pool.imap(veld.afstand, map(punten, delen))):
+        for (i, j, k), q in zip(blk, np.clip(w, -5, 5).reshape(len(blk), B, B, B)): D[i*B:i*B+B, j*B:j*B+B, k*B:k*B+B] = q
     return D
 
 
-def normalen(f, P, werkers=8, e=.35):
-    def deel(Q):
-        d = f(tuple(Q.T))
-        return np.stack([f(tuple((Q + e * np.eye(3)[i]).T)) - d for i in range(3)], -1) / e, d
-    orde = np.argsort(P[:, 0] // 30 * 1000 + P[:, 2] // 40 * 10 + (P[:, 1] > 0))
-    with ThreadPoolExecutor(werkers) as ex:
-        r = list(ex.map(deel, [P[orde[i:i + 12000]] for i in range(0, len(P), 12000)]))
+def normalen(pool, P):
+    orde = np.argsort(P[:, 0] // 24 * 1e6 + P[:, 2] // 24 * 1e3 + P[:, 1] // 24)
+    r = pool.map(veld.helling, [P[orde[i:i + 6000]] for i in range(0, len(P), 6000)], 1)
     G, d = np.empty_like(P), np.empty(len(P))
     G[orde], d[orde] = np.concatenate([a for a, _ in r]), np.concatenate([b for _, b in r])
     return G, d
@@ -71,33 +80,45 @@ def grootste_deel(V, F):
     return V[houd], kaart[F[houd[F].all(1)]]
 
 
-def huid(m, h_m, snel=False):
+def huid(m, h_m, snel=False, venster=None, stand="neutraal"):
+    with veld.werkers(stand, m.asym) as pool: return _huid(m, h_m, snel, venster, pool)
+
+
+def _huid(m, h_m, snel, venster, pool):
     import openvdb as vdb
     h = h_m / M.S
-    D = meet_veld(m, h)
+    lo, hi = LO.copy(), HI.copy()
+    if venster: lo[0], hi[0], hi[2], lo[2] = venster[0], venster[1], M.GROND - venster[2], M.GROND - venster[3] if venster[3] < 457 else -8
+    t0 = time.time(); as_ = assen(h, lo, hi); D = meet_veld(pool, as_); t1 = time.time()
+    if venster:                                                   # proefuitsnede: open snijvlakken dichtzetten
+        for s in (0, -1): D[s] = 5; D[:, :, s] = 5
     g = vdb.FloatGrid(5.0); g.copyFromArray(D)
     V, F = g.convertToQuads(0.0)
-    V, F = LO + V.astype(float) * h, F.astype(np.int64)
+    V, F = np.stack([np.interp(V[:, i], np.arange(len(as_[i])), as_[i]) for i in range(3)], -1), F.astype(np.int64)
     V, F = grootste_deel(V, F)
     E = np.unique(np.sort(np.concatenate([F[:, [i, (i + 1) % 4]] for i in range(4)]), 1), axis=0)
-    if snel: return V, F                                       # genoeg voor een silhouetproef
+    if snel: return m.scheef(V), F, None                                       # genoeg voor een silhouetproef
     gr = np.maximum(np.bincount(E.ravel(), minlength=len(V)), 1)[:, None]
 
     def gemiddeld(W):
         s = np.zeros_like(W)
         np.add.at(s, E[:, 0], W[E[:, 1]]); np.add.at(s, E[:, 1], W[E[:, 0]])
         return s / gr
+    t2 = time.time()
     # punten gelijkmatig verdelen en terugleggen op de exacte vorm
-    for _ in range(3):
+    for _ in range(4):
         V = V + .5 * (gemiddeld(V) - V)
-        G, d = normalen(m, V)
+        G, d = normalen(pool, V)
         V = V - (np.clip(d, -1, 1) / np.maximum((G ** 2).sum(1), .25))[:, None] * G
-    G, _ = normalen(m, V)
+    G, d = normalen(pool, V)
+    V = V - (np.clip(d, -1, 1) / np.maximum((G ** 2).sum(1), .25))[:, None] * G
     N = G / np.maximum(np.linalg.norm(G, axis=1), 1e-6)[:, None]
     V = V + N * m.plooien(V)[:, None]
-    V = V + .35 * (gemiddeld(V) - V)
+    V = V + .22 * (gemiddeld(V) - V)
     V[:, 2] = np.maximum(V[:, 2], 0)
-    return V, F
+    print("HUIDTIJD veld %.0f mesh %.0f afwerking %.0f s" % (t1 - t0, t2 - t1, time.time() - t2))
+    zij = V[:, 1]; nagel = np.where(V[:, 2] < 30, m._nagelvlak(V[:, 0], np.abs(zij), V[:, 2], zij), 9) < -.3
+    return m.scheef(V), F, nagel
 
 
 def naar_wereld(V):
@@ -142,14 +163,25 @@ def spiegel(V):
     W = np.array(V, float); W[:, 1] *= -1; return W
 
 
+def oogplek(m, x, py, l):
+    p = np.array([[x, l, M.GROND - py]]); return naar_wereld(m.scheef(p) if m else p)[0].tolist()
+
+
 def slagtanden_ogen(m, col, klei, oogmat):
     pad = sdf.spline([(x, l, M.GROND - y, r, r) for x, y, l, r in M.SLAGTAND], 14)
-    V, F = ringmesh(pad, 48, lambda t, a: 1 + .012 * np.sin(3 * a + 5 * t))   # niet perfect rond
-    for zij, W, G in (("R", V, F), ("L", spiegel(V), [f[::-1] for f in F])):
-        maak("slagtand." + zij, W, G, col, klei)
+    for zij in "RL":
+        links = zij == "L"; q = pad.copy()
+        if links and m and m.asym:                                # linkertand iets korter en verder afgesleten
+            q = q[:int(len(q) * .972)]; q[-4:, 3:] *= np.array([.93, .82, .66, .42])[:, None]
+        n = len(q)
+        # niet perfect rond, zachte lengtegroeven en een licht afgesleten punt
+        V, F = ringmesh(q, 56, lambda t, a: 1 + .014 * np.sin(2 * a + 4 * t) + .007 * np.sin(5 * a + 7 * t + links)
+                        + .006 * np.sin(t * 70 + links) * min(1, 4 * t) - .10 * max(0, (t - .86) / .14) * np.clip(np.cos(a - 2.2), 0, 1))
+        if links: V, F = spiegel(V), [f[::-1] for f in F]
+        maak("slagtand." + zij, m.scheef(V) if m else V, F, col, klei)
     x, py, l, r = M.OOG
     for zij, s in (("R", 1), ("L", -1)):
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=r * M.S, location=M.wereld(x, py, s * l))
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=r * M.S, location=oogplek(m, x, py, s * l))
         o = bpy.context.object; o.name = "oog." + zij; o.data.materials.append(oogmat); o.data.shade_smooth()
         for c in o.users_collection: c.objects.unlink(o)
         col.objects.link(o)
@@ -209,17 +241,16 @@ def fase_1a(klei, bot):
             maak(n + zij, V, F, vol, klei, wereld=False)
     sl = sdf.spline([(x, 0, M.GROND - y, r, q) for x, y, r, q in M.SLURF], 5)
     maak("slurf", *ringmesh(sl, 28), vol, klei)
-    st = sdf.spline([(x, 0, M.GROND - y, r, r) for x, y, r in M.STAART], 4); maak("staart", *ringmesh(st, 20), vol, klei)
+    st = sdf.spline([(x, 0, M.GROND - y, r, q) for x, y, r, q in M.STAART], 4); maak("staart", *ringmesh(st, 20), vol, klei)
     slagtanden_ogen(None, vol, klei, klei)
 
 
 def fase_1b(a, klei, oogmat):
-    m = Mammoet(a.stand); lijf = collectie("MAMMOET"); gew = collectie("GEWRICHTEN")
-    t = time.time(); V, F = huid(m, a.voxel, a.snel)
+    m = Mammoet(a.stand, 0.0 if a.symmetrisch else 1.0); lijf = collectie("MAMMOET"); gew = collectie("GEWRICHTEN")
+    t = time.time(); V, F, nagel = huid(m, a.voxel, a.snel, [float(q) for q in a.venster.split(",")] if a.venster else None, a.stand)
     o = maak("huid", V, F, lijf, klei)
     # nagels als vertexgroep, zodat ze later een eigen materiaal kunnen krijgen
-    laag = np.where(V[:, 2] < 26)[0]; Q = V[laag].copy(); zij = Q[:, 1].copy(); Q[:, 1] = np.abs(Q[:, 1])
-    n = m.nagels(tuple(Q.T), zij); vg = o.vertex_groups.new(name="nagels"); vg.add(laag[n < .9].tolist(), 1.0, "ADD")
+    if nagel is not None: o.vertex_groups.new(name="nagels").add(np.where(nagel)[0].tolist(), 1.0, "ADD")
     slagtanden_ogen(m, lijf, klei, oogmat)
     if a.stand == "neutraal": gewrichten(gew)
     print("HUID %d punten, %d vlakken, %.1f s" % (len(V), len(F), time.time() - t))
@@ -228,6 +259,7 @@ def fase_1b(a, klei, oogmat):
 def main():
     p = argparse.ArgumentParser(); p.add_argument("uit"); p.add_argument("--fase", default="1b", choices=["1a", "1b"])
     p.add_argument("--stand", default="neutraal", choices=list(M.STAND)); p.add_argument("--voxel", type=float, default=.02); p.add_argument("--snel", action="store_true")
+    p.add_argument("--symmetrisch", action="store_true"); p.add_argument("--venster", default="", help="px0,px1,py0,py1: bouw alleen deze uitsnede")
     a = p.parse_args(sys.argv[sys.argv.index("--") + 1:])
     uit = Path(a.uit).resolve()
     if uit.exists(): raise SystemExit("Bestaat al, kies een nieuwe versie: %s" % uit)

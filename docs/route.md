@@ -12,7 +12,7 @@ Eindbeeld voor de proef is één volwassen dier dat door een dunne laag sneeuw s
 | 6 | /environment en /cinematography | Schaduw en afdruk sluiten aan op de voet, slagtanden los van de horizon |
 | 7 | /performance | Proef op eindresolutie met tijdschatting voor één shot |
 
-Het uitgewerkte basismodel van fase 1 staat in [fase1](fase1/README.md), met scripts, vergelijkingen en metingen.
+Het uitgewerkte basismodel van fase 1 staat in [fase1](fase1/README.md), met scripts, vergelijkingen en metingen. De verfijning tot v005 staat in [fase 1.5](fase1.5/README.md).
 
 ## Eerste kwartier
 

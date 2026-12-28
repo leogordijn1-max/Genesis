@@ -28,7 +28,7 @@ for z in "LR":
     vrij = T[T[:, 0] < (278 - 600) * S][::7]; buren = [bvh.find_nearest(p) for p in vrij]
     r["slagtand_%s_door_huid" % z] = int(sum((np.array(p) - np.array(b[0])) @ np.array(b[1]) < 0 for p, b in zip(vrij, buren)))
     r["slagtand_%s_afstand_tot_huid_m" % z] = round(min(b[3] for b in buren), 3)
-fout = [k for k, ok in dict(schoft=abs(r["schoft_m"] - 3.2) < .02, gesloten=open_ == 0 and meer == 0, grond=abs(r["laagste_punt_m"]) < .005,
+fout = [k for k, ok in dict(schoft=abs(r["schoft_m"] - 3.2) < .02, gesloten=open_ == 0 and meer == 0, grond=abs(r["laagste_punt_m"]) < .001,
         voeten=all(v > 20 for k, v in r.items() if "contactpunten" in k), slagtand=min(r["slagtand_L_afstand_tot_huid_m"], r["slagtand_R_afstand_tot_huid_m"]) > .03 and r["slagtand_L_door_huid"] + r["slagtand_R_door_huid"] == 0).items() if not ok]
 r["fouten"] = fout; Path(sys.argv[-1]).write_text(json.dumps(r, indent=2), encoding="utf8"); print("MATEN", json.dumps(r))
 if fout: raise SystemExit("Controle faalt: %s" % fout)

@@ -25,7 +25,7 @@ def carve(a, b, k):
     return smax(a, -b, k)
 
 
-def ver_weg(p, lo, hi, marge=48.0):
+def ver_weg(p, lo, hi, marge=38.0):
     """Ligt dit hele pakket punten te ver van een volume om invloed te hebben? Scheelt veel rekentijd."""
     return any(p[i].min() > hi[i] + marge or p[i].max() < lo[i] - marge for i in range(3))
 
