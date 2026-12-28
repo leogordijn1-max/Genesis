@@ -36,19 +36,24 @@ def eilanden(U, F):
     return np.array([top(i) for i in range(len(F))])
 
 
-def meet(V, F, U, res=2048):
-    """Rek per vlak (grootste en kleinste schaal), omgeklapte vlakken en overlap door inkleuren."""
+def rek(V, F, U):
+    """Rek per vlak: grootste en kleinste schaal, omgeklapte vlakken en oppervlak."""
     a, b, c, d = (V[F[:, i]] for i in range(4)); du, dv = (b + c - a - d) / 2, (c + d - a - b) / 2; ua, ub, uc, ud = (U[:, i] for i in range(4)); tu, tv = (ub + uc - ua - ud) / 2, (uc + ud - ua - ub) / 2
     n = np.cross(du, dv); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]; e = du / np.maximum(np.linalg.norm(du, axis=1), 1e-12)[:, None]; g = np.cross(n, e)
     X = np.stack([np.stack([(du * e).sum(1), (dv * e).sum(1)], -1), np.stack([(du * g).sum(1), (dv * g).sum(1)], -1)], 1); T = np.stack([tu, tv], -1); J = T @ np.linalg.pinv(X); s = np.linalg.svd(J, compute_uv=False)
     det = np.linalg.det(J); vlak = np.linalg.norm(np.cross(du, dv), axis=1); s = s / np.sqrt(np.sum(np.abs(det) * vlak) / vlak.sum()); teken = np.sign(np.median(det))
-    tel = np.zeros((res, res), np.uint8)
+    return s, det * teken < 0, vlak
+
+
+def meet(V, F, U, res=2048):
+    """Rek per vlak, omgeklapte vlakken en overlap door inkleuren."""
+    s, om, vlak = rek(V, F, U); tel = np.zeros((res, res), np.uint8)
     for q in U * res:
         x0, y0 = np.floor(q.min(0)).astype(int).clip(0, res - 1); x1, y1 = np.ceil(q.max(0)).astype(int).clip(1, res); X_, Y_ = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5); goed = np.zeros(X_.shape, bool)
         for t in ((0, 1, 2), (0, 2, 3)):
             A, B, C = q[list(t)]; w = [(Q[0] - P[0]) * (Y_ - P[1]) - (Q[1] - P[1]) * (X_ - P[0]) for P, Q in ((A, B), (B, C), (C, A))]; goed |= ((w[0] > 0) & (w[1] > 0) & (w[2] > 0)) | ((w[0] < 0) & (w[1] < 0) & (w[2] < 0))
         tel[y0:y1, x0:x1] += goed
-    return s, det * teken < 0, tel, vlak
+    return s, om, tel, vlak
 
 
 def slot(o, naam, kleur, ruw, F_masker):

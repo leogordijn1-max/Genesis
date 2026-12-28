@@ -1,0 +1,110 @@
+{
+ "voor": {
+  "slurfpunt": {
+   "overlap": 0,
+   "rek_boven_2": 4,
+   "rek_boven_3": 1,
+   "te_weinig_textuur": 10,
+   "grootste_rek": 3.11
+  },
+  "oogleden": {
+   "overlap": 6,
+   "rek_boven_2": 0,
+   "rek_boven_3": 0,
+   "te_weinig_textuur": 0,
+   "grootste_rek": 1.1
+  },
+  "ooraanzet": {
+   "overlap": 0,
+   "rek_boven_2": 11,
+   "rek_boven_3": 4,
+   "te_weinig_textuur": 16,
+   "grootste_rek": 7.38
+  },
+  "slurf-kas": {
+   "overlap": 9,
+   "rek_boven_2": 20,
+   "rek_boven_3": 7,
+   "te_weinig_textuur": 8,
+   "grootste_rek": 7.3
+  },
+  "staartwortel": {
+   "overlap": 6,
+   "rek_boven_2": 25,
+   "rek_boven_3": 7,
+   "te_weinig_textuur": 67,
+   "grootste_rek": 4.6
+  },
+  "elders": {
+   "overlap": 111,
+   "rek_boven_2": 2,
+   "rek_boven_3": 0,
+   "te_weinig_textuur": 2,
+   "grootste_rek": 2.06
+  },
+  "totaal": {
+   "overlap": 132,
+   "binnen_een_eiland": 132,
+   "overlap_in_holte": 6,
+   "hol_of_omgeklapt": 19,
+   "grootste_rek_huid": 7.38,
+   "grootste_rek_holte": 5.56,
+   "rek_p95_huid": 1.4
+  }
+ },
+ "na": {
+  "slurfpunt": {
+   "overlap": 0,
+   "rek_boven_2": 0,
+   "rek_boven_3": 0,
+   "te_weinig_textuur": 0,
+   "grootste_rek": 1.8
+  },
+  "oogleden": {
+   "overlap": 0,
+   "rek_boven_2": 0,
+   "rek_boven_3": 0,
+   "te_weinig_textuur": 0,
+   "grootste_rek": 1.15
+  },
+  "ooraanzet": {
+   "overlap": 0,
+   "rek_boven_2": 6,
+   "rek_boven_3": 2,
+   "te_weinig_textuur": 9,
+   "grootste_rek": 7.39
+  },
+  "slurf-kas": {
+   "overlap": 9,
+   "rek_boven_2": 20,
+   "rek_boven_3": 7,
+   "te_weinig_textuur": 8,
+   "grootste_rek": 7.31
+  },
+  "staartwortel": {
+   "overlap": 0,
+   "rek_boven_2": 0,
+   "rek_boven_3": 0,
+   "te_weinig_textuur": 0,
+   "grootste_rek": 1.76
+  },
+  "elders": {
+   "overlap": 6,
+   "rek_boven_2": 0,
+   "rek_boven_3": 0,
+   "te_weinig_textuur": 3,
+   "grootste_rek": 1.98
+  },
+  "totaal": {
+   "overlap": 15,
+   "binnen_een_eiland": 15,
+   "overlap_in_holte": 0,
+   "hol_of_omgeklapt": 13,
+   "grootste_rek_huid": 7.39,
+   "grootste_rek_holte": 7.82,
+   "rek_p95_huid": 1.33
+  }
+ },
+ "ongewijzigde_vlakken_pct": 89.2,
+ "toelichting": "voor = v007 na de geometriecorrecties, maar voor de UV-correctie"
+}

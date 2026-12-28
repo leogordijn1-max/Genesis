@@ -1,0 +1,758 @@
+{
+ "v006": {
+  "rust": {
+   "nieuw": {
+    "slurfpunt": {
+     "doorsnijdende_paren": 12981,
+     "vlakken_in_lijf_of_omgeklapt": 1510,
+     "scherpe_vouwen": 1160,
+     "echte_fout": 845,
+     "contact": 531,
+     "verborgen": 819,
+     "diepste_mm": 34.0
+    },
+    "oogleden": {
+     "doorsnijdende_paren": 0,
+     "vlakken_in_lijf_of_omgeklapt": 0,
+     "scherpe_vouwen": 20,
+     "echte_fout": 20,
+     "contact": 0,
+     "verborgen": 0,
+     "diepste_mm": 0.0
+    },
+    "ooraanzet": {
+     "doorsnijdende_paren": 2788,
+     "vlakken_in_lijf_of_omgeklapt": 574,
+     "scherpe_vouwen": 315,
+     "echte_fout": 202,
+     "contact": 288,
+     "verborgen": 269,
+     "diepste_mm": 0.2
+    },
+    "slurf-kas": {
+     "doorsnijdende_paren": 3526,
+     "vlakken_in_lijf_of_omgeklapt": 1632,
+     "scherpe_vouwen": 461,
+     "echte_fout": 403,
+     "contact": 517,
+     "verborgen": 1317,
+     "diepste_mm": 44.9
+    },
+    "staartwortel": {
+     "doorsnijdende_paren": 1972,
+     "vlakken_in_lijf_of_omgeklapt": 366,
+     "scherpe_vouwen": 160,
+     "echte_fout": 123,
+     "contact": 203,
+     "verborgen": 215,
+     "diepste_mm": 184.2
+    },
+    "elders": {
+     "doorsnijdende_paren": 9,
+     "vlakken_in_lijf_of_omgeklapt": 34,
+     "scherpe_vouwen": 0,
+     "echte_fout": 0,
+     "contact": 0,
+     "verborgen": 39,
+     "diepste_mm": 0.0
+    }
+   },
+   "oud": {
+    "slurfpunt": {
+     "paren_laag1": 512,
+     "waarvan_ook_op_laag3": 512,
+     "omgeklapt_oud": 35,
+     "waarvan_echt_mis": 0
+    },
+    "oogleden": {
+     "paren_laag1": 0,
+     "waarvan_ook_op_laag3": 0,
+     "omgeklapt_oud": 0,
+     "waarvan_echt_mis": 0
+    },
+    "ooraanzet": {
+     "paren_laag1": 98,
+     "waarvan_ook_op_laag3": 98,
+     "omgeklapt_oud": 675,
+     "waarvan_echt_mis": 97
+    },
+    "slurf-kas": {
+     "paren_laag1": 190,
+     "waarvan_ook_op_laag3": 190,
+     "omgeklapt_oud": 249,
+     "waarvan_echt_mis": 238
+    },
+    "staartwortel": {
+     "paren_laag1": 48,
+     "waarvan_ook_op_laag3": 48,
+     "omgeklapt_oud": 70,
+     "waarvan_echt_mis": 70
+    },
+    "elders": {
+     "paren_laag1": 0,
+     "waarvan_ook_op_laag3": 0,
+     "omgeklapt_oud": 0,
+     "waarvan_echt_mis": 0
+    }
+   }
+  },
+  "slurf": {
+   "slurfpunt": {
+    "doorsnijdende_paren": 6430,
+    "vlakken_in_lijf_of_omgeklapt": 1565,
+    "scherpe_vouwen": 918,
+    "echte_fout": 619,
+    "contact": 900,
+    "verborgen": 842,
+    "diepste_mm": 22.0
+   },
+   "oogleden": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 20,
+    "echte_fout": 20,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "ooraanzet": {
+    "doorsnijdende_paren": 2967,
+    "vlakken_in_lijf_of_omgeklapt": 776,
+    "scherpe_vouwen": 314,
+    "echte_fout": 242,
+    "contact": 414,
+    "verborgen": 355,
+    "diepste_mm": 58.9
+   },
+   "slurf-kas": {
+    "doorsnijdende_paren": 2025,
+    "vlakken_in_lijf_of_omgeklapt": 2084,
+    "scherpe_vouwen": 504,
+    "echte_fout": 585,
+    "contact": 833,
+    "verborgen": 1313,
+    "diepste_mm": 26.9
+   },
+   "staartwortel": {
+    "doorsnijdende_paren": 1994,
+    "vlakken_in_lijf_of_omgeklapt": 366,
+    "scherpe_vouwen": 160,
+    "echte_fout": 123,
+    "contact": 203,
+    "verborgen": 215,
+    "diepste_mm": 184.4
+   },
+   "elders": {
+    "doorsnijdende_paren": 79,
+    "vlakken_in_lijf_of_omgeklapt": 185,
+    "scherpe_vouwen": 0,
+    "echte_fout": 20,
+    "contact": 62,
+    "verborgen": 151,
+    "diepste_mm": 0.0
+   }
+  },
+  "knipperen": {
+   "slurfpunt": {
+    "doorsnijdende_paren": 12909,
+    "vlakken_in_lijf_of_omgeklapt": 1526,
+    "scherpe_vouwen": 1163,
+    "echte_fout": 846,
+    "contact": 534,
+    "verborgen": 808,
+    "diepste_mm": 34.4
+   },
+   "oogleden": {
+    "doorsnijdende_paren": 657,
+    "vlakken_in_lijf_of_omgeklapt": 2041,
+    "scherpe_vouwen": 119,
+    "echte_fout": 322,
+    "contact": 268,
+    "verborgen": 1754,
+    "diepste_mm": 0.0
+   },
+   "ooraanzet": {
+    "doorsnijdende_paren": 2788,
+    "vlakken_in_lijf_of_omgeklapt": 572,
+    "scherpe_vouwen": 314,
+    "echte_fout": 201,
+    "contact": 289,
+    "verborgen": 269,
+    "diepste_mm": 0.2
+   },
+   "slurf-kas": {
+    "doorsnijdende_paren": 3531,
+    "vlakken_in_lijf_of_omgeklapt": 1627,
+    "scherpe_vouwen": 459,
+    "echte_fout": 403,
+    "contact": 517,
+    "verborgen": 1317,
+    "diepste_mm": 44.9
+   },
+   "staartwortel": {
+    "doorsnijdende_paren": 1994,
+    "vlakken_in_lijf_of_omgeklapt": 366,
+    "scherpe_vouwen": 160,
+    "echte_fout": 123,
+    "contact": 203,
+    "verborgen": 215,
+    "diepste_mm": 184.4
+   },
+   "elders": {
+    "doorsnijdende_paren": 9,
+    "vlakken_in_lijf_of_omgeklapt": 34,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 39,
+    "diepste_mm": 0.0
+   }
+  },
+  "oor": {
+   "slurfpunt": {
+    "doorsnijdende_paren": 12909,
+    "vlakken_in_lijf_of_omgeklapt": 1526,
+    "scherpe_vouwen": 1163,
+    "echte_fout": 846,
+    "contact": 534,
+    "verborgen": 808,
+    "diepste_mm": 34.4
+   },
+   "oogleden": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 20,
+    "echte_fout": 20,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "ooraanzet": {
+    "doorsnijdende_paren": 703,
+    "vlakken_in_lijf_of_omgeklapt": 686,
+    "scherpe_vouwen": 263,
+    "echte_fout": 324,
+    "contact": 363,
+    "verborgen": 184,
+    "diepste_mm": 24.2
+   },
+   "slurf-kas": {
+    "doorsnijdende_paren": 3531,
+    "vlakken_in_lijf_of_omgeklapt": 1627,
+    "scherpe_vouwen": 459,
+    "echte_fout": 403,
+    "contact": 517,
+    "verborgen": 1317,
+    "diepste_mm": 44.9
+   },
+   "staartwortel": {
+    "doorsnijdende_paren": 1994,
+    "vlakken_in_lijf_of_omgeklapt": 366,
+    "scherpe_vouwen": 160,
+    "echte_fout": 123,
+    "contact": 203,
+    "verborgen": 215,
+    "diepste_mm": 184.4
+   },
+   "elders": {
+    "doorsnijdende_paren": 9,
+    "vlakken_in_lijf_of_omgeklapt": 34,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 39,
+    "diepste_mm": 0.0
+   }
+  },
+  "voorpoot": {
+   "slurfpunt": {
+    "doorsnijdende_paren": 12909,
+    "vlakken_in_lijf_of_omgeklapt": 1526,
+    "scherpe_vouwen": 1163,
+    "echte_fout": 846,
+    "contact": 534,
+    "verborgen": 808,
+    "diepste_mm": 34.4
+   },
+   "oogleden": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 20,
+    "echte_fout": 20,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "ooraanzet": {
+    "doorsnijdende_paren": 2788,
+    "vlakken_in_lijf_of_omgeklapt": 572,
+    "scherpe_vouwen": 314,
+    "echte_fout": 194,
+    "contact": 289,
+    "verborgen": 276,
+    "diepste_mm": 0.0
+   },
+   "slurf-kas": {
+    "doorsnijdende_paren": 3531,
+    "vlakken_in_lijf_of_omgeklapt": 1627,
+    "scherpe_vouwen": 459,
+    "echte_fout": 403,
+    "contact": 517,
+    "verborgen": 1317,
+    "diepste_mm": 44.9
+   },
+   "staartwortel": {
+    "doorsnijdende_paren": 1994,
+    "vlakken_in_lijf_of_omgeklapt": 366,
+    "scherpe_vouwen": 160,
+    "echte_fout": 123,
+    "contact": 203,
+    "verborgen": 215,
+    "diepste_mm": 184.4
+   },
+   "elders": {
+    "doorsnijdende_paren": 55,
+    "vlakken_in_lijf_of_omgeklapt": 83,
+    "scherpe_vouwen": 55,
+    "echte_fout": 55,
+    "contact": 18,
+    "verborgen": 44,
+    "diepste_mm": 0.0
+   }
+  },
+  "achterpoot": {
+   "slurfpunt": {
+    "doorsnijdende_paren": 12909,
+    "vlakken_in_lijf_of_omgeklapt": 1526,
+    "scherpe_vouwen": 1163,
+    "echte_fout": 846,
+    "contact": 534,
+    "verborgen": 808,
+    "diepste_mm": 34.4
+   },
+   "oogleden": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 20,
+    "echte_fout": 20,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "ooraanzet": {
+    "doorsnijdende_paren": 2788,
+    "vlakken_in_lijf_of_omgeklapt": 572,
+    "scherpe_vouwen": 314,
+    "echte_fout": 201,
+    "contact": 289,
+    "verborgen": 269,
+    "diepste_mm": 0.2
+   },
+   "slurf-kas": {
+    "doorsnijdende_paren": 3531,
+    "vlakken_in_lijf_of_omgeklapt": 1627,
+    "scherpe_vouwen": 459,
+    "echte_fout": 403,
+    "contact": 517,
+    "verborgen": 1317,
+    "diepste_mm": 44.9
+   },
+   "staartwortel": {
+    "doorsnijdende_paren": 1688,
+    "vlakken_in_lijf_of_omgeklapt": 386,
+    "scherpe_vouwen": 137,
+    "echte_fout": 112,
+    "contact": 225,
+    "verborgen": 197,
+    "diepste_mm": 55.3
+   },
+   "elders": {
+    "doorsnijdende_paren": 43,
+    "vlakken_in_lijf_of_omgeklapt": 138,
+    "scherpe_vouwen": 59,
+    "echte_fout": 33,
+    "contact": 3,
+    "verborgen": 143,
+    "diepste_mm": 0.0
+   }
+  }
+ },
+ "v007": {
+  "rust": {
+   "nieuw": {
+    "slurfpunt": {
+     "doorsnijdende_paren": 14,
+     "vlakken_in_lijf_of_omgeklapt": 11,
+     "scherpe_vouwen": 4,
+     "echte_fout": 7,
+     "contact": 9,
+     "verborgen": 1,
+     "diepste_mm": 0.0
+    },
+    "oogleden": {
+     "doorsnijdende_paren": 0,
+     "vlakken_in_lijf_of_omgeklapt": 0,
+     "scherpe_vouwen": 0,
+     "echte_fout": 0,
+     "contact": 0,
+     "verborgen": 0,
+     "diepste_mm": 0.0
+    },
+    "ooraanzet": {
+     "doorsnijdende_paren": 0,
+     "vlakken_in_lijf_of_omgeklapt": 0,
+     "scherpe_vouwen": 0,
+     "echte_fout": 0,
+     "contact": 0,
+     "verborgen": 0,
+     "diepste_mm": 0.0
+    },
+    "slurf-kas": {
+     "doorsnijdende_paren": 0,
+     "vlakken_in_lijf_of_omgeklapt": 11,
+     "scherpe_vouwen": 32,
+     "echte_fout": 40,
+     "contact": 0,
+     "verborgen": 0,
+     "diepste_mm": 0.0
+    },
+    "staartwortel": {
+     "doorsnijdende_paren": 0,
+     "vlakken_in_lijf_of_omgeklapt": 0,
+     "scherpe_vouwen": 0,
+     "echte_fout": 0,
+     "contact": 0,
+     "verborgen": 0,
+     "diepste_mm": 0.0
+    },
+    "elders": {
+     "doorsnijdende_paren": 9,
+     "vlakken_in_lijf_of_omgeklapt": 34,
+     "scherpe_vouwen": 0,
+     "echte_fout": 0,
+     "contact": 0,
+     "verborgen": 39,
+     "diepste_mm": 0.0
+    }
+   },
+   "oud": {
+    "slurfpunt": {
+     "paren_laag1": 0,
+     "waarvan_ook_op_laag3": 0,
+     "omgeklapt_oud": 35,
+     "waarvan_echt_mis": 0
+    },
+    "oogleden": {
+     "paren_laag1": 0,
+     "waarvan_ook_op_laag3": 0,
+     "omgeklapt_oud": 0,
+     "waarvan_echt_mis": 0
+    },
+    "ooraanzet": {
+     "paren_laag1": 0,
+     "waarvan_ook_op_laag3": 0,
+     "omgeklapt_oud": 860,
+     "waarvan_echt_mis": 0
+    },
+    "slurf-kas": {
+     "paren_laag1": 0,
+     "waarvan_ook_op_laag3": 0,
+     "omgeklapt_oud": 404,
+     "waarvan_echt_mis": 9
+    },
+    "staartwortel": {
+     "paren_laag1": 0,
+     "waarvan_ook_op_laag3": 0,
+     "omgeklapt_oud": 0,
+     "waarvan_echt_mis": 0
+    },
+    "elders": {
+     "paren_laag1": 0,
+     "waarvan_ook_op_laag3": 0,
+     "omgeklapt_oud": 0,
+     "waarvan_echt_mis": 0
+    }
+   }
+  },
+  "slurf": {
+   "slurfpunt": {
+    "doorsnijdende_paren": 2,
+    "vlakken_in_lijf_of_omgeklapt": 4,
+    "scherpe_vouwen": 5,
+    "echte_fout": 5,
+    "contact": 1,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "oogleden": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "ooraanzet": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "slurf-kas": {
+    "doorsnijdende_paren": 134,
+    "vlakken_in_lijf_of_omgeklapt": 293,
+    "scherpe_vouwen": 249,
+    "echte_fout": 247,
+    "contact": 107,
+    "verborgen": 132,
+    "diepste_mm": 15.8
+   },
+   "staartwortel": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "elders": {
+    "doorsnijdende_paren": 9,
+    "vlakken_in_lijf_of_omgeklapt": 34,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 39,
+    "diepste_mm": 0.0
+   }
+  },
+  "knipperen": {
+   "slurfpunt": {
+    "doorsnijdende_paren": 14,
+    "vlakken_in_lijf_of_omgeklapt": 11,
+    "scherpe_vouwen": 4,
+    "echte_fout": 7,
+    "contact": 9,
+    "verborgen": 1,
+    "diepste_mm": 0.0
+   },
+   "oogleden": {
+    "doorsnijdende_paren": 654,
+    "vlakken_in_lijf_of_omgeklapt": 2005,
+    "scherpe_vouwen": 90,
+    "echte_fout": 437,
+    "contact": 192,
+    "verborgen": 1682,
+    "diepste_mm": 0.0
+   },
+   "ooraanzet": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "slurf-kas": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 11,
+    "scherpe_vouwen": 32,
+    "echte_fout": 40,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "staartwortel": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "elders": {
+    "doorsnijdende_paren": 9,
+    "vlakken_in_lijf_of_omgeklapt": 34,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 39,
+    "diepste_mm": 0.0
+   }
+  },
+  "oor": {
+   "slurfpunt": {
+    "doorsnijdende_paren": 14,
+    "vlakken_in_lijf_of_omgeklapt": 11,
+    "scherpe_vouwen": 4,
+    "echte_fout": 7,
+    "contact": 9,
+    "verborgen": 1,
+    "diepste_mm": 0.0
+   },
+   "oogleden": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "ooraanzet": {
+    "doorsnijdende_paren": 47,
+    "vlakken_in_lijf_of_omgeklapt": 98,
+    "scherpe_vouwen": 17,
+    "echte_fout": 27,
+    "contact": 50,
+    "verborgen": 35,
+    "diepste_mm": 0.0
+   },
+   "slurf-kas": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 11,
+    "scherpe_vouwen": 32,
+    "echte_fout": 40,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "staartwortel": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "elders": {
+    "doorsnijdende_paren": 9,
+    "vlakken_in_lijf_of_omgeklapt": 34,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 39,
+    "diepste_mm": 0.0
+   }
+  },
+  "voorpoot": {
+   "slurfpunt": {
+    "doorsnijdende_paren": 14,
+    "vlakken_in_lijf_of_omgeklapt": 11,
+    "scherpe_vouwen": 4,
+    "echte_fout": 7,
+    "contact": 9,
+    "verborgen": 1,
+    "diepste_mm": 0.0
+   },
+   "oogleden": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "ooraanzet": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "slurf-kas": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 11,
+    "scherpe_vouwen": 32,
+    "echte_fout": 40,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "staartwortel": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "elders": {
+    "doorsnijdende_paren": 55,
+    "vlakken_in_lijf_of_omgeklapt": 83,
+    "scherpe_vouwen": 55,
+    "echte_fout": 55,
+    "contact": 18,
+    "verborgen": 44,
+    "diepste_mm": 0.0
+   }
+  },
+  "achterpoot": {
+   "slurfpunt": {
+    "doorsnijdende_paren": 14,
+    "vlakken_in_lijf_of_omgeklapt": 11,
+    "scherpe_vouwen": 4,
+    "echte_fout": 7,
+    "contact": 9,
+    "verborgen": 1,
+    "diepste_mm": 0.0
+   },
+   "oogleden": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "ooraanzet": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "slurf-kas": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 11,
+    "scherpe_vouwen": 32,
+    "echte_fout": 40,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "staartwortel": {
+    "doorsnijdende_paren": 0,
+    "vlakken_in_lijf_of_omgeklapt": 0,
+    "scherpe_vouwen": 0,
+    "echte_fout": 0,
+    "contact": 0,
+    "verborgen": 0,
+    "diepste_mm": 0.0
+   },
+   "elders": {
+    "doorsnijdende_paren": 43,
+    "vlakken_in_lijf_of_omgeklapt": 138,
+    "scherpe_vouwen": 59,
+    "echte_fout": 33,
+    "contact": 3,
+    "verborgen": 143,
+    "diepste_mm": 0.0
+   }
+  }
+ }
+}

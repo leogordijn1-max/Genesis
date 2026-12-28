@@ -1,0 +1,176 @@
+{
+ "meetlaag": 1,
+ "doorsnijdingen_in_rust": 0,
+ "houdingen": {
+  "slurf": {
+   "volume_heel_pct": 0.013,
+   "volume_deel_pct": 0.57,
+   "rek_p01": 0.77,
+   "rek_p99": 1.66,
+   "rek_max": 1.93,
+   "rek_min": 0.54,
+   "nieuwe_doorsnijdingen": 14,
+   "nieuwe_scherpe_vouwen": 19,
+   "waar": [
+    [
+     286,
+     27,
+     188
+    ],
+    [
+     288,
+     25,
+     189
+    ],
+    [
+     288,
+     27,
+     188
+    ],
+    [
+     293,
+     23,
+     188
+    ],
+    [
+     290,
+     -37,
+     188
+    ],
+    [
+     290,
+     -38,
+     187
+    ]
+   ]
+  },
+  "knipperen": {
+   "volume_heel_pct": 0.002,
+   "volume_deel_pct": null,
+   "rek_p01": 0.54,
+   "rek_p99": 1.92,
+   "rek_max": 1.98,
+   "rek_min": 0.35,
+   "nieuwe_doorsnijdingen": 151,
+   "nieuwe_scherpe_vouwen": 10,
+   "waar": [
+    [
+     336,
+     50,
+     100
+    ],
+    [
+     324,
+     49,
+     98
+    ],
+    [
+     327,
+     51,
+     99
+    ],
+    [
+     334,
+     49,
+     100
+    ],
+    [
+     326,
+     -55,
+     96
+    ],
+    [
+     333,
+     -57,
+     98
+    ]
+   ]
+  },
+  "oor": {
+   "volume_heel_pct": 0.018,
+   "volume_deel_pct": null,
+   "rek_p01": 0.56,
+   "rek_p99": 1.27,
+   "rek_max": 1.29,
+   "rek_min": 0.48,
+   "nieuwe_doorsnijdingen": 4,
+   "nieuwe_scherpe_vouwen": 4,
+   "waar": [
+    [
+     396,
+     56,
+     57
+    ],
+    [
+     391,
+     57,
+     57
+    ],
+    [
+     391,
+     57,
+     57
+    ],
+    [
+     391,
+     57,
+     57
+    ]
+   ]
+  },
+  "voorpoot": {
+   "volume_heel_pct": 0.25,
+   "volume_deel_pct": 8.28,
+   "rek_p01": 0.33,
+   "rek_p99": 1.76,
+   "rek_max": 1.89,
+   "rek_min": 0.25,
+   "nieuwe_doorsnijdingen": 2,
+   "nieuwe_scherpe_vouwen": 3,
+   "waar": [
+    [
+     483,
+     -41,
+     285
+    ],
+    [
+     483,
+     -41,
+     285
+    ]
+   ]
+  },
+  "achterpoot": {
+   "volume_heel_pct": -1.965,
+   "volume_deel_pct": -44.9,
+   "rek_p01": 0.29,
+   "rek_p99": 1.43,
+   "rek_max": 1.93,
+   "rek_min": 0.17,
+   "nieuwe_doorsnijdingen": 4,
+   "nieuwe_scherpe_vouwen": 3,
+   "waar": [
+    [
+     692,
+     -18,
+     300
+    ],
+    [
+     692,
+     -18,
+     300
+    ],
+    [
+     698,
+     -17,
+     298
+    ],
+    [
+     698,
+     -17,
+     298
+    ]
+   ]
+  }
+ }
+}
