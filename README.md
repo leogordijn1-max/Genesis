@@ -20,7 +20,31 @@ $run = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 & $blender -b --factory-startup --python-exit-code 1 -P tools/vormcheck.py -- "reviews/test-$run" --test
 ```
 
-Verwacht vier beelden van twee eenvoudige volumes en report.json met versie, aantal meshes, begrenzing in scène-eenheden en tijd per beeld. De proef test installatie en camerastand, geen realistische rendertijd. Getest in Blender 4.3.2 op Linux met de ingebouwde test en een opgeslagen kubus. Windows en de eigen Claude-installatie zijn niet hier getest.
+Verwacht vier beelden van twee eenvoudige volumes en report.json met versie, aantal meshes, begrenzing in scène-eenheden en tijd per beeld. De proef test installatie en camerastand, geen realistische rendertijd. Getest in Blender 4.3.2 op Linux met de ingebouwde test en een opgeslagen kubus, en op 28 december 2026 in Blender 5.3.1 op Windows 11 met de ingebouwde test (exitcode 0, vier beelden bekeken).
+
+## Blender MCP op Windows
+
+De verbinding is optioneel, de vormcheck werkt zonder. Getest met Blender 5.3.1, de Blender-connector 1.0.1 in Claude en de MCP-add-on 1.0.3 van Blender Lab. De add-on vraagt Blender 5.1 of nieuwer.
+
+1. Installeer in Claude de connector Blender van Blender Lab. Gebruik één connector. Het project mcp-for-blender van ahujasid is een andere implementatie, installeer die er niet naast.
+2. Sluit Blender. Voeg in PowerShell de officiële repository toe en installeer de add-on. $blender komt uit de startopdracht hierboven. Online toegang geldt hier alleen voor deze opdrachten.
+
+```powershell
+& $blender --online-mode --command extension repo-add --name "Blender Lab" --url "https://lab.blender.org/" blender_lab
+& $blender --online-mode --command extension sync
+& $blender --online-mode --command extension install blender_lab.mcp
+```
+
+3. Open Blender en ga naar Edit > Preferences. Zet onder System de optie Allow Online Access aan. Zonder die optie start de server van de add-on niet, ook al luistert die alleen op localhost, poort 9876. Zet onder Add-ons MCP en Node Wrangler aan. De server start daarna automatisch met Blender.
+4. Leg het pad naar Blender vast voor de achtergrondtools en start Claude daarna volledig opnieuw.
+
+```powershell
+[Environment]::SetEnvironmentVariable('BLENDER_PATH', $blender, 'User')
+```
+
+5. Controleer met een geopende Blender of Claude de objecten in de scène kan noemen. Bij de melding Cannot connect to Blender at localhost:9876 staat Blender niet open of draait de server niet.
+
+Via deze verbinding kan Claude willekeurige Python-code in Blender uitvoeren. Bewaar je werk eerst en gebruik oplopende versies. Renders via de MCP-tool komen in een tijdelijke map van Blender terecht, ook als je een ander pad opgeeft. Kopieer wat je wilt houden.
 
 ## Je eerste oefening
 
@@ -51,13 +75,29 @@ Of open Claude Code in Genesis en gebruik /vormcheck --test en daarna /vormcheck
 
 ## Rekenbudget
 
-Probeer Solid voor modelwerk, Eevee voor materiaalproeven als de driver het toelaat en Cycles CPU voor de eindcontrole. Begin bij 640 × 360, 16 samples en denoising voor een lichttest. Vergelijk een 100%-uitsnede van de vacht ook zonder denoising. Gebruik 1K-materialen tot een close-up meer vraagt. Dit zijn startwaarden, geen gemeten limieten.
+Gebruik Solid voor modelwerk, Eevee voor materiaalproeven en Cycles CPU voor de eindcontrole. Begin bij 640 × 360, 16 samples en denoising voor een lichttest. Vergelijk een 100%-uitsnede van de vacht ook zonder denoising. Gebruik 1K-materialen tot een close-up meer vraagt. Dit zijn startwaarden, geen gemeten limieten.
+
+### Gemeten op de projectlaptop
+
+Intel Core 7 150U, geïntegreerde Intel Graphics (driver 32.0.101.7079), 32 GB RAM, Windows 11, netstroom, Blender 5.3.1. Eén meting per instelling op 28 december 2026, 640 × 360, vlak proefoppervlak met rechte haren die vrijwel het hele beeld vullen.
+
+| Engine | Haren | Samples | Denoising | Seconden |
+|---|---|---|---|---|
+| Cycles CPU | 0 | 16 | uit | 1,5 |
+| Cycles CPU | 20.000 | 16 | uit | 11,0 |
+| Cycles CPU | 200.000 | 16 | uit | 11,6 |
+| Cycles CPU | 200.000 | 16 | aan | 16,7 |
+| Cycles CPU | 200.000 | 64 | uit | 44,7 |
+| Eevee, eerste render | 200.000 | 16 | n.v.t. | 8,5 |
+| Eevee, tweede render | 200.000 | 16 | n.v.t. | 2,0 |
+
+Cycles vindt op deze laptop geen bruikbare GPU. De handleiding vraagt voor oneAPI een Intel Arc-kaart. Eevee gebruikt de Intel-GPU via Vulkan. Denoising maakte de haren zichtbaar zachter. Begin voor een eindbeeld bij 1920 × 1080 en 128 samples. Omgerekend uit de meting met 64 samples is dat ongeveer 13 minuten per beeld. Dat is een schatting, geen meting. Een haarmateriaal, twee vachtlagen en sneeuw kosten waarschijnlijk meer. Piekgeheugen is niet gemeten.
 
 Test steeds hetzelfde camerastandpunt zonder vacht, met korte vacht en met beide lagen. Noteer versie, tijd, piekgeheugen en wat zichtbaar verbetert. Schat animatietijd met drie representatieve frames op eindresolutie. Tien seconden bij 24 fps is 240 frames. Bij twee minuten per frame kost dat acht uur. Kies eerst één sterk stilstaand beeld.
 
 ## Geselecteerde bronnen
 
-- [Claude Code skills](https://code.claude.com/docs/en/skills) en [Blender MCP](https://github.com/ahujasid/mcp-for-blender). Behoud een werkende verbinding. Controleer welke implementatie je hebt voor je iets installeert. Het lokale script werkt zonder MCP.
+- [Claude Code skills](https://code.claude.com/docs/en/skills) en [Blender MCP van Blender Lab](https://www.blender.org/lab/mcp-server/) met [broncode](https://projects.blender.org/lab/blender_mcp). Behoud een werkende verbinding en volg de installatiestappen hierboven. Het lokale script werkt zonder MCP.
 - [Openbare Blender-skill](https://github.com/promptbyprompt/claude-blender-skill). Interessant voor het inspecteren van renders. De eigen vormcheck is kleiner en laat de maker het modelwerk doen.
 - [Remesh](https://docs.blender.org/manual/en/4.5/sculpt_paint/sculpting/tool_settings/remesh.html), [LoopTools](https://extensions.blender.org/add-ons/looptools/), [Instant Meshes](https://github.com/wjakob/instant-meshes).
 - [Interpolate Hair Curves](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/hair/generation/interpolate_hair_curves.html), [Clump Hair Curves](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/hair/guides/clump_hair_curves.html), [Node Wrangler](https://docs.blender.org/manual/en/5.2/addons/node_wrangler.html). Kies bij afwijkende menu's de handleiding voor je eigen Blender-versie.
