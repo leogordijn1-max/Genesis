@@ -83,3 +83,11 @@ def plant(naam, onder, boven, lg, rijp=.35, doorlaat=.35):
     r = N.maal(N.stap(N.plus(N.ruis(P, .02, 4, ruw=.7), N.maal(l, .22)), .56, .74), rijp); K = N.meng(r, K, (.74, .79, .84)); s = N.knoop("BsdfPrincipled", Base_Color=K, Roughness=.62, Specular_IOR_Level=.3)
     if doorlaat: s = N.knoop("MixShader", i0=doorlaat, i1=s, i2=N.knoop("BsdfTranslucent", Color=K))
     return af(m, N, s, lg)
+
+
+def bergwand(p, lg, naam="bergwand2"):
+    """Bij gebergte.py: het sneeuwdek komt uit de maskers van de kaart. De ruis verschuift alleen de rand, zodat er geen korrel ontstaat."""
+    m, N = nieuw(naam); geo = N.knoop("NewGeometry", None); P = geo.outputs["Position"]; dek, puin, wand = N.attr("dek"), N.attr("puin"), N.attr("wand"); m_ = p.get("maat", 1.)
+    streep = N.r("SUBTRACT", N.ruis(N.rek(N.buig(P, 220. * m_, 120. * m_), (34. * m_, 34. * m_, 260. * m_)), 1., 5, ruw=.6), .5); vlek = N.r("SUBTRACT", N.ruis(P, 95. * m_, 4, ruw=.5), .5); bank = N.ruis(N.rek(N.buig(P, 400. * m_, 120. * m_), (900. * m_, 900. * m_, 30. * m_), (.16, .10, 0)), 1., 4, ruw=.55)
+    K = N.meng(N.stap(bank, .34, .66), p["steen"][0], p["steen"][1]); K = N.meng(N.stap(N.ruis(P, 300. * m_, 4), .45, .7, 0, .6), K, p["steen"][2]); K = N.meng(N.maal(puin, .75), K, p["puin"]); n = bump(N, N.plus(N.maal(bank, .12), N.ruis(N.rek(N.buig(P, 200. * m_, 60. * m_), (45. * m_, 45. * m_, 130. * m_)), 1., 6, ruw=.6)), 26. * m_, .8)
+    f = N.stap(N.plus(dek, N.maal(wand, streep, 1.1), N.maal(vlek, .35), N.maal(N.r("SUBTRACT", bank, .5), wand, .15)), p["grens"] - .09, p["grens"] + .10); s = N.knoop("BsdfPrincipled", Base_Color=K, Roughness=.9, Normal=n, Specular_IOR_Level=.3); w = N.knoop("BsdfPrincipled", Base_Color=(.79, .83, .89, 1), Roughness=.85, Normal=bump(N, N.ruis(P, 60. * m_, 4), 5. * m_, .15)); return af(m, N, N.knoop("MixShader", i0=f, i1=s, i2=w), lg)

@@ -1,0 +1,41 @@
+{
+ "linksvoor": {
+  "zoolpunten": 408,
+  "zweeft_max_mm": 11.5,
+  "sneeuw_boven_zool_mediaan_mm": -0.3,
+  "rand_boven_zool_mm": [
+   91,
+   150
+  ]
+ },
+ "rechtsvoor": {
+  "zoolpunten": 408,
+  "zweeft_max_mm": 9.4,
+  "sneeuw_boven_zool_mediaan_mm": -0.4,
+  "rand_boven_zool_mm": [
+   102,
+   139
+  ]
+ },
+ "linksachter": {
+  "zoolpunten": 422,
+  "zweeft_max_mm": 11.3,
+  "sneeuw_boven_zool_mediaan_mm": -0.4,
+  "rand_boven_zool_mm": [
+   12,
+   135
+  ]
+ },
+ "rechtsachter": {
+  "zoolpunten": 422,
+  "zweeft_max_mm": 12.0,
+  "sneeuw_boven_zool_mediaan_mm": -0.3,
+  "rand_boven_zool_mm": [
+   16,
+   157
+  ]
+ },
+ "slurf": {
+  "kleinste_afstand_tot_sneeuw_mm": 79
+ }
+}

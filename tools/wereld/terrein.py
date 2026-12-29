@@ -38,9 +38,27 @@ class Terrein:
             if m.any(): du, dv = (dx[m] * s.w[0] + dy[m] * s.w[1]) / g, (-dx[m] * s.w[1] + dy[m] * s.w[0]) / g; z[m] += g * (.20 * np.exp(-((du - 1.6) / 1.5) ** 2 - (dv / .8) ** 2) + .13 * np.exp(-((du + 1.25) / .45) ** 2 - (dv / 1.1) ** 2) - .06 * np.exp(-(du / .9) ** 2 - ((np.abs(dv) - 1.15) / .28) ** 2))
         return z
 
+    def kaal(s, x, y, cel=None):
+        """Plekken waar de wind de grond heeft vrijgeblazen, 0 tot 1. Leeg profiel: nergens. Geeft het kale deel en de bredere bult eronder: wind blaast juist verhogingen vrij."""
+        w = np.zeros(np.shape(x))
+        for X, Y, r in s.p.get("kaal", ()): d = np.hypot(x - X, y - Y) / r; m = d < 2.2; w[m] = np.maximum(w[m], np.clip(1.15 - d[m] + .75 * fbm(x[m], y[m], .75 * r, 4, 61) + .30 * fbm(x[m], y[m], .16, 3, 62), 0, 1))
+        return zacht(w, .25, .62), zacht(w, .0, .50)
+
+    def korst(s, x, y, waar):
+        """Gebroken korst: platen van ongeveer een hand groot die elk iets kantelen, met een spleet ertussen."""
+        c = s.p["korst"]["plaat"]; gx, gy = np.floor(x / c), np.floor(y / c); f1 = np.full(len(x), 9.); f2 = f1.copy(); kx, ky = f1.copy(), f1.copy(); los = lambda i, j, q: np.modf(np.abs(np.sin(i * 127.1 + j * 311.7 + q * 74.7) * 43758.5453))[0]
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1): a, b = gx + i, gy + j; px, py = (a + .15 + .7 * los(a, b, 1)) * c, (b + .15 + .7 * los(a, b, 2)) * c; d = np.hypot(x - px, y - py); m = d < f1; f2 = np.where(m, f1, np.minimum(f2, d)); f1 = np.where(m, d, f1); kx, ky = np.where(m, a, kx), np.where(m, b, ky)
+        px, py = (kx + .15 + .7 * los(kx, ky, 1)) * c, (ky + .15 + .7 * los(kx, ky, 2)) * c; weg = los(kx, ky, 5) < .22; k = s.p["korst"]["kantel"]; return waar * (((los(kx, ky, 3) - .5) * (x - px) + (los(kx, ky, 4) - .5) * (y - py)) * 2 * k + (los(kx, ky, 6) - .35) * .010 - np.exp(-((f2 - f1) / .007) ** 2) * .010 - weg * .013)
+
     def alles(s, x, y, cel=None):
         """Eindhoogte en maskers per punt."""
         g = s.bodem(x, y, cel); t = s.sneeuwtop(x, y, cel); z = np.maximum(t, g); ver = np.zeros(z.shape, np.float32); rand = ver.copy()
+        if s.p.get("kaal"):
+            k, breed = s.kaal(x, y); g = g + .85 * breed * np.maximum(t - g, 0); z = np.maximum(t - k * np.maximum(t - g + .015, 0), g)
+            if s.p.get("korst"):
+                w = 4 * k * (1 - k); w = np.maximum(w, .9 * np.max([np.exp(-((np.hypot(x - v["midden"][0], y - v["midden"][1]) - v["straal"].max() - .10) / .13) ** 2) for v in s.voeten], 0) if s.voeten else 0); w = w * zacht(fbm(x, y, .8, 2, 63), -.25, .25); w = w if cel is None else w * (1 - zacht(cel, .02, .05)); m = w > .02
+                if m.any(): z[m] = np.maximum(z[m] + s.korst(x[m], y[m], w[m]), g[m])
         for v in s.voeten: z, a, b = afdruk.druk(x, y, z, g, v, cel); ver = np.maximum(ver * (1 - .5 * b), a); rand = np.maximum(rand * (1 - a), b)
         z = np.maximum(z, g); a, b = s.rivier(x, y); return dict(z=z, sneeuw=np.maximum(z - g, 0).astype(np.float32), verdicht=ver, rand=rand, rivier=(a - b).astype(np.float32), bodem=g)
 
