@@ -23,6 +23,7 @@ Lees CLAUDE.md en docs/genesis/README.md. Lees niet de hele repository: zoek per
 | Bedekking | vacht of een nieuw systeem | alle lagen bekeken bij strijklicht en tegenlicht |
 | Houding en bakken | houding, vacht-bakken | contact met de grond gemeten |
 | Wereld en beeld | wereld, licht, camera | eindbeeld bekeken op volle grootte |
+| Speelbaar, op verzoek | unreal-overdracht, realtime-vacht, groom-haperingen, prestatiemeting | invoertoetsen slagen en het wezen past in het budget van docs/fase7.5b |
 
 Bij een les voert de maker de vormstap zelf uit. Op verzoek schrijf je de vormklasse. Gebruik geen gedownloade modellen. Neem de mammoet niet als basisvorm: neem de werkwijze over, niet de getallen.
 

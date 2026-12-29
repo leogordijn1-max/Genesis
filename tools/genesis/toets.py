@@ -5,6 +5,7 @@ python tools/genesis/toets.py [deel ...]       zonder deel: alles, met drie tege
   modules      losse onderdelen op zelfgemaakte proefgegevens
   mammoet      nieuwe vormbouw, houding, terrein en voetafdrukken tegen de oorspronkelijke code en vastgelegde waarden
   keten        proefvorm: vorm, vacht, bakken, sneeuw; daarna een kleine wereld met render
+  realtime     proefvorm klaarzetten voor Unreal, maten en trappen; het Unreal-deel zelf toetst tools/unreal
   bestanden    lokale modellen: aanwezig, keuring van v014, contact met de grond
 Uitvoer komt in cache/toets. Ontbrekende lokale bestanden geven 'overgeslagen', geen goedkeuring.
 """
@@ -118,6 +119,18 @@ def keten():
 
     p = UIT / "wereld-kaal.png"; p.unlink(missing_ok=True); c, t = draai(T / "wereld/scene.py", p, "--profiel", "proefvlakte", "--camera", "A", "--licht", "ochtend", "--dier", "geen", "--fijn", .04, "--breed", 640, "--samples", 24); eis("kleinste wereldprofiel, zonder rivier, stenen en dier", c == 0 and p.is_file(), t[-700:] if c else next((l for l in t.splitlines() if l.startswith("BEELD")), ""))
 
+def realtime():
+    UIT.mkdir(parents=True, exist_ok=True); w, u = UIT / "unreal-vorm.blend", UIT / "unreal"; [q.unlink() for q in u.glob("*") if q.is_file()]
+    for p in (T / "unreal").glob("*.py"): compile(p.read_text(encoding="utf8"), str(p), "exec")
+    c, t = draai(H / "proefvorm.py", w, "vacht"); eis("proefvorm met vacht", c == 0 and w.is_file(), t[-300:] if c else "")
+    if c: return
+    c, t = draai(T / "unreal/uitvoer.py", u, T / "unreal/profielen/driepoot.json", bestand=w); eis("uitvoer voor Unreal", c == 0 and (u / "overdracht.json").is_file(), t[-500:] if c else "")
+    if c: return
+    f = json.loads((u / "overdracht.json").read_text(encoding="utf8")); h, d = f["huid"], f["delen"]; eis("maten in centimeters", 120 < h["max"][2] < 145 and abs(h["min"][2]) < 1, h["max"]); eis("haren liggen om de huid", all(0 < b - a < 8 for a, b in zip(h["max"], f["haren"]["max"])), f["haren"]["max"])
+    for s in ("kaarten", "plukken", "onder"): n = [d[f"{s}_{i}"]["driehoeken"] for i in range(3)]; eis(f"{s}: elke trap minstens de helft lichter", n[0] >= 2 * n[1] >= 4 * n[2], n)
+    weg = [n for n in ("ijk.fbx", "huid.fbx", "dier.fbx", "dier_onder_2.fbx", "T_kleur.png", "T_normaal.png", "T_ruw.png", "T_haar.png", *[f"vacht_{n}.abc" for n in f["haren"]["dichtheden"]]) if not (u / n).is_file()]; eis("alle bestanden geschreven", not weg, weg or "")
+
+
 def bestanden():
     import genesis
     for soort, haal in (("creatures", genesis.creature), ("werelden", genesis.wereld)):
@@ -128,7 +141,7 @@ def bestanden():
     c, t = draai(H / "keuring.py", UIT / "keur-v014.json", "--wezen", "mammoet", bestand=f); eis("keuring v014 in houding", c == 0, t[-300:] if c else "")
 
 
-DELEN = dict(gegevens=gegevens, modules=modules, mammoet=mammoet, keten=keten, bestanden=bestanden); IN_BLENDER = ("modules", "mammoet")
+DELEN = dict(gegevens=gegevens, modules=modules, mammoet=mammoet, keten=keten, realtime=realtime, bestanden=bestanden); IN_BLENDER = ("modules", "mammoet")
 
 
 def main():

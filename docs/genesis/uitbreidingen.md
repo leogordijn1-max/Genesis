@@ -13,6 +13,7 @@ Deze systemen bestaan niet. De tabel zegt wat elk systeem nodig heeft en wat er 
 | Tentakels en staarten als grijper | `houding.keten`, slurfplooien | zuignappen, contact met voorwerpen | een krul om een cilinder |
 | Fantasie-onderdelen: gloed, kristal, slijm | nodehulp `Net`, wervelveld | stoffen met eigen licht, brekende vormen in huid | een stof per keer op de proefvorm |
 | Rig en beweging | ringen bij gewrichten, vervormtest, houding als gegevens | skelet, gewichten, spierbehoud, looptest | een poot met vaste voet; begin met `/creature-rigging` |
+| Realtime haar in beweging | groom op skelet, hybride met LOD, meting | wind, simulatie, sneeuw op realtime vacht, dichte ondervacht zonder plukjes van dichtbij | driepoot met wind, met en zonder simulatie gemeten |
 | Andere klimaten | terrein, stenen, bergen, licht | gras in blad, bomen, zand, modder, water in beweging, regen | dezelfde steppe in de zomer |
 | Spleetpupil en facetoog | oogbol, vocht, ooglidvorm | andere irisvorm | een oog in close-up |
 

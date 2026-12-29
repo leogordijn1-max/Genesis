@@ -65,3 +65,7 @@ Haarproef met `tools/benchmark.py`: 200.000 haren, 640 × 360, 16 samples, zonde
 | Vaste pc, OptiX | 1,5 |
 
 Bij zo'n kleine proef telt het opstarten zwaar mee, dus de videokaart wint in een groot beeld meer. Metingen van echte beelden staan in [fase 6B](fase6b/README.md).
+
+## Realtime in Unreal
+
+Vaste pc, Unreal 5.9.0, native 1080p, wandeling langs 50 behaarde proefwezens in een leeg level: 111 fps stilstaand, 77 fps bewegend. Leeg level: 280 fps. Zie [fase 7.5B](fase7.5b/README.md) voor de voorwaarden en wat niet bewezen is. De laptop is niet gemeten.

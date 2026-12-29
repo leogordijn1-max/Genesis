@@ -22,6 +22,7 @@ Geen losse Python? Die van Blender werkt ook: `C:\Program Files\Blender Foundati
 | Hoeveel tijd kost iets | [efficientie.md](efficientie.md) |
 | Wat staat niet in Git | [bestanden.md](bestanden.md) |
 | Wat is er getest in fase 7 | [verslag](../fase7/README.md) |
+| Hoe draait een wezen realtime, en wat mag het kosten | [fase 7.5B](../fase7.5b/README.md) |
 
 ## Indeling
 
@@ -38,6 +39,7 @@ De code staat waar hij stond. `tools/genesis` is de ingang en bevat alleen wat n
 | Landschap | `wereld/terrein.py`, `afdruk.py`, `rotsen.py`, `begroeiing.py`, `detail.py`, `gebergte.py` | een profiel in `wereld/profielen` |
 | Lucht, licht, beeld | `wereld/stoffen.py`, `weer.py`, `licht.py`, `kleur.py`, `genesis/kader.py` | idem |
 | Render en meting | `apparaat.py`, `genesis/meten.py`, `wereld/render.py` | |
+| Realtime in Unreal | `unreal/uitvoer.py`, `invoer.py`, `bouw.py`, `meting.py`, `verslag.py`, `overgang.py` | botten in `unreal/profielen` |
 | Controle en back-up | `genesis/toets.py`, `keuring.py`, `herbouw.py`, `veilig.py` | |
 
 In eigen scripts laad je modules met `genesis.haal("wereld/stoffen")`. Er zijn namelijk twee bestanden `stoffen.py` en twee mappen `profielen`. Met een gewone import wint stilletjes de eerste.
@@ -57,3 +59,5 @@ Komt een getal van een dier in een algemene module terecht, dan valt dat op bij 
 ## Volgorde voor een nieuw wezen
 
 Maten, vorm, keuring, net, UV, huid en ogen, bedekking, houding, bakken, wereld, eindbeeld. Sla je het ringennet over, dan heb je een stilstaand beeld dat nooit goed kan bewegen. De opdracht `/nieuw-creature` loopt deze stappen langs.
+
+Moet het wezen speelbaar worden, dan volgt daarna de overdracht naar Unreal met `zoek.py realtime`. Houd het aan het [prestatiebudget](../fase7.5b/README.md#prestatiebudget).

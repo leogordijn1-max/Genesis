@@ -60,6 +60,10 @@ Handig, maar de winst is niet apart gemeten: een wereld opzetten met `--fijn .03
 
 Nog niet geprobeerd: het ringennet uit een beschrijving per ledemaat opbouwen. Dat is de grootste kans, want elk nieuw lichaam heeft een net nodig.
 
+## Realtime
+
+Overdracht van een behaard proefwezen naar Unreal: ongeveer 2,5 minuut na de eerste keer. De eerste import duurde 5,6 minuut door het compileren van shaders. Een meetronde kost 75 seconden per variant. Budget en cijfers staan in [fase 7.5B](../fase7.5b/README.md).
+
 ## Schatting voor een volgend wezen
 
 Tijd voor maken, rekenen en zelf controleren met Claude op deze pc, tot en met een stilstaand eindbeeld. Beoordeling door de maker en animatie tellen niet mee. De schatting rust op een enkel dier en is dus ruw.

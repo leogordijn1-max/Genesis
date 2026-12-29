@@ -23,6 +23,8 @@ Het uitgewerkte basismodel van fase 1 staat in [fase1](fase1/README.md), met scr
 
 ## Verder dan de mammoet
 
+Realtime spelen in Unreal is met een technische driepoot onderzocht in [fase 7.5B](fase7.5b/README.md). De mammoet volgt later.
+
 Alles wat bij de mammoet geleerd is, staat doorzoekbaar in de [Genesis-bibliotheek](genesis/README.md). Begin een nieuw dier met `/nieuw-creature` en een nieuwe wereld met `/nieuwe-omgeving`.
 
 Kies voor een eigen dier eerst massa, ondergrond en manier van bewegen. Teken een zij- en vooraanzicht met gedeelde grondlijn. Markeer welke poten tegelijk dragen en waar spieren en pezen ruimte nodig hebben. Test een extra ledemaat met losse volumes voordat je aan de huid begint.
