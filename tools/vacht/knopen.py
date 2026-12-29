@@ -119,7 +119,7 @@ def maak(ballast=(), uv="HuidUV"):
     # --- een niveau van bundelen, met eigen golf en krul voor de hele bundel
     b = B("GEN_Vacht_Bundel", [GEO, PT, ("Bundel", "STR", "v_b1"), ("Middelhaar", "STR", "v_g1"), ("Sterkte", FL, .7, 0, 1), ("Verloop", FL, .8, .05, 6, "Lager = al bij de wortel samen"), ("Wisseling", FL, .5, 0, 1, "Hoeveel zwakker sommige bundels zijn"), ("Golf", FL, .01, 0, 1, "Uitwijking van de hele bundel (m bij 1 m haar)"), ("Golven", FL, 3., 0, 100), ("Krul", FL, 0., 0, 1, "Straal van de krul (m)"), ("Slagen", FL, 2., 0, 100, "Slagen per meter"), ("Zaad", INT, 1)])
     id = b.attr(b["Bundel"], INT); g = b.attr(b["Middelhaar"], INT); t = b.t_(); gl = b.op(b.attr("v_l"), g, domein="CURVE"); verh = b.m("DIVIDE", b.attr("v_l"), b.m("MAXIMUM", gl, .002))
-    doel = b.g("GEN_Vacht_Monster", Kromme=g, Plaats=b.maal(b.k(), verh), Punten=b["Punten"]); los = b.m("SUBTRACT", 1., b.attr("v_los")); w = b.maal(b["Sterkte"], b.m("POWER", t, b["Verloop"]), b.m("SUBTRACT", 1., b.maal(b["Wisseling"], b.rnd(b.plus(b["Zaad"], 5), id))), los)
+    doel = b.g("GEN_Vacht_Monster", Kromme=g, Plaats=b.maal(b.k(), verh), Punten=b["Punten"]); los = b.m("SUBTRACT", 1., b.attr("v_los")); w = b.maal(b["Sterkte"], b.m("SUBTRACT", 1., b.m("MINIMUM", .6, b.maal(.08, b.attr("vacht_warrig")))), b.m("POWER", t, b["Verloop"]), b.m("SUBTRACT", 1., b.maal(b["Wisseling"], b.rnd(b.plus(b["Zaad"], 5), id))), los)
     C = b.zetpos(b["Haar"], b.vmeng(w, b.pos(), doel)); s = b.maal(t, b.attr("v_l"))
     ver = b.n("ShaderNodeCombineXYZ", b.maal(b.rnd(b.plus(b["Zaad"], 6), id), 900.), b.maal(b.rnd(b.plus(b["Zaad"], 7), id), 900.), b.maal(s, b["Golven"])); C = b.zetpos(C, b.v("ADD", b.pos(), b.schaal(b.ruis(ver, 1.), b.maal(b["Golf"], s, 2.))))
     T = b.n("GeometryNodeInputTangent"); a = b.v("NORMALIZE", b.v("CROSS_PRODUCT", T, (.31, .9, .3))); c = b.v("CROSS_PRODUCT", T, a); h = b.plus(b.maal(s, b["Slagen"], 6.2832, b.plus(.6, b.maal(.8, b.rnd(b.plus(b["Zaad"], 8), id)))), b.maal(6.2832, b.rnd(b.plus(b["Zaad"], 9), id))); r = b.maal(b["Krul"], b.m("MINIMUM", 1., b.maal(t, 2.5)), b.rnd(b.plus(b["Zaad"], 10), id))
@@ -133,7 +133,7 @@ def maak(ballast=(), uv="HuidUV"):
     # --- kroes: onregelmatige afwijking per haar
     b = B("GEN_Vacht_Kroes", [GEO, ("Sterkte", FL, .02, 0, 1, "m uitwijking per m haar"), ("Fijnheid", FL, 12., 0, 500, "Golven per meter"), ("Los haar", FL, 3., 0, 30, "Extra bij losse haren"), ("Zaad", INT, 1)])
     t = b.t_(); C = b.curve(); q = lambda i: b.maal(900., b.rnd(b.plus(b["Zaad"], i), C)); s = b.maal(t, b.attr("v_l")); u = b.ruis(b.n("ShaderNodeCombineXYZ", q(1), q(2), b.maal(s, b["Fijnheid"])), 1., 2.)
-    b.klaar(b.zetpos(b["Haar"], b.v("ADD", b.pos(), b.schaal(u, b.maal(2., b["Sterkte"], s, b.plus(1., b.maal(b["Los haar"], b.attr("v_los"))))))))
+    b.klaar(b.zetpos(b["Haar"], b.v("ADD", b.pos(), b.schaal(u, b.maal(2., b["Sterkte"], s, b.plus(1., b.maal(.5, b.attr("vacht_warrig"))), b.plus(1., b.maal(b["Los haar"], b.attr("v_los"))))))))
 
     # --- losse haren aanwijzen (die negeren de bundels)
     b = B("GEN_Vacht_Loshaar", [GEO, ("Deel", FL, .05, 0, 1), ("Zaad", INT, 1)]); b.klaar(b.zet(b["Haar"], "v_los", b.maal(b.m("LESS_THAN", b.rnd(b.plus(b["Zaad"], 31)), b["Deel"]), b.rnd(b.plus(b["Zaad"], 32), None, .5, 1.))))
@@ -145,8 +145,8 @@ def maak(ballast=(), uv="HuidUV"):
     b = B("GEN_Vacht_Grond", [GEO, ("Hoogte", FL, -1000., -1000, 1000, "Laagste z in de rusthouding (m)"), ("Zaad", INT, 1)]); q = b.n("ShaderNodeSeparateXYZ", b.pos(), uit=None); b.klaar(b.zetpos(b["Haar"], b.n("ShaderNodeCombineXYZ", q.outputs[0], q.outputs[1], b.m("MAXIMUM", q.outputs[2], b.plus(b["Hoogte"], b.maal(.012, b.rnd(b["Zaad"], b.curve())))))))
 
     # --- dikte en taps toelopen
-    b = B("GEN_Vacht_Dikte", [GEO, ("Diameter", FL, .2, 0, 10, "mm aan de basis"), ("Punt", FL, .15, 0, 1, "Deel van de dikte aan de punt"), ("Taps vanaf", FL, .5, 0, .99), ("Wisseling", FL, .3, 0, 1), ("Zaad", INT, 1)])
-    d = b.maal(b["Diameter"], .0005, b.m("SUBTRACT", 1., b.maal(b["Wisseling"], b.rnd(b.plus(b["Zaad"], 41), b.curve())))); b.klaar(b.n("GeometryNodeSetCurveRadius", b["Haar"], None, b.maal(d, b.n("ShaderNodeMapRange", b.t_(), b["Taps vanaf"], 1., 1., b["Punt"]))))
+    b = B("GEN_Vacht_Dikte", [GEO, ("Diameter", FL, .2, 0, 10, "mm aan de basis"), ("Punt", FL, .15, 0, 1, "Deel van de dikte aan de punt"), ("Taps vanaf", FL, .5, 0, .99), ("Wisseling", FL, .3, 0, 1), ("Werkvenster", FL, 1., 0, 50, "Vermenigvuldigt de dikte alleen in het werkvenster, zodat weinig haren toch dekken"), ("Zaad", INT, 1)])
+    d = b.maal(b["Diameter"], .0005, b.n("GeometryNodeSwitch", b.n("GeometryNodeIsViewport"), 1., b["Werkvenster"], input_type=FL), b.m("SUBTRACT", 1., b.maal(b["Wisseling"], b.rnd(b.plus(b["Zaad"], 41), b.curve())))); b.klaar(b.n("GeometryNodeSetCurveRadius", b["Haar"], None, b.maal(d, b.n("ShaderNodeMapRange", b.t_(), b["Taps vanaf"], 1., 1., b["Punt"]))))
 
     # --- kleurgegevens voor de haarstof
     b = B("GEN_Vacht_Kleur", [GEO, ("Pigment", FL, .3, 0, 1, "Melanine van deze laag"), ("Rood", FL, .3, 0, 1, "Aandeel roodbruin pigment"), ("Per gebied", FL, 1., 0, 3), ("Per lok", FL, .3, 0, 2), ("Per bundel", FL, .3, 0, 2), ("Per haar", FL, .4, 0, 2), ("Lichte haren", FL, .06, 0, 1, "Deel bijna ongepigmenteerde haren"), ("Zaad", INT, 1)])
@@ -180,5 +180,5 @@ def maak(ballast=(), uv="HuidUV"):
         if g == "Bundel": i = {"Klein": 3, "Midden": 2, "Groot": 1}[l]; k["Bundel"] = f"v_b{i}"; k["Middelhaar"] = f"v_g{i}"
         C = door(g, l, **k)
     C = b.zet(C, "surface_uv_coordinate", b.attr("v_uv", VEC), "FLOAT2"); D = b.n("GeometryNodeDeformCurvesOnSurface", C); C = b.n("GeometryNodeSwitch", b["Vastmaken"], C, D, input_type="GEOMETRY")
-    for n in ("v_n", "v_uv", "v_uv2", "v_b1", "v_b2", "v_b3", "v_g1", "v_g2", "v_g3", "v_f", "v_los", "v_l"): C = b.n("GeometryNodeRemoveAttribute", C, None, n)
+    for n in ("v_n", "v_uv", "v_uv2", "v_b1", "v_b2", "v_b3", "v_g1", "v_g2", "v_g3", "v_f", "v_los", "v_l", "vacht_warrig"): C = b.n("GeometryNodeRemoveAttribute", C, None, n)
     b.klaar(b.n("GeometryNodeSetMaterial", C, None, b["Stof"])); return b.t

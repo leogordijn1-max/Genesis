@@ -17,6 +17,7 @@ H = {"zij": ((0, -1, .03), (-.92, 0, 1.56), 6.5, .5625, 135, 16), "driekwart": (
      "voet": ((-.75, -1, .16), (-.92, -.50, .24), .95, .70, 135, 16), "voetachter": ((-.5, -1, .16), (1.22, -.42, .24), .95, .70, 135, 16), "zool": ((-.5, -.6, -1), (-.86, -.46, .02), .75, .85, 135, 22), "flank": ((-.12, -1, .05), (.25, -.80, 1.75), .62, .75, 150, 18), "schouder": ((-.35, -1, .10), (-.80, -.70, 1.90), 1.35, .80, 135, 16),
      "elleboog": ((-.35, -1, .05), (-.75, -.55, 1.02), 1.15, .90, 135, 16), "knie": ((-.35, -1, .08), (1.10, -.50, 1.05), 1.25, .90, 135, 16), "heup": ((.35, -1, .10), (1.25, -.60, 1.95), 1.35, .80, 135, 16), "buik": ((-.2, -1, -.12), (.2, -.55, 1.10), 1.9, .60, 135, 16), "staart": ((1, -.6, .10), (1.75, 0, 1.75), 1.2, 1.0, 135, 16), "rug": ((.1, -1, .75), (.1, -.3, 2.75), 2.4, .55, 135, 16),
      "punt": ((-.35, -1, .10), (-3.58, .60, 2.05), .22, .7, 135, 32), "front": ((-1, -.10, .02), (-1.95, -.02, 2.22), 2.1, 1.05, 135, 16), "tegenlicht": ((-.45, -1, .02), (-.35, -.25, 2.45), 2.6, .60, 135, 16), "haarmacro": ((-.3, -1, .08), (-.45, -.85, 1.75), .34, .66, 150, 22), "buikpoten": ((-.45, -1, .03), (.15, -.45, .85), 2.9, .60, 135, 16),
+     "slurfheel": ((-.75, -1, .06), (-2.42, -.05, 1.30), 2.2, 1.05, 135, 16), "pony": ((-1, -.55, .12), (-1.90, -.05, 2.75), 1.35, .85, 135, 16), "flankvol": ((-.18, -1, .04), (.20, -.7, 1.70), 2.9, .66, 135, 16), "staartachter": ((1, -.45, .05), (1.5, 0, 1.65), 2.3, .9, 135, 16),
      "cinema": ((-1, -.72, -.035), (-.95, -.05, 1.56), 6.6, .5625, 85, 8)}
 
 
@@ -78,16 +79,23 @@ def licht(sc, soort):
 bpy.app.handlers.render_post.append(lambda sc, dg=None: telling(sc, dg))
 
 
-def main():
-    p = argparse.ArgumentParser(); p.add_argument("uit"); p.add_argument("--hoeken", default="zij"); p.add_argument("--licht", default="buiten"); p.add_argument("--breed", type=int, default=960); p.add_argument("--samples", type=int, default=40); p.add_argument("--pixel", type=float, default=1.25); p.add_argument("--klei", action="store_true"); p.add_argument("--stand", default=""); p.add_argument("--regio", default=""); p.add_argument("--cpu", action="store_true"); p.add_argument("--achter", default=""); p.add_argument("--haar", type=float, default=1.); p.add_argument("--lagen", default=""); p.add_argument("--aandacht", default=""); p.add_argument("--knop", default=""); p.add_argument("--ruw", type=float, default=0., help="deel van het beeld zonder ontruising, 0 tot 1"); p.add_argument("--grens", type=float, default=.02); p.add_argument("--model", default=""); p.add_argument("--zonderontruis", action="store_true"); p.add_argument("--zet", default="", help="materiaal:ingang=waarde, meer gescheiden door ;")
-    a = p.parse_args(sys.argv[sys.argv.index("--") + 1:]); uit = Path(a.uit).resolve(); uit.mkdir(parents=True, exist_ok=True); sc = bpy.context.scene; R = sc.render; R.engine = "CYCLES"; C = sc.cycles
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import apparaat; app = apparaat.kies(sc, "cpu" if a.cpu else None)
-    C.samples = a.samples; C.use_adaptive_sampling = True; C.adaptive_threshold = a.grens; C.use_denoising = not a.zonderontruis; C.denoiser = "OPENIMAGEDENOISE"; C.denoising_use_gpu = app["apparaat"] != "CPU"; C.max_bounces = 8; C.diffuse_bounces = 3; C.glossy_bounces = 3; C.transmission_bounces = 6; C.transparent_max_bounces = 8; C.sample_clamp_indirect = 4; C.offscreen_dicing_scale = 8; C.use_auto_tile = True; C.tile_size = 1024; R.resolution_percentage = 100; R.use_persistent_data = False
-    if a.ruw:           # ontruist en ruw beeld mengen: de ontruiser alleen strijkt losse haren glad
-        bpy.context.view_layer.cycles.denoising_store_passes = True; g = bpy.data.node_groups.new("mengen", "CompositorNodeTree"); g.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor"); sc.compositing_node_group = g; R.use_compositing = True; rl = g.nodes.new("CompositorNodeRLayers"); mx = g.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs[0].default_value = a.ruw; u = g.nodes.new("NodeGroupOutput"); g.links.new(rl.outputs["Image"], mx.inputs[6]); g.links.new(rl.outputs["Noisy Image"], mx.inputs[7]); g.links.new(mx.outputs[2], u.inputs[0])
+def eindinstelling(sc, samples, grens=.02, ruw=0., pixel=3., ontruis=True, gpu=True):
+    """Cycles-instellingen, gedeeld door de proefrenders en het F12-studiobestand."""
+    C, R = sc.cycles, sc.render
+    C.samples = samples; C.use_adaptive_sampling = True; C.adaptive_threshold = grens; C.use_denoising = ontruis; C.denoiser = "OPENIMAGEDENOISE"; C.denoising_use_gpu = gpu; C.max_bounces = 8; C.diffuse_bounces = 3; C.glossy_bounces = 3; C.transmission_bounces = 6; C.transparent_max_bounces = 8; C.sample_clamp_indirect = 4; C.offscreen_dicing_scale = 8; C.use_auto_tile = True; C.tile_size = 1024; R.resolution_percentage = 100; R.use_persistent_data = False
+    if ruw:           # ontruist en ruw beeld mengen: de ontruiser alleen strijkt losse haren glad
+        bpy.context.view_layer.cycles.denoising_store_passes = True; g = bpy.data.node_groups.new("mengen", "CompositorNodeTree"); g.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor"); sc.compositing_node_group = g; R.use_compositing = True; rl = g.nodes.new("CompositorNodeRLayers"); mx = g.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs[0].default_value = ruw; u = g.nodes.new("NodeGroupOutput"); g.links.new(rl.outputs["Image"], mx.inputs[6]); g.links.new(rl.outputs["Noisy Image"], mx.inputs[7]); g.links.new(mx.outputs[2], u.inputs[0])
     for o in bpy.data.objects:
         for m in o.modifiers:
-            if m.type == "SUBSURF" and m.use_adaptive_subdivision: m.adaptive_pixel_size = a.pixel
+            if m.type == "SUBSURF" and m.use_adaptive_subdivision: m.adaptive_pixel_size = pixel
+
+
+def main():
+    p = argparse.ArgumentParser(); p.add_argument("uit"); p.add_argument("--hoeken", default="zij"); p.add_argument("--licht", default="buiten"); p.add_argument("--breed", type=int, default=960); p.add_argument("--samples", type=int, default=40); p.add_argument("--pixel", type=float, default=1.25); p.add_argument("--klei", action="store_true"); p.add_argument("--stand", default=""); p.add_argument("--regio", default=""); p.add_argument("--cpu", action="store_true"); p.add_argument("--achter", default=""); p.add_argument("--haar", type=float, default=1.); p.add_argument("--lagen", default=""); p.add_argument("--aandacht", default=""); p.add_argument("--knop", default=""); p.add_argument("--ruw", type=float, default=0., help="deel van het beeld zonder ontruising, 0 tot 1"); p.add_argument("--grens", type=float, default=.02); p.add_argument("--model", default=""); p.add_argument("--zonderontruis", action="store_true"); p.add_argument("--zet", default="", help="materiaal:ingang=waarde, meer gescheiden door ;")
+    a = p.parse_args(sys.argv[sys.argv.index("--") + 1:]); uit = Path(a.uit).resolve(); uit.mkdir(parents=True, exist_ok=True); sc = bpy.context.scene; R = sc.render; R.engine = "CYCLES"
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import apparaat; app = apparaat.kies(sc, "cpu" if a.cpu else None)
+    eindinstelling(sc, a.samples, a.grens, a.ruw, a.pixel, not a.zonderontruis, app["apparaat"] != "CPU")
+    for o in bpy.data.objects:
         if o.type == "MESH" and o.data.shape_keys:
             for s in filter(None, a.stand.split(",")):
                 k, w = s.split("="); kb = o.data.shape_keys.key_blocks.get(k)
@@ -114,4 +122,4 @@ def main():
         T[s] = dict(seconden=round(time.time() - t0, 1), vram_piek_mb=top[0], ram_piek_mb=ram[0], haar=a.haar, haren=TEL.get("haren"), breed=a.breed, samples=a.samples, pixel=a.pixel, licht=a.licht, apparaat=app["apparaat"], blender=bpy.app.version_string); print("BEELD", s, T[s], flush=True); js.write_text(json.dumps(T, indent=1))
 
 
-main()
+if __name__ == "__main__": main()

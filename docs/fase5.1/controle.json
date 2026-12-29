@@ -1,0 +1,251 @@
+{
+ "kruisingen": {
+  "boven": {
+   "haren": 28354,
+   "punten": 54000,
+   "pct_dieper_dan_5mm_in_huid": 1.71,
+   "pct_dieper_dan_20mm": 0.29,
+   "pct_in_slagtand": 0.0,
+   "punten_in_oogbol": 0,
+   "punten_onder_grond": 0,
+   "laagste_m": 0.003,
+   "lengte_cm": [
+    9.6,
+    24.3,
+    55.1,
+    85.5
+   ]
+  },
+  "dek": {
+   "haren": 129928,
+   "punten": 39000,
+   "pct_dieper_dan_5mm_in_huid": 2.38,
+   "pct_dieper_dan_20mm": 0.18,
+   "pct_in_slagtand": 0.0,
+   "punten_in_oogbol": 0,
+   "punten_onder_grond": 0,
+   "laagste_m": 0.002,
+   "lengte_cm": [
+    4.9,
+    12.2,
+    26.2,
+    42.6
+   ]
+  },
+  "tussen": {
+   "haren": 138064,
+   "punten": 27000,
+   "pct_dieper_dan_5mm_in_huid": 2.21,
+   "pct_dieper_dan_20mm": 0.0,
+   "pct_in_slagtand": 0.0,
+   "punten_in_oogbol": 0,
+   "punten_onder_grond": 0,
+   "laagste_m": 0.002,
+   "lengte_cm": [
+    4.1,
+    8.9,
+    15.8,
+    23.4
+   ]
+  },
+  "wol": {
+   "haren": 226619,
+   "punten": 21000,
+   "pct_dieper_dan_5mm_in_huid": 1.7,
+   "pct_dieper_dan_20mm": 0.0,
+   "pct_in_slagtand": 0.0,
+   "punten_in_oogbol": 0,
+   "punten_onder_grond": 0,
+   "laagste_m": 0.002,
+   "lengte_cm": [
+    1.9,
+    4.2,
+    7.6,
+    11.1
+   ]
+  }
+ },
+ "kruisingen_houding": {
+  "boven": {
+   "haren": 28354,
+   "punten": 54000,
+   "pct_dieper_dan_5mm_in_huid": 1.72,
+   "pct_dieper_dan_20mm": 0.3,
+   "pct_in_slagtand": 0.007,
+   "punten_in_oogbol": 0,
+   "punten_onder_grond": 2,
+   "laagste_m": -0.004,
+   "lengte_cm": [
+    9.6,
+    24.3,
+    55.1,
+    85.5
+   ]
+  },
+  "dek": {
+   "haren": 129928,
+   "punten": 39000,
+   "pct_dieper_dan_5mm_in_huid": 2.41,
+   "pct_dieper_dan_20mm": 0.21,
+   "pct_in_slagtand": 0.0,
+   "punten_in_oogbol": 0,
+   "punten_onder_grond": 8,
+   "laagste_m": -0.009,
+   "lengte_cm": [
+    4.9,
+    12.2,
+    26.2,
+    42.6
+   ]
+  },
+  "tussen": {
+   "haren": 138064,
+   "punten": 27000,
+   "pct_dieper_dan_5mm_in_huid": 2.25,
+   "pct_dieper_dan_20mm": 0.01,
+   "pct_in_slagtand": 0.0,
+   "punten_in_oogbol": 0,
+   "punten_onder_grond": 0,
+   "laagste_m": 0.002,
+   "lengte_cm": [
+    4.1,
+    8.9,
+    15.8,
+    23.4
+   ]
+  },
+  "wol": {
+   "haren": 226619,
+   "punten": 21000,
+   "pct_dieper_dan_5mm_in_huid": 1.7,
+   "pct_dieper_dan_20mm": 0.0,
+   "pct_in_slagtand": 0.0,
+   "punten_in_oogbol": 0,
+   "punten_onder_grond": 0,
+   "laagste_m": 0.002,
+   "lengte_cm": [
+    1.9,
+    4.2,
+    7.6,
+    11.1
+   ]
+  }
+ },
+ "beweging": {
+  "slurf": {
+   "huid_max_cm": 203.6,
+   "boven": {
+    "bewogen": 1916,
+    "wortel_afstand_mm_p99": 0.11,
+    "max_toename_mm": 0.04
+   },
+   "dek": {
+    "bewogen": 13968,
+    "wortel_afstand_mm_p99": 0.15,
+    "max_toename_mm": 0.02
+   },
+   "tussen": {
+    "bewogen": 14706,
+    "wortel_afstand_mm_p99": 0.17,
+    "max_toename_mm": 0.02
+   },
+   "wol": {
+    "bewogen": 25687,
+    "wortel_afstand_mm_p99": 0.26,
+    "max_toename_mm": 0.01
+   }
+  },
+  "oog": {
+   "huid_max_cm": 2.4,
+   "boven": {
+    "bewogen": 16,
+    "wortel_afstand_mm_p99": 0.04,
+    "max_toename_mm": 0.0
+   },
+   "dek": {
+    "bewogen": 53,
+    "wortel_afstand_mm_p99": 0.12,
+    "max_toename_mm": 0.02
+   },
+   "tussen": {
+    "bewogen": 68,
+    "wortel_afstand_mm_p99": 0.07,
+    "max_toename_mm": 0.02
+   },
+   "wol": {
+    "bewogen": 94,
+    "wortel_afstand_mm_p99": 0.07,
+    "max_toename_mm": 0.01
+   }
+  },
+  "proef_schouder": {
+   "huid_max_cm": 42.4,
+   "boven": {
+    "bewogen": 3255,
+    "wortel_afstand_mm_p99": 0.15,
+    "max_toename_mm": 0.1
+   },
+   "dek": {
+    "bewogen": 14803,
+    "wortel_afstand_mm_p99": 0.18,
+    "max_toename_mm": 0.2
+   },
+   "tussen": {
+    "bewogen": 15306,
+    "wortel_afstand_mm_p99": 0.2,
+    "max_toename_mm": 0.16
+   },
+   "wol": {
+    "bewogen": 25110,
+    "wortel_afstand_mm_p99": 0.19,
+    "max_toename_mm": 0.17
+   }
+  },
+  "proef_oor": {
+   "huid_max_cm": 8.7,
+   "boven": {
+    "bewogen": 69,
+    "wortel_afstand_mm_p99": 0.45,
+    "max_toename_mm": 0.53
+   },
+   "dek": {
+    "bewogen": 352,
+    "wortel_afstand_mm_p99": 0.49,
+    "max_toename_mm": 0.67
+   },
+   "tussen": {
+    "bewogen": 390,
+    "wortel_afstand_mm_p99": 0.37,
+    "max_toename_mm": 0.49
+   },
+   "wol": {
+    "bewogen": 649,
+    "wortel_afstand_mm_p99": 0.42,
+    "max_toename_mm": 0.66
+   }
+  },
+  "houding": {
+   "huid_max_cm": 40.3,
+   "boven": {
+    "bewogen": 27562,
+    "wortel_afstand_mm_p99": 0.21,
+    "max_toename_mm": 0.03
+   },
+   "dek": {
+    "bewogen": 120854,
+    "wortel_afstand_mm_p99": 0.28,
+    "max_toename_mm": 0.02
+   },
+   "tussen": {
+    "bewogen": 128230,
+    "wortel_afstand_mm_p99": 0.28,
+    "max_toename_mm": 0.01
+   },
+   "wol": {
+    "bewogen": 211229,
+    "wortel_afstand_mm_p99": 0.31,
+    "max_toename_mm": 0.01
+   }
+  }
+ }
+}

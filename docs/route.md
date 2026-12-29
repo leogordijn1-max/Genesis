@@ -12,7 +12,7 @@ Eindbeeld voor de proef is één volwassen dier dat door een dunne laag sneeuw s
 | 6 | /environment en /cinematography | Schaduw en afdruk sluiten aan op de voet, slagtanden los van de horizon |
 | 7 | /performance | Proef op eindresolutie met tijdschatting voor één shot |
 
-Het uitgewerkte basismodel van fase 1 staat in [fase1](fase1/README.md), met scripts, vergelijkingen en metingen. De verfijning tot v005 staat in [fase 1.5](fase1.5/README.md). Het vervormbare net met UV's en testhoudingen (v006) staat in [fase 2](fase2/README.md). De gerichte correcties aan plooien en UV's (v007) staan in [fase 2.1](fase2.1/README.md). De huidstudie van kop en slurf (v008, variant C gekozen) staat in [fase 3A](fase3a/README.md). De volledige huid, ogen, ivoor en nagels (v012, klaar voor beoordeling) staan in [fase 3B](fase3b/README.md). De wintervacht (v013, klaar voor beoordeling) staat in [fase 5](fase5/README.md).
+Het uitgewerkte basismodel van fase 1 staat in [fase1](fase1/README.md), met scripts, vergelijkingen en metingen. De verfijning tot v005 staat in [fase 1.5](fase1.5/README.md). Het vervormbare net met UV's en testhoudingen (v006) staat in [fase 2](fase2/README.md). De gerichte correcties aan plooien en UV's (v007) staan in [fase 2.1](fase2.1/README.md). De huidstudie van kop en slurf (v008, variant C gekozen) staat in [fase 3A](fase3a/README.md). De volledige huid, ogen, ivoor en nagels (v012, klaar voor beoordeling) staan in [fase 3B](fase3b/README.md). De wintervacht (v013) staat in [fase 5](fase5/README.md). De visuele verfijning (v014, klaar voor beoordeling) staat in [fase 5.1](fase5.1/README.md).
 
 ## Eerste kwartier
 

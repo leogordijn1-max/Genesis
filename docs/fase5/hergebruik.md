@@ -10,6 +10,8 @@ De generator in `tools/vacht/` weet niets van mammoeten. Een dier bestaat uit ee
 | `groom.py` | past een profiel toe en maakt per laag een Hair Curves-object |
 | `controle_vacht.py` | meet kruisingen en of wortels vastzitten bij beweging (nu met de tand- en oogplekken van de mammoet) |
 | `profielen/mammoet.py` | alle mammoetgegevens |
+| `profielen/mammoet_v014.py` | alleen de verschillen met v013, als voorbeeld van een verfijning |
+| `weergave.py` | previewprofielen voor het werkvenster |
 | `profielen/wolf.py` | klein startprofiel, getest op een eenvoudige eigen vorm |
 
 ![Test met het wolfprofiel](wolf-test.jpg)
@@ -31,7 +33,9 @@ p((-.75, -.82, 2.25), .32, (.18, 0, -1), (8, 18, 42, 74), (1, 1, 1, 1), donker=.
 
 Punten met y ongelijk aan 0 worden gespiegeld. Tussen punten wordt vloeiend gemengd op afstand en huidrichting, dus zones hebben geen rand. `donker` telt in verdubbelingen: 1 is twee keer zoveel pigment, −1 de helft.
 
-Verder in een profiel: `VRIJ` (kale en korte zones, zoals ogen), `BOLLEN` (bollen waar geen haar in mag), `GROND`, `WIRWAR`, `STOF` en `LAGEN`. Een functie `groep(V, N)` is alleen nodig voor dunne delen met haar aan twee kanten, zoals een oor.
+Sinds fase 5.1 kan een kampunt ook `op` (meer rechtop, dus volume) en `warrig` (losser en kroezer) krijgen, met `p(...) | dict(op=.2, warrig=1)`. Zonder die waarden verandert er niets.
+
+Verder in een profiel: `VRIJ` (kale en korte zones, zoals ogen), `BOLLEN` (bollen waar geen haar in mag), `GROND`, `WIRWAR`, `STOF` en `LAGEN`. Een functie `groep(V, N)` is alleen nodig voor delen die niet met hun omgeving mogen mengen, zoals een oorrand of staart. Optioneel zijn ook `dichtfactor(V, F, N)` en `lengtefactor(V, N)`: een vermenigvuldiger per punt, bijvoorbeeld voor minder haar in huidplooien of een ongelijke buikrand. Een gids kan `zwerf` krijgen, zodat lange lokken zijwaarts drijven en elkaar kruisen.
 
 ## De knoppen per laag
 

@@ -5,9 +5,9 @@ import bpy, numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dier")); import stoffen as st
 
 
-def ivoor():
+def ivoor(verwering=0.):
     """Minder vezel (houtnerf) en geen slijtageverplaatsing aan de punt, die gaf het knobbeltje."""
-    oud = bpy.data.materials["mammoet_ivoor"]; oud.name = "mammoet_ivoor_v012"; g = bpy.data.node_groups.get("GEN_Ivoor"); g.name = "GEN_Ivoor_v012"; m = st.stof("mammoet_ivoor", st.ivoor(), Vezel=.42, Puntslijtage=0., Schilfers=.6)
+    oud = bpy.data.materials["mammoet_ivoor"]; oud.name = "mammoet_ivoor_v012"; g = bpy.data.node_groups.get("GEN_Ivoor"); g.name = "GEN_Ivoor_v012"; m = st.stof("mammoet_ivoor", st.ivoor(), Vezel=.42, Puntslijtage=0., Schilfers=.6 + .4 * verwering, Verwering=verwering, Barstjes=1 - .5 * verwering, Lengtestructuur=1.)
     for k in "LR": d = bpy.data.objects["slagtand." + k].data; d.materials.clear(); d.materials.append(m)
     bpy.data.materials.remove(oud); bpy.data.node_groups.remove(g)
 

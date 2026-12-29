@@ -61,15 +61,17 @@ class Lijf:
         if s.grond is not None: P[:, 2] = np.maximum(P[:, 2], s.grond)
 
 
-def groei(P0, N0, D0, L, dikte, lijf, punten=14, opstaan=.5, buigen=.15, volgen=.3, wild=.2, golf=.35, zaad=1):
+def groei(P0, N0, D0, L, dikte, lijf, punten=14, opstaan=.5, buigen=.15, volgen=.3, wild=.2, golf=.35, zaad=1, zwerf=0.):
     """Laat gidsen stap voor stap groeien. Geen simulatie: een vaste regel per stap.
 
     opstaan  0 = plat langs de huid, 1 = recht omhoog      buigen  lengte (m) waarover zwaartekracht de haar omlaag trekt
+    zwerf    zijwaartse trek tijdens het hangen (deel van de zwaartekracht); laat lokken naar elkaar toe en over elkaar heen lopen
+    opstaan, wild en zwerf mogen ook een waarde per haar zijn
     volgen   lengte (m) waarover de haar de groeirichting overneemt      dikte  afstand tot de huid waarop de laag gaat liggen (m, per haar)
     """
-    R = np.random.default_rng(zaad); T = een(N0 * opstaan + D0 * (1 - opstaan) + wild * ruis(P0, golf, zaad) + .5 * wild * ruis(P0, golf / 4, zaad + 1)); U = np.empty((len(P0), punten, 3)); P = P0 - N0 * .003; U[:, 0] = P; ds = (L / (punten - 1))[:, None]; D = dikte * R.uniform(.55, 1.35, len(P0)) * (1 + .35 * ruis(P0, .16, zaad + 2)[:, 0])
+    R = np.random.default_rng(zaad); opstaan, wild, zwerf = (np.broadcast_to(np.asarray(x, float), (len(P0),))[:, None] for x in (opstaan, wild, zwerf)); T = een(N0 * opstaan + D0 * (1 - opstaan) + wild * ruis(P0, golf, zaad) + .5 * wild * ruis(P0, golf / 4, zaad + 1)); U = np.empty((len(P0), punten, 3)); P = P0 - N0 * .003; U[:, 0] = P; ds = (L / (punten - 1))[:, None]; D = dikte * R.uniform(.55, 1.35, len(P0)) * (1 + .35 * ruis(P0, .16, zaad + 2)[:, 0])
     for k in range(1, punten):
-        T = een(T + np.array([0, 0, -1.]) * ds / buigen + D0 * ds / volgen); Q = P + T * ds; lijf.duw(Q, D * zacht(k * ds[:, 0], 0, .10)); T = een(Q - P); P = P + T * ds
+        trek = np.array([0, 0, -1.]) + (zwerf * (ruis(P, .42, zaad + 5) + .5 * ruis(P, .15, zaad + 6)) if zwerf.any() else 0.); T = een(T + trek * ds / buigen + D0 * ds / volgen); Q = P + T * ds; lijf.duw(Q, D * zacht(k * ds[:, 0], 0, .10)); T = een(Q - P); P = P + T * ds
         if lijf.grond is not None: P[:, 2] = np.maximum(P[:, 2], lijf.grond)
         U[:, k] = P
     return U
