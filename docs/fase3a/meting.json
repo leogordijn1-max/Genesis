@@ -1,0 +1,316 @@
+{
+ "A": {
+  "slurf": {
+   "seconden": 238.3,
+   "piek_mb": 3162,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "CPU Intel Core 7 150U (laptop)"
+  },
+  "oog": {
+   "seconden": 300.2,
+   "piek_mb": 3572,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "CPU Intel Core 7 150U (laptop)"
+  },
+  "kop": {
+   "seconden": 181.2,
+   "piek_mb": 1731,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "CPU Intel Core 7 150U (laptop)"
+  },
+  "macro": {
+   "seconden": 294.4,
+   "piek_mb": 7866,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "CPU Intel Core 7 150U (laptop)"
+  },
+  "bocht_slurf": {
+   "seconden": 3.5,
+   "piek_mb": 1579,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 5.5,
+   "vram_piek_mb": 1963
+  },
+  "oog_oog": {
+   "seconden": 4.7,
+   "piek_mb": 2697,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 6.6,
+   "vram_piek_mb": 3010
+  },
+  "kop_klei": {
+   "seconden": 3.8,
+   "piek_mb": 1666,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 5.8,
+   "vram_piek_mb": 2863
+  },
+  "oog_klei": {
+   "seconden": 4.6,
+   "piek_mb": 2685,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 6.6,
+   "vram_piek_mb": 3136
+  },
+  "slurf_klei": {
+   "seconden": 4.5,
+   "piek_mb": 2452,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 6.4,
+   "vram_piek_mb": 3457
+  },
+  "macro_klei": {
+   "seconden": 7.1,
+   "piek_mb": 5149,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 9.0,
+   "vram_piek_mb": 4680
+  }
+ },
+ "B": {
+  "slurf": {
+   "seconden": 182.7,
+   "piek_mb": 4952,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "CPU Intel Core 7 150U (laptop)"
+  },
+  "oog": {
+   "seconden": 220.6,
+   "piek_mb": 5604,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "CPU Intel Core 7 150U (laptop)"
+  },
+  "kop": {
+   "seconden": 154.1,
+   "piek_mb": 2730,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "CPU Intel Core 7 150U (laptop)"
+  },
+  "macro": {
+   "seconden": 215.4,
+   "piek_mb": 12173,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "CPU Intel Core 7 150U (laptop)"
+  },
+  "bocht_slurf": {
+   "seconden": 4.6,
+   "piek_mb": 2524,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 6.5,
+   "vram_piek_mb": 2565
+  },
+  "oog_oog": {
+   "seconden": 6.9,
+   "piek_mb": 4742,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 8.8,
+   "vram_piek_mb": 4333
+  },
+  "kop_klei": {
+   "seconden": 4.8,
+   "piek_mb": 2664,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 6.8,
+   "vram_piek_mb": 3371
+  },
+  "oog_klei": {
+   "seconden": 7.0,
+   "piek_mb": 4666,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 9.1,
+   "vram_piek_mb": 3911
+  },
+  "slurf_klei": {
+   "seconden": 6.2,
+   "piek_mb": 4203,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 8.1,
+   "vram_piek_mb": 4553
+  },
+  "macro_klei": {
+   "seconden": 11.7,
+   "piek_mb": 9333,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 13.6,
+   "vram_piek_mb": 7719
+  }
+ },
+ "C": {
+  "slurf": {
+   "seconden": 383.3,
+   "piek_mb": 5068,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "CPU Intel Core 7 150U (laptop)"
+  },
+  "oog": {
+   "seconden": 304.0,
+   "piek_mb": 5744,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "CPU Intel Core 7 150U (laptop)"
+  },
+  "kop": {
+   "seconden": 282.9,
+   "piek_mb": 2759,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "CPU Intel Core 7 150U (laptop)"
+  },
+  "macro": {
+   "seconden": 14.8,
+   "piek_mb": 9870,
+   "breed": 960,
+   "samples": 40,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 16.8,
+   "vram_piek_mb": 8042
+  },
+  "bocht_slurf": {
+   "seconden": 4.8,
+   "piek_mb": 2569,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 6.8,
+   "vram_piek_mb": 3338
+  },
+  "oog_oog": {
+   "seconden": 7.5,
+   "piek_mb": 4880,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 9.4,
+   "vram_piek_mb": 4977
+  },
+  "kop_klei": {
+   "seconden": 4.9,
+   "piek_mb": 2673,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 6.9,
+   "vram_piek_mb": 3553
+  },
+  "oog_klei": {
+   "seconden": 6.9,
+   "piek_mb": 4669,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 8.9,
+   "vram_piek_mb": 4839
+  },
+  "slurf_klei": {
+   "seconden": 6.4,
+   "piek_mb": 4209,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 8.4,
+   "vram_piek_mb": 4551
+  },
+  "macro_klei": {
+   "seconden": 11.8,
+   "piek_mb": 9334,
+   "breed": 960,
+   "samples": 24,
+   "pixel": 1.25,
+   "draden": 0,
+   "apparaat": "OPTIX NVIDIA GeForce RTX 4070 SUPER",
+   "totaal_seconden": 13.7,
+   "vram_piek_mb": 7723
+  }
+ }
+}

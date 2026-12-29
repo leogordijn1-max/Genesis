@@ -1,5 +1,7 @@
 # Overdracht · fase 3A verder op een pc met videokaart
 
+> **Afgerond op 29 december 2026.** De 19 beelden zijn gemaakt op de RTX 4070 SUPER met OptiX; de resultaten staan in de [README](README.md). `--tijdmeting` is nog niet gedraaid. De tekst hieronder is de oorspronkelijke overdracht.
+
 Gestopt op 29 december 2026, na 11 van de 30 eindbeelden. De modellen zijn klaar: **niets meer aan A, B of C veranderen**, beide verbeterrondes zijn gebruikt.
 
 ## Nodig
