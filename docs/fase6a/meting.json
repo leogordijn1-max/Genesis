@@ -1,0 +1,139 @@
+{
+ "eind": {
+  "steppe": {
+   "ram_mb": 22299,
+   "vram_mb": 10203,
+   "vrij_min_mb": 2554,
+   "seconden": 54.0,
+   "breed": 1920,
+   "samples": 256,
+   "bestand": "steppe-v001",
+   "apparaat": "OPTIX"
+  },
+  "landschap": {
+   "ram_mb": 8088,
+   "vram_mb": 5098,
+   "vrij_min_mb": 16782,
+   "seconden": 24.6,
+   "breed": 1920,
+   "samples": 192,
+   "dier": "geen",
+   "licht": "gouden",
+   "camera": "C",
+   "net_m": 0.012,
+   "apparaat": "OPTIX"
+  },
+  "voetcontact": {
+   "ram_mb": 22958,
+   "vram_mb": 10252,
+   "vrij_min_mb": 2856,
+   "seconden": 66.1,
+   "breed": 1600,
+   "samples": 192,
+   "dier": "mammoet-bak-vol",
+   "licht": "gouden",
+   "camera": "-4.4,-4.6,.62,-.55,-.35,.20,60,8",
+   "net_m": 0.005,
+   "apparaat": "OPTIX"
+  },
+  "sneeuw_begroeiing": {
+   "ram_mb": 7495,
+   "vram_mb": 4912,
+   "vrij_min_mb": 18980,
+   "seconden": 22.7,
+   "breed": 1600,
+   "samples": 192,
+   "dier": "geen",
+   "licht": "gouden",
+   "camera": "-10.6,-7.6,.50,-9.0,-3.6,.12,50,8",
+   "net_m": 0.005,
+   "apparaat": "OPTIX"
+  },
+  "licht_diffuus": {
+   "ram_mb": 20368,
+   "vram_mb": 9428,
+   "vrij_min_mb": 6161,
+   "seconden": 21.6,
+   "breed": 1280,
+   "samples": 128,
+   "dier": "mammoet-bak-vol",
+   "licht": "diffuus",
+   "camera": "C",
+   "net_m": 0.016,
+   "apparaat": "OPTIX"
+  },
+  "licht_ochtend": {
+   "ram_mb": 20982,
+   "vram_mb": 9716,
+   "vrij_min_mb": 5478,
+   "seconden": 22.4,
+   "breed": 1280,
+   "samples": 128,
+   "dier": "mammoet-bak-vol",
+   "licht": "ochtend",
+   "camera": "C",
+   "net_m": 0.016,
+   "apparaat": "OPTIX"
+  },
+  "licht_gouden": {
+   "ram_mb": 21704,
+   "vram_mb": 9558,
+   "vrij_min_mb": 4680,
+   "seconden": 22.4,
+   "breed": 1280,
+   "samples": 128,
+   "dier": "mammoet-bak-vol",
+   "licht": "gouden",
+   "camera": "C",
+   "net_m": 0.016,
+   "apparaat": "OPTIX"
+  }
+ },
+ "compositie": {
+  "A": {
+   "ram_mb": 8178,
+   "vram_mb": 6162,
+   "vrij_min_mb": 16792,
+   "seconden": 12.0,
+   "breed": 1280,
+   "samples": 40,
+   "dier": "mammoet-bak-licht",
+   "licht": "gouden",
+   "camera": "A",
+   "net_m": 0.025,
+   "apparaat": "OPTIX"
+  },
+  "B": {
+   "ram_mb": 8983,
+   "vram_mb": 6387,
+   "vrij_min_mb": 16014,
+   "seconden": 13.5,
+   "breed": 1280,
+   "samples": 40,
+   "dier": "mammoet-bak-licht",
+   "licht": "gouden",
+   "camera": "B",
+   "net_m": 0.025,
+   "apparaat": "OPTIX"
+  },
+  "C": {
+   "ram_mb": 8239,
+   "vram_mb": 6177,
+   "vrij_min_mb": 16788,
+   "seconden": 12.5,
+   "breed": 1280,
+   "samples": 40,
+   "dier": "mammoet-bak-licht",
+   "licht": "gouden",
+   "camera": "C",
+   "net_m": 0.025,
+   "apparaat": "OPTIX"
+  }
+ },
+ "f12_venster": {
+  "seconden": 136,
+  "vram_mb": 11672,
+  "ram_mb": 18920,
+  "vrij_minimum_gb": 8.6
+ }
+}
