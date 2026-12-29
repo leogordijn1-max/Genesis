@@ -1,4 +1,5 @@
 """Mammoetsteppe tijdens de laatste ijstijd. Alleen getallen: de techniek zit in de algemene onderdelen."""
+WEZEN = "mammoet"          # wie er staat: maten en vrije plekken in tools/genesis/profielen/creatures/mammoet.py
 WIND = (.93, -.36)          # waait mee van rechts achter naar links voor, zodat hopen en gras één richting houden
 
 TERREIN = dict(zaad=11, wind=WIND, heuvel=5.5, heuvelgolf=170., glooi=.55, voetheuvel=55., bult=.07, polvorm=.05, geul=.35, sneeuw=.10, duin=.085, plek=.25, sastrugi=.062, ribbel=.135, ribbelhoog=.0055, voetdiepte=.105,

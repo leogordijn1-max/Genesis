@@ -1,6 +1,6 @@
 # Genesis | Van vorm naar vacht
 
-Begin met [de leerroute](docs/route.md) en bekijk [alle opdrachten](docs/skills.md).
+Begin met [de leerroute](docs/route.md) en bekijk [alle opdrachten](docs/skills.md). Een nieuw wezen of een nieuwe wereld maken? Start bij de [Genesis-bibliotheek](docs/genesis/README.md).
 
 Een eerste proef zonder downloads van dieren, betaalde API's of externe rekenkracht. Het pakket bevat een eigen Claude Code-skill en een zelfstandig Blender-script. Claude is optioneel. Je bestaande abonnement heeft eigen gebruikslimieten.
 
@@ -87,7 +87,7 @@ Of open Claude Code in Genesis en gebruik /vormcheck --test en daarna /vormcheck
 
 ## Rekenbudget
 
-Gebruik Solid voor modelwerk, Eevee voor materiaalproeven en Cycles CPU voor de eindcontrole. Begin bij 640 × 360, 16 samples en denoising voor een lichttest. Vergelijk een 100%-uitsnede van de vacht ook zonder denoising. Gebruik 1K-materialen tot een close-up meer vraagt. Dit zijn startwaarden, geen gemeten limieten.
+Gebruik Solid voor modelwerk, Eevee voor materiaalproeven en Cycles voor de eindcontrole. De renderscripts kiezen zelf het snelste apparaat: OptiX op de vaste pc, de CPU op de laptop. Zie [hardwareprofielen](docs/hardware.md) voor beide computers, de metingen en hoe je met GENESIS_RENDER een apparaat afdwingt. Begin bij 640 × 360, 16 samples en denoising voor een lichttest. Vergelijk een 100%-uitsnede van de vacht ook zonder denoising. Gebruik 1K-materialen tot een close-up meer vraagt. Dit zijn startwaarden, geen gemeten limieten.
 
 ### Gemeten op de projectlaptop
 
@@ -102,6 +102,8 @@ Intel Core 7 150U, geïntegreerde Intel Graphics (driver 32.0.101.7079), 32 GB R
 | Cycles CPU | 200.000 | 64 | uit | 44,7 |
 | Eevee, eerste render | 200.000 | 16 | n.v.t. | 8,5 |
 | Eevee, tweede render | 200.000 | 16 | n.v.t. | 2,0 |
+
+De metingen van de vaste pc met de RTX 4070 SUPER staan in [hardwareprofielen](docs/hardware.md).
 
 Cycles vindt op deze laptop geen bruikbare GPU. De handleiding vraagt voor oneAPI een Intel Arc-kaart. Eevee gebruikt de Intel-GPU via Vulkan. Denoising maakte de haren zichtbaar zachter. Begin voor een eindbeeld bij 1920 × 1080 en 128 samples. Omgerekend uit de meting met 64 samples is dat ongeveer 13 minuten per beeld. Dat is een schatting, geen meting. Een haarmateriaal, twee vachtlagen en sneeuw kosten waarschijnlijk meer. Piekgeheugen is niet gemeten.
 

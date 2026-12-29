@@ -7,6 +7,7 @@ import argparse, sys
 from pathlib import Path
 import bpy, numpy as np
 from mathutils import Matrix, Vector
+sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import apparaat
 
 # kijkrichting, doelpunt in meter, breedte in meter, kant van het strijklicht in graden (0 = rechts, 90 = boven)
 H = {"punt": ((.55, -1, .6), (-2.21, 0, .40), .34, 150), "punt_zij": ((.1, -1, .1), (-2.24, 0, .42), .30, 60), "punt_achter": ((1, -.25, .75), (-2.24, 0, .40), .30, 130),
@@ -32,7 +33,7 @@ for r in bpy.data.objects:
     if r.type == "LIGHT": r.hide_render = True
 w = bpy.data.worlds.new("w"); w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.5, .55, .6, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .7 if a.kaart else .4; sc.world = w
 zon = bpy.data.objects.new("zon", bpy.data.lights.new("zon", "SUN")); zon.data.energy = 1.5 if a.kaart else 4.5; zon.data.angle = .01; sc.collection.objects.link(zon); cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); cam.data.type = "ORTHO"; cam.data.clip_start = .001; sc.collection.objects.link(cam); sc.camera = cam
-sc.render.engine = "CYCLES"; sc.cycles.samples = a.samples; sc.cycles.use_denoising = False; sc.cycles.max_bounces = 2; sc.render.use_persistent_data = True; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x = a.breed; sc.render.resolution_y = int(a.breed * .85); sc.render.resolution_percentage = 100
+sc.render.engine = "CYCLES"; apparaat.kies(sc); sc.cycles.samples = a.samples; sc.cycles.use_denoising = False; sc.cycles.max_bounces = 2; sc.render.use_persistent_data = True; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x = a.breed; sc.render.resolution_y = int(a.breed * .85); sc.render.resolution_percentage = 100
 for n in a.hoeken.split(","):
     r, doel, br, lk = H[n]; r = Vector(r).normalized(); R = (-r).to_track_quat("-Z", "Y").to_matrix(); cam.location = Vector(doel) + r * (5 if br > .8 else .45); cam.rotation_euler = R.to_euler(); cam.data.ortho_scale = br
     h = np.radians(lk); l = R @ Vector((np.cos(h), np.sin(h), .32)); zon.rotation_euler = l.to_track_quat("Z", "Y").to_euler(); sc.render.filepath = str(uit / (n + ".png")); bpy.ops.render.render(write_still=True)

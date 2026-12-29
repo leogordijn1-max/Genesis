@@ -6,6 +6,10 @@ disable-model-invocation: true
 
 Lees CLAUDE.md en gebruik de vraag of het bestandspad uit de invoer. Neem een eerder opgeslagen versie als uitgangspunt als die beschikbaar is. Benoem ontbrekende informatie en onderscheid een lesplan van uitgevoerd werk.
 
+## Wat Genesis al heeft
+
+Een rig bestaat nog niet in Genesis. Wel klaar: ringen bij elk gewricht, een vervormtest in `tools/retopo/vervorm.py` en `python tools/genesis/zoek.py houding` voor een vaste stand. Bekend open punt: de heup verliest in de testhouding ongeveer 2 procent inhoud. Neem dat als eerste meetpunt.
+
 ## Voorbereiding
 
 Plaats in Edit Mode botten op gemarkeerde gewrichten. Scheid root, bekken en borst. Laat de slurfketen aan de kop beginnen. Controleer lokale botassen en pas namen met .L en .R consequent toe.

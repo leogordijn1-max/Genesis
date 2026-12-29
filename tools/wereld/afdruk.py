@@ -23,9 +23,26 @@ def druk(x, y, z, bodem, voet, cel=None):
     z = z.copy(); z[m] = np.where(zz > vloer, zz + w * (vloer - zz), zz) + (1 - w) * (hoog * bult + kluit) * diep; ver[m] = w * (1 - .6 * oud); rand[m] = (1 - w) * bult * diep * (1 - .5 * oud); return z, ver, rand
 
 
+def groepen(P, cel=.03, minst=12):
+    """Punten op de grond (n, 2 of 3) -> losse contactplekken, elk een rij puntnummers. Werkt voor elk aantal voeten, handen of klauwen; plekken dichter dan 'cel' bij elkaar gelden als een voet."""
+    q = np.floor(P[:, :2] / cel).astype(int); u, w = np.unique(q, axis=0, return_inverse=True); w = w.ravel(); nr = {tuple(k): i for i, k in enumerate(u.tolist())}; lab = -np.ones(len(u), int); n = 0
+    for b in range(len(u)):
+        if lab[b] >= 0: continue
+        stapel = [b]; lab[b] = n
+        while stapel:
+            x, y = u[stapel.pop()]
+            for i in (-1, 0, 1):
+                for j in (-1, 0, 1):
+                    k = nr.get((x + i, y + j))
+                    if k is not None and lab[k] < 0: lab[k] = n; stapel.append(k)
+        n += 1
+    g = [np.flatnonzero(lab[w] == i) for i in range(n)]; return sorted([i for i in g if len(i) >= minst], key=lambda i: P[i, 0].min())
+
+
 def spoor(voeten, pas, aantal, zaad=5):
-    """Eerdere stappen: elke voet stond telkens een pas terug (+x). Lichte afwijking per stap, ouder = verder dichtgewaaid."""
+    """Eerdere stappen: elke voet stond telkens een pas terug, tegen zijn 'richting' in. Lichte afwijking per stap, ouder = verder dichtgewaaid."""
     r = np.random.default_rng(zaad); uit = []
     for k in range(aantal, 0, -1):
-        for v in voeten: uit.append({**v, "midden": (v["midden"][0] + pas * k + r.normal(0, .05), v["midden"][1] + r.normal(0, .035) + .006 * (pas * k) ** 1.6), "oud": min(.18 + .07 * k, .85), "zaad": v["zaad"] + 31 * k, "zool": v["zool"] + .004})
+        for v in voeten:
+            a, b = (-float(q) for q in v.get("richting", (-1, 0))); n1, n2 = r.normal(0, .05), r.normal(0, .035); c = .006 * (pas * k) ** 1.6; uit.append({**v, "midden": (v["midden"][0] + a * pas * k + a * n1 - b * (n2 + c), v["midden"][1] + a * n2 + a * c + b * (pas * k + n1)), "oud": min(.18 + .07 * k, .85), "zaad": v["zaad"] + 31 * k, "zool": v["zool"] + .004})
     return uit

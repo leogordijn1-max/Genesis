@@ -12,26 +12,33 @@ class Terrein:
 
     def rivier(s, x, y):
         """Afstand tot de rivieras en halve breedte, met een grillige oever."""
-        r = s.p["rivier"]; as_ = r["y"] + r["bocht"] * np.sin(x / r["golf"] + r.get("fase", 0)) + .3 * r["bocht"] * np.sin(x / r["golf"] * 2.3 + 1); return np.abs(y - as_), r["breed"] / 2 * (1 + .25 * perlin(x / 31, y * 0, 41)) + 1.4 * fbm(x, y, 9., 4, 42)
+        r = s.p.get("rivier")
+        if not r: return np.full(np.shape(x), 1e6), np.ones(np.shape(x))      # geen rivier: overal ver van de oever
+        as_ = r["y"] + r["bocht"] * np.sin(x / r["golf"] + r.get("fase", 0)) + .3 * r["bocht"] * np.sin(x / r["golf"] * 2.3 + 1); return np.abs(y - as_), r["breed"] / 2 * (1 + .25 * perlin(x / 31, y * 0, 41)) + 1.4 * fbm(x, y, 9., 4, 42)
 
     def groot(s, x, y, cel=None):
-        p = s.p; r = p["rivier"]; a, b = s.rivier(x, y); vlak = zacht(np.hypot(x - 1, y), 5, 70); dal = 1 - zacht(a, b, b + 130)       # rond het dier en in het dal zijn heuvels zwakker
+        p = s.p; r = p.get("rivier"); a, b = s.rivier(x, y); v = p.get("vlakte", (0, 0, 5, 70)); vlak = zacht(np.hypot(x - v[0], y - v[1]), v[2], v[3]); dal = 1 - zacht(a, b, b + 130)       # rond het dier en in het dal zijn heuvels zwakker
         z = p["heuvel"] * fbm(x, y, p["heuvelgolf"], 4, p["zaad"], cel) * vlak * (1 - .92 * dal) + p["glooi"] * fbm(x, y, 46., 3, p["zaad"] + 9, cel) * vlak * (1 - .6 * dal); ver = np.hypot(x, y); z += p["voetheuvel"] * zacht(ver, 1200, 6000) * (.6 + .6 * fbm(x, y, 1500., 4, p["zaad"] + 5, cel))
+        if not r: return z
         afloop = zacht(y, r["begin"], r["y"] - b * .4) * r["diep"]; ver_oever = zacht(y - r["y"], 30, 200) * r["diep"]; return z - afloop + ver_oever
 
-    def ijs(s): return -s.p["rivier"]["diep"] - s.p["rivier"]["insnijding"]
+    def onder(s, x, y, wat):
+        """Vlakke, stevige plek onder het dier, 1 in het midden. Komt uit het wezenprofiel (STAND["kern"]); zonder kern verandert er niets."""
+        k = s.p.get("kern"); return 0. if not k else 1 - zacht(np.hypot((x - k["x"]) / k["rek"], y - k.get("y", 0)), *k[wat])
+
+    def ijs(s): return -1e6 if not s.p.get("rivier") else -s.p["rivier"]["diep"] - s.p["rivier"]["insnijding"]
 
     def bodem(s, x, y, cel=None):
         p = s.p; a, b = s.rivier(x, y); z = s.groot(x, y, cel); n = p["bult"] * fbm(x, y, 2.6, 4, p["zaad"] + 20, cel) + p["polvorm"] * np.clip(fbm(x, y, .55, 3, p["zaad"] + 21, cel), -.2, 1) + .012 * fbm(x, y, .12, 3, p["zaad"] + 22, cel); geul = p["geul"] * np.clip(fbm(x + 3 * perlin(x / 7, y / 7, 3), y, 17., 3, p["zaad"] + 23, cel, richel=True) - .35, 0, 1); z = z + n - geul * zacht(np.hypot(x, y), 6, 14)
-        w = 1 - zacht(a, b - 1.2, b + 1.6 + .8 * perlin(x / 3, y / 3, 44)); z = z + w * np.minimum(s.ijs() - .9 - z, 0); kern = 1 - zacht(np.hypot((x - .2) / 1.5, y), 1.4, 3.4); return z * (1 - kern) + kern * np.minimum(z * .4 - .035, -.012)
+        w = 1 - zacht(a, b - 1.2, b + 1.6 + .8 * perlin(x / 3, y / 3, 44)); z = z + w * np.minimum(s.ijs() - .9 - z, 0); kern = s.onder(x, y, "bodem"); return z * (1 - kern) + kern * np.minimum(z * .4 - .035, -.012)
 
     def sneeuwtop(s, x, y, cel=None):
         """Hoogte van het sneeuwoppervlak voordat iemand erop liep."""
-        p = s.p; a, b = s.rivier(x, y); u = x * s.w[0] + y * s.w[1]; v = -x * s.w[1] + y * s.w[0]; z = s.groot(x, y, cel); D = p["sneeuw"] + p["duin"] * fbm(u / 2.8, v, 3.4, 3, p["zaad"] + 30, cel) + p["plek"] * fbm(u / 1.6, v, 14., 3, p["zaad"] + 31, cel)
+        p = s.p; rv = p.get("rivier") or dict(ophoping=0., kaal=0.); a, b = s.rivier(x, y); u = x * s.w[0] + y * s.w[1]; v = -x * s.w[1] + y * s.w[0]; z = s.groot(x, y, cel); D = p["sneeuw"] + p["duin"] * fbm(u / 2.8, v, 3.4, 3, p["zaad"] + 30, cel) + p["plek"] * fbm(u / 1.6, v, 14., 3, p["zaad"] + 31, cel)
         vu = u + .5 * fbm(x, y, 2.2, 2, 33); t = fbm(vu / 4.2, v + .15 * perlin(u / 1.3, v / 1.3, 34), .62, 3, p["zaad"] + 35, cel); t2 = fbm((vu + .10) / 4.2, v + .15 * perlin((u + .1) / 1.3, v / 1.3, 34), .62, 3, p["zaad"] + 35, cel); waar = zacht(fbm(u / 1.5, v, 6.5, 2, p["zaad"] + 36), -.18, .28)
         S = p["sastrugi"] * waar * (zacht(t, -.02, .13) + .55 * np.clip((t - t2) * 5, -.5, 1)); fase = u / p["ribbel"] + 1.5 * perlin(x / .9, y / .9, 37) + .55 * perlin(x / .31, y / .31, 39) + 2.2 * perlin(x / 3.1, y / 3.1, 40); rib = .5 + .5 * np.sin(6.283 * fase + .7 * np.sin(6.283 * fase)); past = 1 if cel is None else 1 - zacht(cel / p["ribbel"], .15, .35); S += p["ribbelhoog"] * rib * past * (1 - .8 * waar) * zacht(fbm(x, y, 3.2, 3, p["zaad"] + 38), .0, .38)
-        oever = np.exp(-((a - b - .6) / 1.7) ** 2) * p["rivier"]["ophoping"] * (.7 + .6 * perlin(x / 6, y / 6, 45)); w = 1 - zacht(a, b - 1.2, b + 1.6 + .8 * perlin(x / 3, y / 3, 44)); D = D * (1 - .55 * w) + oever
-        z = z + w * np.minimum(s.ijs() - z, 0) + D + S - w * p["rivier"]["kaal"]; kern = 1 - zacht(np.hypot((x - .2) / 1.5, y), 1.2, 3.6); z = z * (1 - kern) + kern * (p["voetdiepte"] + .35 * (z - s.groot(x, y, cel) - p["sneeuw"]))
+        oever = np.exp(-((a - b - .6) / 1.7) ** 2) * rv["ophoping"] * (.7 + .6 * perlin(x / 6, y / 6, 45)); w = 1 - zacht(a, b - 1.2, b + 1.6 + .8 * perlin(x / 3, y / 3, 44)); D = D * (1 - .55 * w) + oever
+        z = z + w * np.minimum(s.ijs() - z, 0) + D + S - w * rv["kaal"]; kern = s.onder(x, y, "sneeuw"); z = z * (1 - kern) + kern * (p["voetdiepte"] + .35 * (z - s.groot(x, y, cel) - p["sneeuw"]))
         for X, Y, r, h in p.get("vrij", ()): w = np.exp(-((x - X) ** 2 + (y - Y) ** 2) / r ** 2); z = z - w * np.maximum(z - h, 0)      # plek waar de sneeuw laag blijft
         for r in s.rotsen:         # opgewaaid tegen steen: hoog aan de loefzijde, lange staart aan de lijzijde, een kuil ernaast
             dx, dy = x - r["x"], y - r["y"]; g = r["straal"]; m = np.hypot(dx, dy) < 9 * g

@@ -6,6 +6,10 @@ disable-model-invocation: true
 
 Lees CLAUDE.md en gebruik de vraag of het bestandspad uit de invoer. Neem een eerder opgeslagen versie als uitgangspunt als die beschikbaar is. Benoem ontbrekende informatie en onderscheid een lesplan van uitgevoerd werk.
 
+## Wat Genesis al heeft
+
+Voor een volledig nieuw wezen begin je met `/nieuw-creature`. `python tools/genesis/zoek.py verhoudingen` toont hoe de mammoet zijn maten bewaart. Leg de gekozen maten vast in een wezenprofiel, met per kenmerk een bron. `tools/genesis/keuring.py` controleert schofthoogte, breedte en aantal voeten. Een AI-studie telt niet als bron voor een maat.
+
 ## Voorbereiding
 
 Maak een tabel met schouderhoogte, romplengte, heuphoogte en kopbreedte als verhoudingen tot één bekende maat. Label schattingen. Begin bij de mammoet met hoog voorlichaam, aflopende rug, kop en bekken. Plaats de slagtanden bij de bovenkaak.

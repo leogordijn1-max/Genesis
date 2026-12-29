@@ -6,6 +6,10 @@ disable-model-invocation: true
 
 Lees CLAUDE.md en gebruik de vraag of het bestandspad uit de invoer. Neem een eerder opgeslagen versie als uitgangspunt als die beschikbaar is. Benoem ontbrekende informatie en onderscheid een lesplan van uitgevoerd werk.
 
+## Wat Genesis al heeft
+
+`python tools/genesis/zoek.py vorm` toont de rekenende aanpak met zachte minima. Geleerd bij de mammoet: maak elke aansluiting apart zacht, een oksel strak en een rug ruim. Maak plooien als losse lijnen met een begin en een eind. Een golfpatroon oogt als wasbord. Bewaar scheefheid voor het laatst.
+
 ## Voorbereiding
 
 Dupliceer de blockout. Houd ogen, slagtanden en onderdelen die los bewegen apart. Controleer objectscale. Gebruik Voxel Remesh alleen op de werkkopie voor samengevoegde volumes. Doe dat vóór UV's, skinning en Multires.

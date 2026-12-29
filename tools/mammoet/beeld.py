@@ -29,7 +29,8 @@ H = {
     "voorpoot": ((-.3, -1, .05), (-.75, -.5, 1.0), 2.4, 1.0), "staart": ((1, -.5, .12), (1.7, 0, 1.75), 2.0, 1.0),
     "schouder": ((-.25, -1, .15), (-.6, -.5, 1.8), "80", .85),
 }
-sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = 1 if a.silhouet else a.samples
+sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import apparaat
+sc = bpy.context.scene; sc.render.engine = "CYCLES"; apparaat_info = apparaat.kies(sc); sc.cycles.samples = 1 if a.silhouet else a.samples
 sc.cycles.use_denoising = not a.silhouet; sc.cycles.max_bounces = 3; sc.render.image_settings.file_format = "PNG"
 sc.render.use_persistent_data = True; sc.view_settings.view_transform = "Standard" if a.silhouet else "AgX"
 sc.world = w = bpy.data.worlds.new("studio")
@@ -68,4 +69,4 @@ for naam in (a.hoeken.split(",") if a.hoeken else [k for k in H if k not in ("sl
             o.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
         v.hide_render = naam == "boven"
     sc.render.filepath = str(uit / (naam + ".png")); t = time.time(); bpy.ops.render.render(write_still=True); tijd[naam] = round(time.time() - t, 1)
-(uit / "tijden.json").write_text(json.dumps(dict(blender=bpy.app.version_string, breed=a.breed, samples=sc.cycles.samples, seconden=tijd), indent=2))
+(uit / "tijden.json").write_text(json.dumps(dict(blender=bpy.app.version_string, apparaat=apparaat_info, breed=a.breed, samples=sc.cycles.samples, seconden=tijd), indent=2))

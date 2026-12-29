@@ -30,8 +30,8 @@ def lichte_huid(stof="mammoet_huid", masker="vacht_d_wol"):
     b = N("ShaderNodeBsdfPrincipled"); b.inputs["Roughness"].default_value = .75; b.inputs["Specular IOR Level"].default_value = .2; L(m.outputs[2], b.inputs["Base Color"]); e = N("ShaderNodeOutputMaterial"); e.target = "EEVEE"; L(b.outputs[0], e.inputs[0])
 
 
-def bouw(sc, standaard="Balanced"):
-    lichte_huid()
+def bouw(sc, standaard="Balanced", stof="mammoet_huid"):
+    lichte_huid(stof)
     sc[SLEUTEL] = 1; sc.id_properties_ui(SLEUTEL).update(items=[(n.upper().replace(" ", "_"), LABEL[i], f"{d:.0%} van de haren in het werkvenster", "NONE", i) for i, (n, d, _) in enumerate(PROFIELEN)], default=1, description="Haren in het werkvenster; de render blijft 100%"); kies(standaard, sc)
     for o in lagen():
         m = o.modifiers[0]

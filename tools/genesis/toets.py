@@ -1,0 +1,149 @@
+"""Toetst de bibliotheek. Elk deel staat los, dus je kunt ze naast elkaar draaien.
+
+python tools/genesis/toets.py [deel ...]       zonder deel: alles, met drie tegelijk. Gebruik de Python van Blender of een eigen Python 3.
+  gegevens     profielen, technieken, verwijzingen en documentatie (geen Blender)
+  modules      losse onderdelen op zelfgemaakte proefgegevens
+  mammoet      nieuwe vormbouw, houding, terrein en voetafdrukken tegen de oorspronkelijke code en vastgelegde waarden
+  keten        proefvorm: vorm, vacht, bakken, sneeuw; daarna een kleine wereld met render
+  bestanden    lokale modellen: aanwezig, keuring van v014, contact met de grond
+Uitvoer komt in cache/toets. Ontbrekende lokale bestanden geven 'overgeslagen', geen goedkeuring.
+"""
+import json, os, shutil, subprocess, sys, time
+from pathlib import Path
+sys.dont_write_bytecode = True; H = Path(__file__).resolve().parent; T = H.parent; R = T.parent; UIT = R / "cache/toets"; sys.path.insert(0, str(T))
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf8")
+UITSLAG = []
+
+
+def eis(naam, goed, extra=""): UITSLAG.append((naam, bool(goed))); print(("GOED  " if goed else "FOUT  ") + naam + (f"  ({extra})" if extra != "" else ""), flush=True)
+
+
+def over(naam, reden): UITSLAG.append((naam, None)); print(f"OVER  {naam}  ({reden})", flush=True)
+
+
+def blender():
+    for p in (os.environ.get("BLENDER"), shutil.which("blender"), *sorted(Path("C:/Program Files/Blender Foundation").glob("*/blender.exe"), reverse=True)):
+        if p and Path(p).is_file(): return str(p)
+    raise SystemExit("Blender niet gevonden; zet de omgevingsvariabele BLENDER")
+
+
+def draai(script, *arg, bestand=None):
+    r = subprocess.run([blender(), "-b", *([str(bestand)] if bestand else ["--factory-startup"]), "--python-exit-code", "1", "-P", str(script), "--", *map(str, arg)], capture_output=True, text=True, encoding="utf8", errors="replace", cwd=R); return r.returncode, r.stdout + r.stderr
+
+
+def namen_in(pad):
+    import ast
+    uit = set()
+    for n in ast.parse(pad.read_text(encoding="utf8")).body:
+        if isinstance(n, (ast.FunctionDef, ast.ClassDef)): uit.add(n.name)
+        for t in getattr(n, "targets", []): uit |= {q.id for q in ast.walk(t) if isinstance(q, ast.Name)}
+    return uit
+
+
+def bestaat(verwijzing):
+    """'groep/module:naam' of 'genesis.module:naam' -> bestaat het bestand en de naam erin?"""
+    m, _, naam = verwijzing.partition(":"); pad = T / (m.replace(".", "/") + ".py"); return pad.is_file() and (not naam or naam in namen_in(pad))
+
+
+def gegevens():
+    import re, genesis
+    from genesis import schema, zoek
+    for soort, haal in (("creatures", genesis.creature), ("werelden", genesis.wereld)):
+        for n in genesis.namen(soort):
+            p = haal(n); fout, bouw = schema.controleer(p, soort); eis(f"profiel {soort}/{n}", not fout, "; ".join(fout)); weg = [v for v in schema.verwijzingen(p) if not bestaat(v.split(":")[0]) or not bestaat(v) and "_winter" not in v]; eis(f"verwijzingen {n}", not weg, ", ".join(weg)); weg = [v for v in p.VERSLAGEN if not (R / v).is_dir()]; eis(f"verslagen {n}", not weg, ", ".join(weg))
+    ids = [t["id"] for t in zoek.TECHNIEKEN]; eis("technieken hebben een eigen id", len(set(ids)) == len(ids), len(ids)); velden = {"id", "domein", "wat", "modules", "wanneer", "niet", "knoppen", "combineert", "fouten", "waarom", "status", "hergebruik", "bewijs"}
+    mis = [t["id"] for t in zoek.TECHNIEKEN if set(t) != velden or t["status"] not in ("getest", "deels", "experimenteel", "afgeraden") or t["hergebruik"] not in ("direct", "aanpassen", "naslag")]; eis("technieken zijn compleet", not mis, ", ".join(mis))
+    mis = [f"{t['id']}: {m}" for t in zoek.TECHNIEKEN for m in t["modules"] if not bestaat(m)]; eis("modules van technieken bestaan", not mis, ", ".join(mis)); mis = [f"{t['id']}: {c}" for t in zoek.TECHNIEKEN for c in t["combineert"] if c not in ids]; eis("combinaties bestaan", not mis, ", ".join(mis)); mis = [t["bewijs"] for t in zoek.TECHNIEKEN if not (R / t["bewijs"]).is_file()]; eis("bewijs bestaat", not mis, ", ".join(mis))
+    weg = []
+    for d in [*(R / "docs").rglob("*.md"), *(R / ".claude/skills").rglob("*.md"), R / "README.md"]:
+        for l in re.findall(r"\]\(([^)#\s]+)", d.read_text(encoding="utf8")):
+            if not l.startswith(("http", "mailto")) and not (d.parent / l).exists(): weg.append(f"{d.relative_to(R).as_posix()} -> {l}")
+    eis("links in documentatie en skills", not weg, "; ".join(weg)[:600]); r = subprocess.run([sys.executable, str(T / "controle.py")], capture_output=True, text=True, encoding="utf8", errors="replace"); eis("controle.py", r.returncode == 0, (r.stdout + r.stderr).strip()[-160:])
+
+
+def modules():
+    import bpy, numpy as np, genesis
+    from genesis import vormbouw, houding, keuring, kader, meten, proefvorm
+    for a in ("wereld/stoffen", "dier/stoffen", "wereld/scene", "wereld/gebergte", "wereld/weer", "wereld/detail", "vacht/groom", "vacht/sneeuw", "vacht/weergave", "vacht/profielen.wolf", "vacht/profielen.mammoet_v014", "wereld/profielen.mammoetsteppe_winter", "dier/beeld", "dier/lijfvelden", "huidstudie/velden", "huidstudie/kaart", "retopo/net", "retopo/huid", "retopo/diagnose", "retopo/herstel", "retopo/uvherstel", "retopo/vervorm", "mammoet/sdf", "mammoet/plooi", "mammoet/houding"):
+        try: genesis.haal(a); f = ""
+        except Exception as e: f = repr(e)
+        eis("laden " + a, not f, f)
+    eis("twee keer stoffen.py blijft gescheiden", hasattr(genesis.haal("wereld/stoffen"), "sneeuw") and hasattr(genesis.haal("dier/stoffen"), "ivoor") and not hasattr(genesis.haal("wereld/stoffen"), "ivoor"))
+    # vorm in meters en dezelfde vorm op een andere maas
+    V, F, _ = vormbouw.huid(proefvorm.spec(), .03, (-.85, -.5, -.06), (.85, .5, 1.45), eenheid=.007, grond=0., n=4, melding=lambda s: None); V2, F2, _ = vormbouw.huid(proefvorm.spec(), .022, (-.85, -.5, -.06), (.85, .5, 1.45), eenheid=.007, grond=0., n=4, melding=lambda s: None); a, b = keuring.net(V, F), keuring.net(V2, F2)
+    eis("vormbouw: gesloten, een deel, vierhoeken", a["open_randen"] == a["niet_manifold"] == 0 and a["delen"] == 1 and a["vierhoeken"] == 1, a); eis("vormbouw: inhoud gelijk bij andere maas", abs(a["inhoud_m3"] / b["inhoud_m3"] - 1) < .01, f"{a['inhoud_m3']} en {b['inhoud_m3']} m3"); c = keuring.contact(V2, .03); eis("contact: drie poten op hun plek", len(c) == 3 and max(min(np.hypot(q["midden"][0] - x, q["midden"][1] - y) for q in c) for x, y in proefvorm.POTEN) < .01, [q["midden"] for q in c])
+    m, f = keuring.keur(V2, F2, dict(voeten=4)); eis("keuring meldt een fout aantal voeten", len(f) == 1 and "voeten" in f[0], f); G = [g for g in F[1:]]; eis("keuring ziet een gat", keuring.net(V, np.array(G))["open_randen"] == 4)
+    t = np.linspace(0, 1, 30); pad = np.stack([t, 0 * t, .3 * t * t, .05 * (1 - .8 * t), .05 * (1 - .8 * t)], 1); v, f = vormbouw.veeg(pad, 24); q = keuring.net(v, [np.array(x) for x in f]); eis("veeg: gesloten buis", q["open_randen"] == q["niet_manifold"] == 0 and q["inhoud_m3"] > 0, q["inhoud_m3"])
+    W = houding.pas_toe(V, [dict(soort="draai", as_=(0, 0, 1), punt=(0, 0, 0), graden=90, gewicht=lambda R: np.ones(len(R))), dict(soort="schuif", vector=(9, 9, 9), alleen=("tand",), gewicht=lambda R: np.ones(len(R)))]); eis("houding: vol gewicht is een starre draaiing", np.abs(W - np.stack([-V[:, 1], V[:, 0], V[:, 2]], 1)).max() < 1e-9)
+    for r in ("driekwart", "zij", "voor", "boven"):
+        plek, doel, mm = kader.kader(V, r); k = (doel - plek) / np.linalg.norm(doel - plek); op = np.array([0, 0, 1.]); u = np.cross(k, op); u /= np.linalg.norm(u); w = np.cross(u, k); d = (V - plek) @ k; x, y = np.abs((V - plek) @ u / d).max() / (18 / mm), np.abs((V - plek) @ w / d).max() / (18 / mm * .5625); eis(f"kader {r}: past en vult het beeld", max(x, y) <= 1 and max(x, y) > .85, f"{x:.2f} x {y:.2f}")
+    # wereld zonder rivier, zonder dier, en met een spoor in een andere richting
+    af, te, pr = genesis.haal("wereld/afdruk"), genesis.haal("wereld/terrein"), genesis.haal("wereld/profielen.mammoetsteppe"); p = {k: w for k, w in pr.TERREIN.items() if k not in ("rivier", "vrij")}; x, y = np.meshgrid(np.linspace(-30, 60, 120), np.linspace(-30, 60, 120)); x, y = x.ravel(), y.ravel(); z = te.Terrein(p).alles(x, y); eis("terrein zonder rivier en zonder dier", np.isfinite(z["z"]).all() and np.ptp(z["z"]) < 8 and (z["z"] >= z["bodem"] - 1e-9).all(), f"hoogteverschil {np.ptp(z['z']):.1f} m")
+    voet = dict(midden=(0., 0.), straal=np.full(48, .1), zool=0., zaad=3); s = np.array([q["midden"] for q in af.spoor([{**voet, "richting": (0, 1)}], 1., 5)]); eis("spoor loopt tegen de looprichting in", (np.diff(s[:, 1]) > 0).all() and s[:, 1].max() < -.7 and np.abs(s[:, 0]).max() < .4)
+    gb = genesis.haal("wereld/gebergte"); g = dict(net=(160, 60), lengte=9000., diepte=3000., hoogte=600., golf=1500., zaad=5, stappen=8, snij=.03, dicht=2., flank=(20., 35.), helt=(.8, .6), wind=(1, 0), breuk=48., macht=.42, fijn=1); h1, h2 = gb.groei(g), gb.groei(g); eis("bergen: zelfde zaad, zelfde berg", np.array_equal(h1[0], h2[0]) and np.isfinite(h1[0]).all())
+    # rimpels: na het gelijktrekken moet de fase tussen buren kloppen met de gevraagde breedte
+    ve = genesis.haal("huidstudie/velden"); n = 70; gx, gy = np.meshgrid(np.arange(n) * .002, np.arange(n) * .002); P = np.stack([gx, gy, 0 * gx], -1).reshape(-1, 3); i = np.arange(n * n).reshape(n, n)[:-1, :-1].ravel(); Q = np.stack([i, i + 1, i + n + 1, i + n], 1); a_, b_ = ve.ribben(Q); N = np.tile([0, 0, 1.], (len(P), 1)); d = np.tile([0, 1., 0], (len(P), 1)); z, w = ve.golf(P, N, d, np.full(len(P), .016), a_, b_, 1, 200); D = P[b_] - P[a_]; f = (D * w[a_]).sum(1) * 2 * np.pi / .016; e = np.abs(np.angle(z[b_] * np.conj(z[a_] * np.exp(1j * f)))); eis("rimpelveld: gevraagde breedte komt terug", np.median(e) < .15, f"mediane fasefout {np.median(e):.3f} rad")
+    hu = genesis.haal("retopo/huid"); K = np.array([[x, y, z] for x in (0, 1) for y in (0, 1) for z in (0, 1)], float); k = np.array([[0, 1, 3, 2], [4, 6, 7, 5]]); U = np.array([[[0, 0], [.2, 0], [.2, .2], [0, .2]], [[.5, 0], [.7, 0], [.7, .2], [.5, .2]]]); s, om, _ = hu.rek(K, k, U); eis("uv: twee eilanden, geen rek", len(set(hu.eilanden(U, k))) == 2 and np.abs(s - 1).max() < 1e-6)
+    M = meten.meet(lambda: time.sleep(.6), 200); eis("meten: tijd en geheugen", .5 < M["seconden"] < 5 and (M["ram_mb"] > 50 or sys.platform != "win32"), M)
+    sn = genesis.haal("vacht/sneeuw"); vv = sn.verwering("auto", np.array([-.7, -.4, 0]), np.array([.7, .4, 1.3])); eis("verwering schaalt mee met de hoogte", vv["laag"][1] < .25 and vv["kop"][1] < 1.3, vv["laag"])
+
+
+def mammoet():
+    import bpy, numpy as np, genesis
+    from genesis import vormbouw, houding, keuring
+    w = genesis.creature("mammoet"); q = w.TECHNIEK; s = q["schaal"]; oud = UIT / "mammoet-oud.blend"; UIT.mkdir(parents=True, exist_ok=True); oud.unlink(missing_ok=True); c, t = draai(T / "mammoet/bouw.py", oud, "--voxel", .03); eis("oorspronkelijke bouw.py draait", c == 0, t[-300:] if c else "")
+    V, F, _ = vormbouw.huid(dict(paden=[T / q["vorm"]["map"]], klasse=q["vorm"]["klasse"], args=q["vorm"]["args"]), .03 / s, q["laag"], q["hoog"], q["dicht"], grond=q["grond"], melding=lambda s: None); V = (V - np.array(q["oorsprong"])) * s
+    bpy.ops.wm.open_mainfile(filepath=str(oud)); A, G = keuring.punten(bpy.data.objects["huid"]); gelijk = np.array_equal(F, G); eis("vormbouw geeft dezelfde huid als bouw.py", gelijk and np.abs(A - V).max() < 1e-5, f"{len(V)} punten, grootste verschil {np.abs(A - V).max() * 1000 if gelijk else -1:.5f} mm")
+    m, f = keuring.keur(V, F, w.KEUR, w.STAND); eis("keuring van de basisvorm", not f, f or f"{m['schoft']} m schoft, {m['voeten']} voeten"); oudh = genesis.haal("mammoet/houding")
+    for deel, slurf in (("huid", True), ("slagtand", False)): d = np.abs(oudh.warp(V, slurf) - houding.pas_toe(V, w.houding(), deel)).max(); eis(f"houding als gegevens is gelijk ({deel})", d < 1e-9, f"{d:.1e} m")
+    # terrein met de vastgelegde zolen van v014
+    ref = json.loads((H / "referentie.json").read_text(encoding="utf8")); af, te = genesis.haal("wereld/afdruk"), genesis.haal("wereld/terrein"); Z = [dict(midden=tuple(q["midden"]), straal=np.array(q["straal"]), zool=q["zool"], oud=0., zaad=q["zaad"], richting=(-1, 0), rand=.045) for q in ref["zolen"]]
+    for naam in ("mammoetsteppe", "mammoetsteppe_winter"):
+        x = terreinproef(te, af, genesis.haal("wereld/profielen." + naam), w.STAND, Z); d = {k: max(abs(a - b) for a, b in zip(x[k], ref[naam][k])) for k in ref[naam]}; eis(f"terrein {naam} gelijk aan fase 6B", max(d.values()) < 1e-5, f"grootste afwijking {max(d.values()):.1e}")
+
+
+def terreinproef(te, af, pr, stand, Z):
+    """Een paar kentallen per veld op vaste plekken; genoeg om elke wijziging in de formules te zien."""
+    import numpy as np
+    p = {**pr.TERREIN, "wind": pr.WIND, "kern": stand["kern"], "vlakte": stand["vlakte"]}; TT = te.Terrein(p, af.spoor(Z, pr.STAP["pas"], pr.STAP["eerder"]) + Z, [dict(x=x, y=y, straal=s, zaad=z) for x, y, s, z in pr.ROTSEN]); r = np.random.default_rng(1); n = 60000; d = 200 * r.random(n) ** 2.5; h = r.random(n) * 6.2832; u = TT.alles(d * np.cos(h), d * np.sin(h), np.maximum(d * .002, .01)); return {k: [round(float(q), 7) for q in (w.astype(float).mean(), w.astype(float).std(), *w[::6000])] for k, w in u.items()}
+
+
+def keten():
+    import genesis
+    UIT.mkdir(parents=True, exist_ok=True); w, b, s = UIT / "werk-vorm.blend", UIT / "bak-vorm.blend", UIT / "winter-vorm.blend"
+    for naam, scr, arg, bron in (("proefvorm met vacht", H / "proefvorm.py", (w, "vacht"), None), ("bakken", T / "vacht/bak.py", (b, 1, 1, "PROEF_KLAAR"), w), ("sneeuw op maat van de vorm", T / "vacht/sneeuw.py", (b, s, "--wezen", "auto", "--korrels", 20000), None)):
+        c, t = draai(scr, *arg, bestand=bron); eis(naam, c == 0 and arg[0].is_file(), t[-500:] if c else next((l for l in reversed(t.splitlines()) if l.startswith(("PROEF", "GEBAK", "VERW"))), ""))
+        if c: return
+    p = UIT / "wereld-vorm.png"; p.unlink(missing_ok=True); c, t = draai(T / "wereld/scene.py", p, "--profiel", "mammoetsteppe_winter", "--licht", "gezicht_zon", "--dier", s, "--wezen", "auto", "--plek=5.2,-4.4,1.1,0,0,.8,50,5.6", "--fijn", .03, "--breed", 640, "--samples", 32, "--zonder", "ADEM"); eis("wereld met de proefvorm", c == 0 and p.is_file(), t[-500:] if c else next((l for l in t.splitlines() if l.startswith("BEELD")), "")); eis("wereld vindt drie zolen zonder profiel", t.count("ZOOL") == 3, t.count("ZOOL"))
+
+    p = UIT / "wereld-kaal.png"; p.unlink(missing_ok=True); c, t = draai(T / "wereld/scene.py", p, "--profiel", "proefvlakte", "--camera", "A", "--licht", "ochtend", "--dier", "geen", "--fijn", .04, "--breed", 640, "--samples", 24); eis("kleinste wereldprofiel, zonder rivier, stenen en dier", c == 0 and p.is_file(), t[-700:] if c else next((l for l in t.splitlines() if l.startswith("BEELD")), ""))
+
+def bestanden():
+    import genesis
+    for soort, haal in (("creatures", genesis.creature), ("werelden", genesis.wereld)):
+        for n in genesis.namen(soort):
+            for k, f in haal(n).BESTANDEN.items(): (eis if (R / f).is_file() else over)(f"{n}: {k}", True if (R / f).is_file() else "niet in Git: " + f)
+    w = genesis.creature("mammoet"); f = R / w.BESTANDEN["model"]; UIT.mkdir(parents=True, exist_ok=True)
+    if not f.is_file(): return over("keuring v014", "model ontbreekt")
+    c, t = draai(H / "keuring.py", UIT / "keur-v014.json", "--wezen", "mammoet", bestand=f); eis("keuring v014 in houding", c == 0, t[-300:] if c else "")
+
+
+DELEN = dict(gegevens=gegevens, modules=modules, mammoet=mammoet, keten=keten, bestanden=bestanden); IN_BLENDER = ("modules", "mammoet")
+
+
+def main():
+    binnen = "--" in sys.argv; a = sys.argv[sys.argv.index("--") + 1:] if binnen else sys.argv[1:]
+    if [q for q in a if q not in DELEN]: raise SystemExit(__doc__)
+    if len(a) != 1:      # elk deel een eigen proces; keten is de enige met een render
+        from concurrent.futures import ThreadPoolExecutor
+        def een(d): t = time.time(); r = subprocess.run([sys.executable, __file__, d], capture_output=True, text=True, encoding="utf8", errors="replace"); return d, r, time.time() - t
+        fout = 0
+        with ThreadPoolExecutor(3) as ex:
+            for d, r, t in ex.map(een, a or DELEN): print(f"\n== {d}, {t:.0f} s\n{r.stdout.strip()}" + (f"\n{r.stderr.strip()[-600:]}" if r.returncode else ""), flush=True); fout += r.returncode != 0
+        print("\nALLES GOED" if not fout else f"\n{fout} DEEL/DELEN MET FOUTEN"); raise SystemExit(bool(fout))
+    if a[0] in IN_BLENDER and not binnen: c, t = draai(__file__, a[0]); print("\n".join(l for l in t.splitlines() if l.startswith(("GOED", "FOUT", "OVER", "UITSLAG", "Traceback", "  File")) or "Error" in l)); raise SystemExit(c)
+    DELEN[a[0]](); n = [sum(g is w for _, g in UITSLAG) for w in (True, False, None)]; print(f"UITSLAG {a[0]}: {n[0]} goed, {n[1]} fout, {n[2]} overgeslagen", flush=True)
+    if n[1] or not n[0]: raise SystemExit(1)
+
+
+if __name__ == "__main__": main()

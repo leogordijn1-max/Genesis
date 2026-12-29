@@ -1,0 +1,505 @@
+{
+ "stappen": {
+  "v005": {
+   "seconden": 29.4,
+   "code": 0
+  },
+  "net": {
+   "seconden": 91.4,
+   "code": 0
+  },
+  "v006": {
+   "seconden": 12.3,
+   "code": 0
+  },
+  "diagnose1": {
+   "seconden": 8.5,
+   "code": 0
+  },
+  "herstel1": {
+   "seconden": 15.2,
+   "code": 0
+  },
+  "diagnose2": {
+   "seconden": 4.4,
+   "code": 0
+  },
+  "herstel2": {
+   "seconden": 11.3,
+   "code": 0
+  },
+  "v007": {
+   "seconden": 10.5,
+   "code": 0
+  },
+  "vervormtest": {
+   "seconden": 4.7,
+   "code": 0
+  },
+  "basis": {
+   "seconden": 12.1,
+   "code": 0
+  },
+  "velden": {
+   "seconden": 38.1,
+   "code": 0
+  },
+  "gebieden": {
+   "seconden": 2.8,
+   "code": 0
+  },
+  "lijfvelden": {
+   "seconden": 47.4,
+   "code": 0
+  },
+  "huidkaarten": {
+   "seconden": 101.1,
+   "code": 0
+  },
+  "v012": {
+   "seconden": 12.6,
+   "code": 0
+  },
+  "v014": {
+   "seconden": 34.1,
+   "code": 0
+  },
+  "houding": {
+   "seconden": 17.6,
+   "code": 0
+  },
+  "stap": {
+   "seconden": 18.0,
+   "code": 0
+  },
+  "bak-vol": {
+   "seconden": 78.3,
+   "code": 0
+  },
+  "bak-licht": {
+   "seconden": 18.4,
+   "code": 0
+  },
+  "winter-vol": {
+   "seconden": 53.1,
+   "code": 0
+  },
+  "winter-licht": {
+   "seconden": 6.4,
+   "code": 0
+  },
+  "steppe": {
+   "seconden": 73.7,
+   "code": 0
+  }
+ },
+ "vergelijking": {
+  "mammoth-v005": {
+   "onderdelen": 5,
+   "ontbreekt": [],
+   "exact": 4,
+   "andere_telling": {},
+   "afwijking_mm": {
+    "huid": {
+     "mediaan": 0.0,
+     "p99": 0.0,
+     "max": 0.011
+    }
+   }
+  },
+  "mammoth-v007-retopo": {
+   "onderdelen": 10,
+   "ontbreekt": [],
+   "exact": 8,
+   "andere_telling": {},
+   "afwijking_mm": {
+    "v005_huid": {
+     "mediaan": 0.0,
+     "p99": 0.0,
+     "max": 0.011,
+     "boven_1mm": 0.0
+    },
+    "mammoet_huid": {
+     "mediaan": 0.0,
+     "p99": 0.0006,
+     "max": 0.046,
+     "boven_1mm": 0.0
+    }
+   }
+  },
+  "mammoth-v012": {
+   "onderdelen": 45,
+   "ontbreekt": [],
+   "exact": 8,
+   "andere_telling": {},
+   "afwijking_mm": {
+    "huid/oog": {
+     "mediaan": 0.0,
+     "p99": 3982.4338,
+     "max": 4428.533,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.1188
+    },
+    "slagtand.L": {
+     "mediaan": 0.0,
+     "p99": 1884.0961,
+     "max": 2045.664,
+     "boven_1mm": 0.37489,
+     "vorm_max": 0.0
+    },
+    "huid/slurf": {
+     "mediaan": 0.0,
+     "p99": 5138.628,
+     "max": 5708.633,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.118
+    },
+    "huid/rust": {
+     "mediaan": 0.0,
+     "p99": 3982.4338,
+     "max": 4428.533,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.1188
+    },
+    "huid": {
+     "mediaan": 0.0,
+     "p99": 3982.4338,
+     "max": 4428.533,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.1188
+    },
+    "huid/oog_half": {
+     "mediaan": 0.0,
+     "p99": 3982.4338,
+     "max": 4428.533,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.1188
+    },
+    "slagtand.R": {
+     "mediaan": 0.0,
+     "p99": 1931.6341,
+     "max": 2099.02,
+     "boven_1mm": 0.37492,
+     "vorm_max": 0.0
+    }
+   }
+  },
+  "mammoth-v014": {
+   "onderdelen": 49,
+   "ontbreekt": [],
+   "exact": 8,
+   "andere_telling": {},
+   "afwijking_mm": {
+    "slagtand.L": {
+     "mediaan": 0.0,
+     "p99": 1884.0961,
+     "max": 2045.664,
+     "boven_1mm": 0.37489,
+     "vorm_max": 0.0
+    },
+    "gidsen_tussen": {
+     "mediaan": 0.0,
+     "p99": 1.682,
+     "max": 149.672,
+     "boven_1mm": 0.01068,
+     "vorm_max": 54.2439
+    },
+    "huid/oog": {
+     "mediaan": 0.0,
+     "p99": 3982.4338,
+     "max": 4428.533,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.1188
+    },
+    "huid/slurf": {
+     "mediaan": 0.0,
+     "p99": 5138.628,
+     "max": 5708.633,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.118
+    },
+    "slagtand.R": {
+     "mediaan": 0.0,
+     "p99": 1931.6341,
+     "max": 2099.02,
+     "boven_1mm": 0.37486,
+     "vorm_max": 0.0
+    },
+    "huid": {
+     "mediaan": 0.0,
+     "p99": 3982.4338,
+     "max": 4428.533,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.1188
+    },
+    "gidsen_wol": {
+     "mediaan": 0.0,
+     "p99": 0.004,
+     "max": 109.505,
+     "boven_1mm": 0.00907,
+     "vorm_max": 53.1115
+    },
+    "huid/oog_half": {
+     "mediaan": 0.0,
+     "p99": 3982.4338,
+     "max": 4428.533,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.1188
+    },
+    "gidsen_boven": {
+     "mediaan": 0.0,
+     "p99": 3.0803,
+     "max": 502.927,
+     "boven_1mm": 0.01398,
+     "vorm_max": 127.6089
+    },
+    "gidsen_dek": {
+     "mediaan": 0.0,
+     "p99": 2.4242,
+     "max": 339.507,
+     "boven_1mm": 0.01231,
+     "vorm_max": 42.7854
+    },
+    "huid/rust": {
+     "mediaan": 0.0,
+     "p99": 3982.4338,
+     "max": 4428.533,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.1188
+    }
+   }
+  },
+  "mammoth-v014-stap": {
+   "onderdelen": 93,
+   "ontbreekt": [],
+   "exact": 32,
+   "andere_telling": {},
+   "afwijking_mm": {
+    "slagtand.R": {
+     "mediaan": 0.0,
+     "p99": 1931.6341,
+     "max": 2099.02,
+     "boven_1mm": 0.37486,
+     "vorm_max": 0.0
+    },
+    "huid/rust": {
+     "mediaan": 0.0,
+     "p99": 3982.4338,
+     "max": 4428.533,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.1188
+    },
+    "slagtand.L/stap": {
+     "mediaan": 0.0,
+     "p99": 1884.096,
+     "max": 2045.664,
+     "boven_1mm": 0.37489,
+     "vorm_max": 0.0
+    },
+    "slagtand.L/rust": {
+     "mediaan": 0.0,
+     "p99": 1884.0961,
+     "max": 2045.664,
+     "boven_1mm": 0.37489,
+     "vorm_max": 0.0
+    },
+    "huid/stap": {
+     "mediaan": 0.0,
+     "p99": 4529.5486,
+     "max": 4977.634,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.1186
+    },
+    "gidsen_wol": {
+     "mediaan": 0.0,
+     "p99": 0.004,
+     "max": 109.505,
+     "boven_1mm": 0.00907,
+     "vorm_max": 53.1115
+    },
+    "slagtand.R/houding": {
+     "mediaan": 0.0,
+     "p99": 1931.6341,
+     "max": 2099.02,
+     "boven_1mm": 0.37486,
+     "vorm_max": 0.0
+    },
+    "huid": {
+     "mediaan": 0.0,
+     "p99": 3982.4338,
+     "max": 4428.533,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.1188
+    },
+    "slagtand.R/stap": {
+     "mediaan": 0.0,
+     "p99": 1931.6341,
+     "max": 2099.02,
+     "boven_1mm": 0.37486,
+     "vorm_max": 0.0
+    },
+    "huid/oog": {
+     "mediaan": 0.0,
+     "p99": 3982.4338,
+     "max": 4428.533,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.1188
+    },
+    "slagtand.R/rust": {
+     "mediaan": 0.0,
+     "p99": 1931.6341,
+     "max": 2099.02,
+     "boven_1mm": 0.37486,
+     "vorm_max": 0.0
+    },
+    "slagtand.L": {
+     "mediaan": 0.0,
+     "p99": 1884.0961,
+     "max": 2045.664,
+     "boven_1mm": 0.37489,
+     "vorm_max": 0.0
+    },
+    "huid/slurf": {
+     "mediaan": 0.0,
+     "p99": 5138.628,
+     "max": 5708.633,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.118
+    },
+    "gidsen_boven": {
+     "mediaan": 0.0,
+     "p99": 3.0803,
+     "max": 502.927,
+     "boven_1mm": 0.01398,
+     "vorm_max": 127.6089
+    },
+    "gidsen_dek": {
+     "mediaan": 0.0,
+     "p99": 2.4242,
+     "max": 339.507,
+     "boven_1mm": 0.01231,
+     "vorm_max": 42.7854
+    },
+    "huid/oog_half": {
+     "mediaan": 0.0,
+     "p99": 3982.4338,
+     "max": 4428.533,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.1188
+    },
+    "slagtand.L/houding": {
+     "mediaan": 0.0,
+     "p99": 1884.096,
+     "max": 2045.663,
+     "boven_1mm": 0.37489,
+     "vorm_max": 0.0
+    },
+    "huid/houding": {
+     "mediaan": 0.0,
+     "p99": 3956.6677,
+     "max": 4382.675,
+     "boven_1mm": 0.2187,
+     "vorm_max": 0.1187
+    },
+    "gidsen_tussen": {
+     "mediaan": 0.0,
+     "p99": 1.682,
+     "max": 149.672,
+     "boven_1mm": 0.01068,
+     "vorm_max": 54.2439
+    }
+   }
+  },
+  "mammoet-bak-vol": {
+   "onderdelen": 21,
+   "ontbreekt": [],
+   "exact": 8,
+   "andere_telling": {
+    "vacht_dek": [
+     19454625,
+     19454595
+    ],
+    "vacht_wol": [
+     20443707,
+     20443671
+    ],
+    "vacht_tussen": [
+     15173884,
+     15173906
+    ]
+   },
+   "afwijking_mm": {
+    "huid": {
+     "mediaan": 0.0,
+     "p99": 4529.5486,
+     "max": 4977.634
+    },
+    "slagtand.R": {
+     "mediaan": 0.0,
+     "p99": 1931.6341,
+     "max": 2099.02
+    },
+    "vacht_boven": {
+     "mediaan": 0.0,
+     "p99": 5.0868,
+     "max": 119.081
+    },
+    "slagtand.L": {
+     "mediaan": 0.0,
+     "p99": 1884.096,
+     "max": 2045.664
+    }
+   }
+  },
+  "mammoet-winter-licht": {
+   "onderdelen": 21,
+   "ontbreekt": [],
+   "exact": 8,
+   "andere_telling": {},
+   "afwijking_mm": {
+    "slagtand.L": {
+     "mediaan": 0.0,
+     "p99": 1884.096,
+     "max": 2045.664
+    },
+    "huid": {
+     "mediaan": 0.0,
+     "p99": 4529.5486,
+     "max": 4977.634
+    },
+    "vacht_wol": {
+     "mediaan": 0.0,
+     "p99": 4.9135,
+     "max": 35.705
+    },
+    "vacht_boven": {
+     "mediaan": 0.0,
+     "p99": 5.3219,
+     "max": 63.192
+    },
+    "vacht_dek": {
+     "mediaan": 0.0,
+     "p99": 2.1365,
+     "max": 69.609
+    },
+    "slagtand.R": {
+     "mediaan": 0.0,
+     "p99": 1931.6341,
+     "max": 2099.02
+    },
+    "vacht_tussen": {
+     "mediaan": 0.0,
+     "p99": 1.697,
+     "max": 88.179
+    }
+   }
+  },
+  "steppe-v002": {
+   "onderdelen": 62,
+   "ontbreekt": [],
+   "exact": 59,
+   "andere_telling": {},
+   "afwijking_mm": {}
+  }
+ }
+}

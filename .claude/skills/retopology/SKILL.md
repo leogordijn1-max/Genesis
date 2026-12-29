@@ -6,6 +6,10 @@ disable-model-invocation: true
 
 Lees CLAUDE.md en gebruik de vraag of het bestandspad uit de invoer. Neem een eerder opgeslagen versie als uitgangspunt als die beschikbaar is. Benoem ontbrekende informatie en onderscheid een lesplan van uitgevoerd werk.
 
+## Wat Genesis al heeft
+
+`python tools/genesis/zoek.py topologie` toont het ringennet, de reparatie en waarom QuadriFlow is afgevallen: nul gesloten ringen tegen 88 tot 100 procent. Geleerd: een aftakking begint als rechthoek met polen op de hoeken, elk gewricht krijgt drie ringen, detail gaat per Multires-laag en haren horen op de basisvorm. Strijklicht laat fouten zien die een draadmodel verbergt.
+
 ## Voorbereiding
 
 Bewaar de sculpt als projectiedoel. Markeer ooglid, kaakhoek, slurfbochten en gewrichten. Begin met een halve laag quads, Mirror met clipping en Shrinkwrap met kleine offset. Controleer op projectie door dunne oren.

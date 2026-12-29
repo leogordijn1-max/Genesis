@@ -4,6 +4,7 @@ from pathlib import Path
 import bpy, numpy as np
 from ruis import zacht, fbm, perlin
 CACHE = Path(__file__).resolve().parents[2] / "cache/wereld"
+VERSIE = 2          # ophogen als de berekening verandert, anders komt de oude kaart uit de tussenopslag
 
 
 def slijt(h, cel, druppels, stappen=70, zaad=1, kracht=.35):
@@ -33,6 +34,8 @@ def puin(h, cel, hoek=38., keer=20):
 
 def kaart(p):
     sleutel = hashlib.md5(json.dumps(p, sort_keys=True).encode()).hexdigest()[:10]; f = CACHE / f"berg_{sleutel}.npy"
+    if f.exists(): print("KAART", f.name, "uit fase 6A; bij een schone berekening kan de verre keten afwijken"); return np.load(f)
+    f = CACHE / f"berg_v{VERSIE}_{sleutel}.npy"
     if f.exists(): return np.load(f)
     nx, ny = p["net"]; L, B = p["lengte"], p["diepte"]; X, Y = np.meshgrid(np.linspace(0, L, nx), np.linspace(0, B, ny)); g = p["golf"]; wx = X + .35 * g * fbm(X, Y, g * .9, 3, p["zaad"] + 1); wy = Y + .35 * g * fbm(X, Y, g * .9, 3, p["zaad"] + 2)
     vorm = zacht(Y / B, 0, .55) * (1 - zacht(Y / B, .75, 1.)); top = np.clip(.55 + .95 * fbm(X, Y * .4, g * 2.6, 3, p["zaad"] + 3), .12, 1.15); h = p["hoogte"] * vorm * top * (.30 + .70 * np.clip(.5 + .75 * fbm(wx, wy, g, 7, p["zaad"], None, .48, True), 0, 1.4)); cel = L / nx

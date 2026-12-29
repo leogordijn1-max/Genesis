@@ -6,6 +6,10 @@ disable-model-invocation: true
 
 Lees CLAUDE.md en gebruik de vraag of het bestandspad uit de invoer. Neem een eerder opgeslagen versie als uitgangspunt als die beschikbaar is. Benoem ontbrekende informatie en onderscheid een lesplan van uitgevoerd werk.
 
+## Wat Genesis al heeft
+
+De generator in `tools/vacht` werkt op elk dier met vierhoeken en UV's: `python tools/genesis/zoek.py vacht` en docs/fase5/hergebruik.md. Maak een profiel, geen nieuwe code. Geleerd: verhoog de dichtheid tot de gemiddelde kleur niet meer verandert, geef de kap een stroomrichting, houd de staart als eigen groep en beoordeel licht nooit met tien procent van de haren.
+
 ## Voorbereiding
 
 Kies een schouderpatch op de huid met UV's. Maak Hair Curves gekoppeld aan de huid. Kam enkele gidsen met de groeirichting mee. Houd neus, oogleden en de rand van de slagtanden vrij met een masker.

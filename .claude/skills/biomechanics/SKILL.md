@@ -6,6 +6,10 @@ disable-model-invocation: true
 
 Lees CLAUDE.md en gebruik de vraag of het bestandspad uit de invoer. Neem een eerder opgeslagen versie als uitgangspunt als die beschikbaar is. Benoem ontbrekende informatie en onderscheid een lesplan van uitgevoerd werk.
 
+## Wat Genesis al heeft
+
+De houding van v014 staat stil en is geen stap uit een cyclus. `python tools/genesis/zoek.py houding` toont hoe die als gegevens is vastgelegd. `tools/genesis/keuring.py` meet waar zolen de grond raken; gebruik dat per frame voor de drift.
+
 ## Voorbereiding
 
 Begin met twee seconden zonder haar. Markeer per voet wereldpositie, eerste contact, maximale belasting en loskomen. Gebruik een olifant als bewegingsreferentie voor de mammoet en benoem onzekerheden.

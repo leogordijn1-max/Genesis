@@ -5,12 +5,13 @@ blender -b HUID.blend --python-exit-code 1 -P tools/retopo/baktest.py -- UITMAP 
 import sys, time
 from pathlib import Path
 import bpy, numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import apparaat
 
 
 def main():
     a = sys.argv[sys.argv.index("--") + 1:]; map_ = Path(a[0]).resolve(); map_.mkdir(parents=True, exist_ok=True); px = int(a[1]) if len(a) > 1 else 2048
     o, bron = bpy.data.objects["mammoet_huid"], bpy.data.objects["v005_huid"]; bron.hide_render = False; bron.hide_select = False; bron.hide_set(False); mr = o.modifiers["Multires"]
-    mr.levels = mr.render_levels = 1; sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = 1
+    mr.levels = mr.render_levels = 1; sc = bpy.context.scene; sc.render.engine = "CYCLES"; apparaat.kies(sc); sc.cycles.samples = 1
     for q in bpy.data.objects: q.select_set(False)
     im = bpy.data.images.new("bak", px, px, alpha=False, float_buffer=False); im.colorspace_settings.name = "Non-Color"
     for m in o.data.materials: n = m.node_tree.nodes.new("ShaderNodeTexImage"); n.image = im; m.node_tree.nodes.active = n

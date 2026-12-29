@@ -1,9 +1,9 @@
 """Vacht uitrekenen en als kale haren opslaan. Zelfde haren als de render, zonder dat Blender ze tijdens het renderen opnieuw hoeft te bouwen.
 
-blender -b MODEL.blend --python-exit-code 1 -P tools/vacht/bak.py -- UIT.blend [deel] [dikte]
+blender -b MODEL.blend --python-exit-code 1 -P tools/vacht/bak.py -- UIT.blend [deel] [dikte] [naam]
 
 deel 1 = alle haren (eindkwaliteit), bijvoorbeeld .12 met dikte 2.6 voor een lichte werkkopie. Lagen gaan een voor een, dus het geheugen blijft laag.
-UIT bevat een collectie MAMMOET om in een andere scene te koppelen. De vacht staat vast in de huidige houding: na een andere pose opnieuw bakken.
+UIT bevat een collectie (naam, standaard MAMMOET_KLAAR) om in een andere scene te koppelen. De vacht staat vast in de huidige houding: na een andere pose opnieuw bakken.
 """
 import sys, time
 from pathlib import Path
@@ -27,9 +27,9 @@ for o in lagen:
     b.materials.append(stof); klaar.append((o.name[6:], b)); som += k; print("LAAG", o.name, k, "haren", n, "punten", f"{time.time() - t0:.0f}s", beeld.geheugen(), "MB", flush=True); del P, R, A
 for o in [o for o in D.objects if o.type == "CURVES"]: D.objects.remove(o)
 for g in [g for g in D.hair_curves if not g.name.startswith("bak_")]: D.hair_curves.remove(g)
-C = D.collections.new("MAMMOET_KLAAR"); sc = bpy.context.scene; sc.collection.children.link(C)
+C = D.collections.new(arg[3] if len(arg) > 3 else "MAMMOET_KLAAR"); sc = bpy.context.scene; sc.collection.children.link(C)
 for naam, b in klaar: o = D.objects.new("vacht_" + naam, b); C.objects.link(o)
 for o in [o for o in D.objects if o.type == "MESH"]:
     C.objects.link(o); k = o.data.shape_keys       # vorm vastzetten; de lege sleutels kosten per stuk evenveel geheugen als het net
-    if k: v = np.empty(len(o.data.vertices) * 3, np.float32); actief = max(k.key_blocks[1:], key=lambda s: s.value); actief.data.foreach_get("co", v); o.shape_key_clear(); o.data.vertices.foreach_set("co", v); o.data.update()
+    if k: v = np.empty(len(o.data.vertices) * 3, np.float32); actief = max(k.key_blocks[1:], key=lambda s: s.value, default=k.reference_key); actief.data.foreach_get("co", v); o.shape_key_clear(); o.data.vertices.foreach_set("co", v); o.data.update()
 D.libraries.write(str(uit), {C}, fake_user=True, compress=False); print("GEBAKKEN", uit.name, som, "haren", round(uit.stat().st_size / 1e6), "MB", f"{time.time() - t0:.0f}s")

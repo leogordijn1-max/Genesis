@@ -24,7 +24,9 @@ size=max((hi-lo).length,0.01)
 for o in sc.objects:
     if o not in objects: o.hide_render=True
 sc.render.engine='CYCLES'
-sc.cycles.device='CPU'
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import apparaat
+device=apparaat.kies(sc)
 sc.cycles.samples=6
 sc.cycles.use_denoising=False
 sc.render.resolution_x=sc.render.resolution_y=480
@@ -48,7 +50,7 @@ cam.data.ortho_scale=size*1.12
 cam.data.clip_start=size*.001
 cam.data.clip_end=size*12
 out.mkdir(parents=True,exist_ok=False)
-report=dict(version=bpy.app.version_string,meshes=len(objects),bbox=list(hi-lo),seconds={})
+report=dict(version=bpy.app.version_string,device=device,meshes=len(objects),bbox=list(hi-lo),seconds={})
 for key,vec in [('side',(0,-1,0)),('front',(-1,0,0)),('back',(1,0,0)),('threequarter',(-1,-1,.3))]:
     d=Vector(vec).normalized()
     cam.location=center+d*size*3

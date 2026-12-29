@@ -1,0 +1,24 @@
+# Wat nog gebouwd moet worden
+
+Deze systemen bestaan niet. De tabel zegt wat elk systeem nodig heeft en wat er al klaarligt. De aanpak is een voorstel en is nergens getest.
+
+| Systeem | Wat er klaarligt | Wat ontbreekt | Eerste proef |
+|---|---|---|---|
+| Schubben en platen | UV, huidkaart met hoogte in mm, keratinestof, richtingsveld van de rimpels | plaatsing in rijen met overlap, maat per lichaamsdeel, vervorming bij buigen | vlak van 20 cm met drie maten schub, gebogen om een cilinder |
+| Veren | gidsharen, groeirichting, bakken, pigment | schacht met baarden, dakpanvolgorde, dons, slagpennen aan botten | een veer van dichtbij, daarna een rij van twaalf |
+| Vleugels met vlies | `houding.keten`, huidstof met doorschijnen | botten als waaier, dun dubbelzijdig vlies, plooien bij invouwen | een vleugel open en dicht, met dezelfde huid |
+| Klauwen en hoorns | `vormbouw.veeg`, keratine- en ivoorstof | groeirand, inzet in de huid, slijtage per vorm | een klauw in een voetkussen |
+| Handen | ringennet, `deksel`, vorm met zachte minima | aftakking van vijf vingers, plooien in de handpalm, nagels per vinger | losse hand met drie gebogen vingers |
+| Exoskelet | `veeg`, keratinestof, keuring op doorsteek | losse platen met harde randen, gewrichtsvliezen, dunne glans | een poot met drie segmenten |
+| Tentakels en staarten als grijper | `houding.keten`, slurfplooien | zuignappen, contact met voorwerpen | een krul om een cilinder |
+| Fantasie-onderdelen: gloed, kristal, slijm | nodehulp `Net`, wervelveld | stoffen met eigen licht, brekende vormen in huid | een stof per keer op de proefvorm |
+| Rig en beweging | ringen bij gewrichten, vervormtest, houding als gegevens | skelet, gewichten, spierbehoud, looptest | een poot met vaste voet; begin met `/creature-rigging` |
+| Andere klimaten | terrein, stenen, bergen, licht | gras in blad, bomen, zand, modder, water in beweging, regen | dezelfde steppe in de zomer |
+| Spleetpupil en facetoog | oogbol, vocht, ooglidvorm | andere irisvorm | een oog in close-up |
+
+## Zo voeg je een systeem toe
+
+1. Maak een kleine proef op de [proefvorm](../../tools/genesis/proefvorm.py) of op een vlak. Niet meteen op een heel dier.
+2. Zet de rekenkern in een module die niets van een soort weet. Alles wat per dier verschilt, is invoer.
+3. Zet het onderdeel in [schema.py](../../tools/genesis/schema.py) van `open` naar `getest`, zodra er een meting en een bekeken beeld is.
+4. Voeg een toets en een techniek toe. De opdracht `/kennis-toevoegen` heeft de lijst.
