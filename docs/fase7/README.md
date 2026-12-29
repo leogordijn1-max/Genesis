@@ -60,6 +60,8 @@ Deze proeven tonen dat de code draait. Ze zeggen niets over hoe mooi een ander d
 
 `python tools/genesis/toets.py` controleert profielen, links, imports, losse modules, gelijkheid met de mammoet, de proefvorm en lokale bestanden. Als proef heb ik in een kopie twee getallen iets veranderd: 1 cm in de houding en 1 cm in het terrein. De toets gaf vier fouten, zoals bedoeld.
 
+De eindcontrole met de back-up vond nog een fout: de proefvorm overschreef `cache/wereld/zolen.npy` van de mammoet. Elk wezen heeft nu een eigen bestand. Het origineel is teruggezet en alle bewaarde bestanden zijn weer gelijk aan de back-up van voor deze fase.
+
 ## Bekende beperkingen
 
 - De keten is op één echt dier getest.

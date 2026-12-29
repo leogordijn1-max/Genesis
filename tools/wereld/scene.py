@@ -52,6 +52,11 @@ def verspreid(r, n, cam, k, fov, rmin, rmax, macht=1.6):
     a = k + r.uniform(-fov / 2 - .18, fov / 2 + .18, n); d = rmin + (rmax - rmin) * r.random(n) ** macht; return cam[0] + d * np.cos(a), cam[1] + d * np.sin(a), d
 
 
+def spoorbestand(pr, a):
+    """Laatste zolen per wezen, voor --spoor zonder dier. De mammoet houdt de naam uit fase 6."""
+    naam = getattr(a, "wezen", "") or getattr(pr, "WEZEN", "") or "auto"; return W.parents[1] / "cache/wereld" / ("zolen.npy" if naam == "mammoet" else f"zolen_{naam}.npy")
+
+
 def stand(pr, a):
     """Alles wat de wereld over het dier moet weten: zolen, looprichting, vrije plekken. Staat in het wezenprofiel, niet hier."""
     naam = getattr(a, "wezen", "") or getattr(pr, "WEZEN", ""); return getattr(genesis.creature(naam), "STAND", {}) if naam and naam != "auto" else {}
@@ -61,8 +66,8 @@ def bouw(sc, pr, cam, doel, mm, a, lg):
     t0 = time.time(); r = np.random.default_rng(pr.TERREIN["zaad"]); voeten = []; pr.TERREIN["wind"] = pr.WIND; st = stand(pr, a); pr.TERREIN.update({k: st[k] for k in ("kern", "vlakte") if k in st}); wh = float(np.arctan2(pr.WIND[1], pr.WIND[0]))
     if a.dier != "geen" or a.voeten:
         bron = a.voeten or a.dier; dep = bpy.context.evaluated_depsgraph_get(); huid = next((o for o in D.objects if o.name == "huid"), None)
-        if huid: v = np.empty(len(huid.data.vertices) * 3, np.float32); huid.data.vertices.foreach_get("co", v); M = np.array(huid.matrix_world); v = v.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]; voeten = zolen(v, pr.STAP["rand"], zool=st.get("zool"), richting=st.get("richting", (-1, 0))); (W.parents[1] / "cache/wereld").mkdir(parents=True, exist_ok=True); np.save(W.parents[1] / "cache/wereld/zolen.npy", np.array(voeten, dtype=object), allow_pickle=True)
-    elif a.spoor: voeten = list(np.load(W.parents[1] / "cache/wereld/zolen.npy", allow_pickle=True))
+        if huid: v = np.empty(len(huid.data.vertices) * 3, np.float32); huid.data.vertices.foreach_get("co", v); M = np.array(huid.matrix_world); v = v.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]; voeten = zolen(v, pr.STAP["rand"], zool=st.get("zool"), richting=st.get("richting", (-1, 0))); (W.parents[1] / "cache/wereld").mkdir(parents=True, exist_ok=True); np.save(spoorbestand(pr, a), np.array(voeten, dtype=object), allow_pickle=True)
+    elif a.spoor: voeten = list(np.load(spoorbestand(pr, a), allow_pickle=True))
     alle = afdruk.spoor(voeten, pr.STAP["pas"], pr.STAP["eerder"]) + voeten
     k = doel - cam; hoek = float(np.arctan2(k.y, k.x)); fov = 2 * np.arctan(18 / mm); stenen = [dict(x=x, y=y, straal=s, zaad=z) for x, y, s, z in pr.ROTSEN] + [dict(x=x, y=y, straal=s, zaad=z) for x, y, s, z in getattr(pr, "VOORGROND", {}).get(a.camera, ())]; TT = terrein.Terrein(pr.TERREIN, alle, stenen); af = float(np.hypot(k.x, k.y))
     o, G, *_ = terrein.net(TT, (cam.x, cam.y), (k.x, k.y), fov, (max(.6, af - 6.5), af + 6.5), fijn=a.fijn, hoekpunten=int(min(3600, (fov + .24) * af / a.fijn))); o.data.materials.append(stoffen.sneeuw({**pr.SNEEUW, "windhoek": wh}, lg)); in_groep(sc, "TERREIN", [o]); print("TERREIN", len(o.data.vertices), "punten", f"{time.time() - t0:.0f}s", flush=True)
