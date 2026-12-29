@@ -1,0 +1,59 @@
+{
+ "knipperen_L": {
+  "voor_doorsnijdend": 323,
+  "voor_binnen_hoornvlies": 1045,
+  "rust": 0,
+  "na": {
+   "0.25": {
+    "doorsnijdend": 0,
+    "in_oog": 0,
+    "kleinste_mm": 33.8
+   },
+   "0.5": {
+    "doorsnijdend": 0,
+    "in_oog": 0,
+    "kleinste_mm": 34.18
+   },
+   "0.75": {
+    "doorsnijdend": 24,
+    "in_oog": 0,
+    "kleinste_mm": 34.54
+   },
+   "1.0": {
+    "doorsnijdend": 69,
+    "in_oog": 0,
+    "kleinste_mm": 34.87
+   }
+  }
+ },
+ "knipperen_R": {
+  "voor_doorsnijdend": 331,
+  "voor_binnen_hoornvlies": 1046,
+  "rust": 0,
+  "na": {
+   "0.25": {
+    "doorsnijdend": 0,
+    "in_oog": 0,
+    "kleinste_mm": 33.59
+   },
+   "0.5": {
+    "doorsnijdend": 0,
+    "in_oog": 0,
+    "kleinste_mm": 34.04
+   },
+   "0.75": {
+    "doorsnijdend": 12,
+    "in_oog": 0,
+    "kleinste_mm": 34.47
+   },
+   "1.0": {
+    "doorsnijdend": 64,
+    "in_oog": 0,
+    "kleinste_mm": 34.87
+   }
+  }
+ },
+ "hoornvlies_top_mm": 33.84,
+ "slagtand_L_zichtbaar_m": 3.23,
+ "slagtand_R_zichtbaar_m": 3.31
+}

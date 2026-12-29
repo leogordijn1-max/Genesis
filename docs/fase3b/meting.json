@@ -1,0 +1,182 @@
+{
+ "zij": {
+  "seconden": 12.6,
+  "vram_piek_mb": 5265,
+  "breed": 1920,
+  "samples": 256,
+  "pixel": 1.0,
+  "licht": "buiten",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "driekwart": {
+  "seconden": 12.7,
+  "vram_piek_mb": 5271,
+  "breed": 1920,
+  "samples": 256,
+  "pixel": 1.0,
+  "licht": "buiten",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "portret": {
+  "seconden": 35.8,
+  "vram_piek_mb": 11690,
+  "breed": 1920,
+  "samples": 256,
+  "pixel": 1.0,
+  "licht": "buiten",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "cinema_studio": {
+  "seconden": 16.2,
+  "vram_piek_mb": 4847,
+  "breed": 1920,
+  "samples": 256,
+  "pixel": 1.0,
+  "licht": "studio",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "oogmacro": {
+  "seconden": 25.8,
+  "vram_piek_mb": 10445,
+  "breed": 1600,
+  "samples": 256,
+  "pixel": 1.6,
+  "licht": "buiten",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "tandbasis": {
+  "seconden": 29.5,
+  "vram_piek_mb": 11585,
+  "breed": 1600,
+  "samples": 256,
+  "pixel": 1.3,
+  "licht": "buiten",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "voet": {
+  "seconden": 17.1,
+  "vram_piek_mb": 6665,
+  "breed": 1600,
+  "samples": 256,
+  "pixel": 1.3,
+  "licht": "buiten",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "flank": {
+  "seconden": 20.8,
+  "vram_piek_mb": 8467,
+  "breed": 1600,
+  "samples": 256,
+  "pixel": 1.3,
+  "licht": "buiten",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "zij_neutraal": {
+  "seconden": 9.0,
+  "vram_piek_mb": 4139,
+  "breed": 1400,
+  "samples": 128,
+  "pixel": 1.2,
+  "licht": "neutraal",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "driekwart_neutraal": {
+  "seconden": 9.1,
+  "vram_piek_mb": 4147,
+  "breed": 1400,
+  "samples": 128,
+  "pixel": 1.2,
+  "licht": "neutraal",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "portret_neutraal": {
+  "seconden": 18.3,
+  "vram_piek_mb": 7044,
+  "breed": 1400,
+  "samples": 128,
+  "pixel": 1.2,
+  "licht": "neutraal",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "oogmacro_neutraal": {
+  "seconden": 17.2,
+  "vram_piek_mb": 9020,
+  "breed": 1200,
+  "samples": 128,
+  "pixel": 1.4,
+  "licht": "neutraal",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "tandbasis_neutraal": {
+  "seconden": 16.9,
+  "vram_piek_mb": 8212,
+  "breed": 1200,
+  "samples": 128,
+  "pixel": 1.4,
+  "licht": "neutraal",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "voet_neutraal": {
+  "seconden": 11.2,
+  "vram_piek_mb": 5240,
+  "breed": 1200,
+  "samples": 128,
+  "pixel": 1.4,
+  "licht": "neutraal",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "flank_neutraal": {
+  "seconden": 13.4,
+  "vram_piek_mb": 6130,
+  "breed": 1200,
+  "samples": 128,
+  "pixel": 1.4,
+  "licht": "neutraal",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "zool_neutraal": {
+  "seconden": 14.2,
+  "vram_piek_mb": 6302,
+  "breed": 1200,
+  "samples": 128,
+  "pixel": 1.4,
+  "licht": "neutraal",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "portret_zuinig": {
+  "seconden": 26.7,
+  "vram_piek_mb": 7744,
+  "breed": 1920,
+  "samples": 256,
+  "pixel": 1.5,
+  "licht": "buiten",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ },
+ "tandbasis_zuinig": {
+  "seconden": 22.3,
+  "vram_piek_mb": 8623,
+  "breed": 1600,
+  "samples": 256,
+  "pixel": 1.8,
+  "licht": "buiten",
+  "apparaat": "OPTIX",
+  "blender": "5.3.1"
+ }
+}
