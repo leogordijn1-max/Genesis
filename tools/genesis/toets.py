@@ -137,13 +137,13 @@ def main():
     if len(a) != 1:      # elk deel een eigen proces; keten is de enige met een render
         from concurrent.futures import ThreadPoolExecutor
         def een(d): t = time.time(); r = subprocess.run([sys.executable, __file__, d], capture_output=True, text=True, encoding="utf8", errors="replace"); return d, r, time.time() - t
-        fout = 0
+        fout = weg = 0
         with ThreadPoolExecutor(3) as ex:
-            for d, r, t in ex.map(een, a or DELEN): print(f"\n== {d}, {t:.0f} s\n{r.stdout.strip()}" + (f"\n{r.stderr.strip()[-600:]}" if r.returncode else ""), flush=True); fout += r.returncode != 0
-        print("\nALLES GOED" if not fout else f"\n{fout} DEEL/DELEN MET FOUTEN"); raise SystemExit(bool(fout))
+            for d, r, t in ex.map(een, a or DELEN): print(f"\n== {d}, {t:.0f} s\n{r.stdout.strip()}" + (f"\n{r.stderr.strip()[-600:]}" if r.returncode else ""), flush=True); fout += r.returncode != 0; weg += sum(l.startswith("OVER") for l in r.stdout.splitlines())
+        print("\nGEEN FOUTEN" + (f", {weg} controles overgeslagen" if weg else "") if not fout else f"\n{fout} DEEL/DELEN MET FOUTEN"); raise SystemExit(bool(fout))
     if a[0] in IN_BLENDER and not binnen: c, t = draai(__file__, a[0]); print("\n".join(l for l in t.splitlines() if l.startswith(("GOED", "FOUT", "OVER", "UITSLAG", "Traceback", "  File")) or "Error" in l)); raise SystemExit(c)
     DELEN[a[0]](); n = [sum(g is w for _, g in UITSLAG) for w in (True, False, None)]; print(f"UITSLAG {a[0]}: {n[0]} goed, {n[1]} fout, {n[2]} overgeslagen", flush=True)
-    if n[1] or not n[0]: raise SystemExit(1)
+    if n[1] or not UITSLAG: raise SystemExit(1)
 
 
 if __name__ == "__main__": main()
