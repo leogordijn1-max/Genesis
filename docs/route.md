@@ -23,7 +23,7 @@ Het uitgewerkte basismodel van fase 1 staat in [fase1](fase1/README.md), met scr
 
 ## Verder dan de mammoet
 
-Realtime spelen in Unreal is met een technische driepoot onderzocht in [fase 7.5B](fase7.5b/README.md). De mammoet zelf staat in [fase 7.5C](fase7.5c/README.md), met een viewer om eromheen te lopen.
+Realtime spelen in Unreal is met een technische driepoot onderzocht in [fase 7.5B](fase7.5b/README.md). De mammoet zelf staat in [fase 7.5C](fase7.5c/README.md), met een viewer om eromheen te lopen. Slurfpunt, ogen en vacht zijn verfijnd in [fase 7.5D](fase7.5d/README.md).
 
 Alles wat bij de mammoet geleerd is, staat doorzoekbaar in de [Genesis-bibliotheek](genesis/README.md). Begin een nieuw dier met `/nieuw-creature` en een nieuwe wereld met `/nieuwe-omgeving`.
 

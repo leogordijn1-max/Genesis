@@ -1,6 +1,6 @@
 """Overdracht van een volledig dier, deel 3 (Unreal): kaarten, stoffen, netten en grooms uit huid_uit.py en vacht_usd.py inlezen en toetsen.
 
-Start via tools/unreal/unreal.py dier UITMAP NAAM profiel.json [kaarten[=huid,tand]] [stoffen] [net] [groom=AANTAL ...]
+Start via tools/unreal/unreal.py dier UITMAP NAAM profiel.json [kaarten[=huid,tand]] [stoffen] [net[=ogen,vliezen]] [groom=AANTAL ...]
 Eerst kaarten, dan stoffen; net en grooms mogen daarna in aparte processen naast elkaar. Overschrijft alleen assets in /Game/Genesis/<NAAM>.
 Netten en grooms lopen via Interchange-USD, want alleen die weg neemt kleur, dikte en hemellicht per haarpunt mee.
 """
@@ -46,10 +46,11 @@ def main():
     for w in wat:
         if w.startswith("kaarten"): f = w.partition("=")[2].split(","); DS.kaarten(bron, doel, [n for n in tegels if not f[0] or n.split("_")[0] in f])
     if "stoffen" in wat: DS.stoffen(bron, doel, P, tegels)
-    S = {k: EL.load_asset(f"{doel}/MI_{k}") for k in tegels + ["slijmvlies", "bindvlies", "wimpers", "hoornvlies", "traanfilm"]}
-    if "net" in wat:
-        for n in [*P["delen"], "ogen", "vliezen"]: net(bron, doel, n, S)
-        for n in ("hoornvlies", "traanfilm"): net(bron, doel, n, S, nanite=False)
+    S = {k: EL.load_asset(f"{doel}/MI_{k}") for k in tegels + ["slijmvlies", "bindvlies", "wimpers", "traanfilm"] + ["vlies_" + n.split("_")[-1] for n in P["ogen"]["tegelnamen"]]}
+    for w in wat:
+        if w.split("=")[0] == "net":          # net=ogen,vliezen leest alleen die delen; de huid kost minuten
+            f = w.partition("=")[2].split(",")
+            for n in [q for q in (*P["delen"], "ogen", "vliezen", "hoornvlies", "traanfilm") if not f[0] or q in f]: net(bron, doel, n, S, nanite=n not in ("hoornvlies", "traanfilm"))
     if "kaartvacht" in wat: k = lees(bron / "T_lokken.png", doel, "T_lokken"); zet(k, srgb=False, compression_settings=unreal.TextureCompressionSettings.TC_BC7); bewaar(k); m = DS.variant(f"{doel}/MI_kaart", DS.haarkaart("/Game/Genesis/Stoffen/M_haarkaart", k), {}, dict(helderheid=.3, glans=.04), P["tinten"].get("vacht", {})); net(bron, doel, "kaarten", {"kaart": m})
     for w in wat:
         if w.startswith("groom="): n = w.split("=")[1]; groom(bron, doel, n, EL.load_asset(f"{doel}/MI_vacht"), lods=P["vacht"].get("lods", {}).get(n))

@@ -51,6 +51,19 @@ def kijker(naam, P):
       (`GroomComponent.SetGroomAsset` _h{i} "/Game/Genesis/{naam}/GR_{q["vacht"]}.GR_{q["vacht"]}"))
     {chr(10).join("    " + cc(o) for o in q["opdrachten"]).strip()})''')
     stand_ = lambda n: f'(`CharacterMovementComponent.SetMovementMode` :`self` (`self.CharacterMovement`) :`NewMovementMode` "MOVE_{n}")'; toets = lambda k, *s: f"(event `Key|{k}`\n  (params (Key))\n  (:`Pressed`\n    " + "\n    ".join(s) + "))"; as_ = lambda a, b: f'(- (`PlayerController.GetInputAnalogKeyState` _pc "{a}") (`PlayerController.GetInputAnalogKeyState` _pc "{b}"))'; schaduw = "\n  ".join(cc(f"r.HairStrands.Voxelization.DensityScale.{k} {w}") for k, w in P["vacht"]["schaduwdichtheid"].items())
+    A = P["vacht"].get("lod_afstand") or []; tel = "0"
+    for a in A: tel = f"(+ {tel} (select `bool` (> _af {g(a * 100)}) :`true` 1 :`false` 0))"
+    # Unreal's schermmaat voor haar stopt bij 1 en ziet dichtbij geen verschil; daarom telt hier de echte afstand tot de vacht
+    lod = "" if not A else f'''
+  (bind _la (`GameplayStatics.GetAllActorsWithTag` "dier"))
+  (for _ld _la
+    (bind (_o _e _s) (`KismetSystemLibrary.GetComponentBounds` (`Actor.GetComponentByClass` _ld "/Script/HairStrandsCore.GroomComponent")))
+    (bind _cp (`PlayerCameraManager.GetCameraLocation` (`GameplayStatics.GetPlayerCameraManager` 0)))
+    (bind _af (`KismetMathLibrary.Vector_Distance` _cp (`KismetMathLibrary.Vector_BoundedToBox` _cp (- _o _e) (+ _o _e))))
+    (bind _n {tel})
+    (if (not (== _n (`self.lod`)))
+      (set `self.lod` _n)
+      (`KismetSystemLibrary.ExecuteConsoleCommand` (`KismetStringLibrary.Concat_StrStr` "r.HairStrands.MinLOD " (`KismetStringLibrary.Conv_IntToString` _n)))))'''
     return "\n\n".join([f'''(event `ZetLicht`
   (switch `int` (`self.licht`)
   ''' + "\n  ".join(licht) + "))", '''(event `ZetStand`
@@ -77,7 +90,7 @@ def kijker(naam, P):
   (bind (_dx _dy) (`PlayerController.GetInputMouseDelta` _pc))
   (`Pawn.AddControllerYawInput` (* _dx 1.0))
   (`Pawn.AddControllerPitchInput` (* _dy -1.0))
-  (set `self.beeldtijd` (`KismetMathLibrary.Lerp` (`self.beeldtijd`) (`GameplayStatics.GetWorldDeltaSeconds`) 0.05)))''',
+  (set `self.beeldtijd` (`KismetMathLibrary.Lerp` (`self.beeldtijd`) (`GameplayStatics.GetWorldDeltaSeconds`) 0.05)){lod})''',
         "(event `Key|SpaceBar`\n  (params (Key))\n  (:`Pressed` (`Character.Jump`))\n  (:`Released` (`Character.StopJumping`)))",
         toets("V", "(set `self.vlieg` (not (`self.vlieg`)))", "(if (`self.vlieg`)", "  " + stand_("Flying"), "  (else " + stand_("Falling") + "))"),
         toets("L", f"(set `self.licht` (mod (+ (`self.licht`) 1) {len(L)}))", "(`self.ZetLicht`)"), *[toets(w, f"(set `self.stand` {i})", "(`self.ZetStand`)") for i, w in enumerate(("One", "Two", "Three")[:len(Q)])],
@@ -105,11 +118,14 @@ def vars_(b, d):
     for n,(t,w) in d.items():
         B.add_member_variable(b, n, B.get_basic_type_by_name(t) if t!='vector' else B.get_struct_type(unreal.Vector.static_struct())); B.set_blueprint_variable_instance_editable(b, n, True)
     B.compile_blueprint(b)
-nieuw = not E.does_asset_exist(p)
 b=bouw.blauwdruk(p, unreal.Character, [('ogen', unreal.CameraComponent, dict(use_pawn_control_rotation=True, relative_location=unreal.Vector(0,0,72), field_of_view=75.))])
-V=dict(licht=('int',0), stand=('int',1), vlieg=('bool',False), tekst=('bool',True), meten=('bool',False), snelheid=('real',170.), beeldtijd=('real',.016), standnaam=('string',''), lichtnaam=('string',''), thuis=('vector',None))
-if nieuw: vars_(b, V)
+V=dict(licht=('int',0), stand=('int',1), vlieg=('bool',False), tekst=('bool',True), meten=('bool',False), snelheid=('real',170.), beeldtijd=('real',.016), standnaam=('string',''), lichtnaam=('string',''), lod=('int',-1), thuis=('vector',None))
 c=unreal.get_default_object(E.load_blueprint_class(p))
+def mist(n):
+    try: c.get_editor_property(n); return False
+    except Exception: return True
+nieuw = {{n:w for n,w in V.items() if mist(n)}}
+if nieuw: vars_(b, nieuw); c=unreal.get_default_object(E.load_blueprint_class(p))
 for n,(t,w) in V.items():
     if w is not None: c.set_editor_property(n, w)
 m=c.character_movement; m.set_editor_property('jump_z_velocity', 380.); m.set_editor_property('braking_deceleration_flying', 1200.); m.set_editor_property('max_acceleration', 1600.); c.capsule_component.set_capsule_size(24, 90)

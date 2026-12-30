@@ -9,7 +9,7 @@ Scripts, profielen en documentatie staan in Git. Modellen, huidkaarten, renders 
 | `cache/basis.npz`, `cache/velden.npz`, `cache/3b` | huidvelden, nodig voor v012 en de vacht | ja, met `herbouw.py` | ja, scheelt rekenen |
 | `cache/wereld/berg_a57a1a5c21.npy` | verre bergketen van fase 6A | **nee**, de code gaf later een andere kaart | **ja** |
 | `cache/wereld`, overig | bergen, adem, stuifsneeuw | ja | nee |
-| `cache/unreal` | uitvoer, logboeken en ruwe metingen van fase 7.5B en 7.5C | ja; samenvatting staat in Git | nee |
+| `cache/unreal` | uitvoer, logboeken en ruwe metingen van fase 7.5B tot en met 7.5D | ja; samenvatting staat in Git | nee |
 | Unreal-project `GenesisWorld`, buiten deze map | levels, speler en geïmporteerde wezens | ja met `tools/unreal`, behalve wat je zelf in de editor maakt | **ja** |
 | `reviews` | vergelijkingen en metingen | deels | naar wens |
 

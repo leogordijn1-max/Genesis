@@ -13,6 +13,9 @@ def eis(naam, ok, w=""):
     global FOUT; FOUT += not ok; print("GOED " if ok else "FOUT ", naam, w, flush=True)
 
 
+PROFIEL = json.loads((H / "profielen/mammoet.json").read_text(encoding="utf8"))
+
+
 def main():
     uit = U.UIT / "kijkertoets"; uit.mkdir(parents=True, exist_ok=True); [q.unlink() for q in uit.glob("*") if q.is_file()]
     p = subprocess.Popen([str(U.BIN / "UnrealEditor.exe"), str(U.PROJECT), "/Game/Genesis/Lab/L_MammothShowcase", "-game", "-EnablePython", "-windowed", "-ResX=1280", "-ResY=720", "-NoSound", "-nosplash", "-unattended", f"-ExecCmds=py {(H / 'kijker_spel.py').as_posix()}", f"-abslog={uit / 'kijker.log'}"], env={**os.environ, "GENESIS_KIJKER": str(uit)}); rij = lambda: json.loads((uit / "kijker.json").read_text(encoding="utf8")); nu = lambda: rij()[-1]
@@ -44,7 +47,10 @@ def main():
         time.sleep(.3); eis("muiswiel maakt sneller", nu()["snelheid"] > 1.5 * s["snelheid"], round(nu()["snelheid"]))
         a, b, _ = druk("V"); eis("V vliegt", b["vlieg"]); a, b, _ = druk("E", duur=.8); hoog = b["z"]; eis("E omhoog", hoog - a["z"] > 50, round(hoog - a["z"])); time.sleep(.8); eis("blijft hangen", abs(nu()["z"] - hoog) < 60, round(nu()["z"] - hoog)); foto("vliegen"); a, b, _ = druk("Q", duur=.4); eis("Q omlaag", b["z"] < a["z"] - 15, round(b["z"] - a["z"])); a, b, _ = druk("V", na=1.8); eis("V landt", not b["vlieg"] and abs(b["z"] - s["z"]) < 8, round(b["z"] - s["z"]))
         a, b, _ = druk("R"); eis("R terug naar start", weg(b, s) < 5, round(weg(b, s)))
-        for k, n, g in (("EEN", 0, "GR_1500000"), ("DRIE", 2, "GR_200000"), ("TWEE", 1, "GR_400000")): a, b, _ = druk(k, na=1.5); eis("kwaliteit " + b["standnaam"], b["stand"] == n and b["groom"] == g, b["groom"])
+        if A := PROFIEL["vacht"].get("lod_afstand"):
+            druk("SHIFT", "W", duur=2.5); druk("R"); druk("SHIFT", "S", duur=2.); druk("R"); r = rij(); goed = [q["lod"] == sum(q["afstand"] > a for a in A) for q in r if min(abs(q["afstand"] - a) for a in A) > .15]; eis("vacht volgt de afstand", sum(goed) > .97 * len(goed) and len({q["lod"] for q in r}) > 1, f"{sum(goed)}/{len(goed)} beelden, stappen {sorted({q['lod'] for q in r})}, afstand {min(q['afstand'] for q in r):.1f}-{max(q['afstand'] for q in r):.1f} m")
+        eis("dier uit het juiste profiel", PROFIEL["stofmap"].split("/")[3] in s["pad"], s["pad"]); Q = list(PROFIEL["kwaliteit"].values())
+        for k, n, g in (("EEN", 0, f"GR_{Q[0]['vacht']}"), ("DRIE", 2, f"GR_{Q[2]['vacht']}"), ("TWEE", 1, f"GR_{Q[1]['vacht']}")): a, b, _ = druk(k, na=1.5); eis("kwaliteit " + b["standnaam"], b["stand"] == n and b["groom"] == g, b["groom"])
         for n, pp in ((1, "weergave_laag"), (2, "weergave_wolk"), (0, "weergave_dag")): a, b, _ = druk("L", na=1.5); eis("licht " + b["lichtnaam"], b["licht"] == n and b["pp"] == [pp], (b["zon"], b["pp"])); foto(f"licht{n}")
         a, b, _ = druk("F"); eis("F meetgegevens", b["meten"]); foto("meten"); druk("F"); a, b, _ = druk("H"); eis("H tekst weg", not b["tekst"]); foto("zonder"); druk("H")
         S = U.PROJECT.parent / "Saved/Screenshots/WindowsEditor"; er = set(S.glob("*")) if S.is_dir() else set(); druk("P", na=4); nieuw = (set(S.glob("*")) if S.is_dir() else set()) - er; eis("P bewaart foto", bool(nieuw), [q.name for q in nieuw]); eis("speler nog in leven", p.poll() is None)
@@ -55,4 +61,6 @@ def main():
     print("alles goed" if not FOUT else f"{FOUT} fout"); sys.exit(bool(FOUT))
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    import gpuwacht
+    with gpuwacht.Wacht(): main()

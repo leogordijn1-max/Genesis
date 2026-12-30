@@ -18,7 +18,7 @@ def main():
     if "standen" in k: reeks = [dict(naam=s, vacht=str(P["kwaliteit"][s]["vacht"]), opdrachten=P["kwaliteit"][s]["opdrachten"] + extra, afstanden=af) for s in k["standen"].split(",")]
     else: reeks = [dict(naam=v, vacht=v, opdrachten=extra, afstanden=af) for v in k["vacht"].split(",")]
     if "kosten" in k: basis = reeks[0]; terug = [c for _, _, q in KOSTEN for c in q]; reeks = [dict(basis, naam=n.replace(" ", "-"), opdrachten=basis["opdrachten"] + terug + q) for n, q, _ in KOSTEN] + [dict(basis, naam="zonder-vacht", vacht="geen", opdrachten=basis["opdrachten"] + terug)]
-    vast = VAST + [f"r.HairStrands.Voxelization.DensityScale.{q} {w}" for q, w in P["vacht"]["schaduwdichtheid"].items()]; j = uit / f"opdracht-{lab}.json"; j.write_text(json.dumps(dict(naam=a[1], label=lab, profiel=str(Path(a[2]).resolve()), uit=str(uit), level="/Game/Genesis/Lab/L_MammothShowcase", breed=1920, schillen=k.get("schillen") == "1", vast=vast, reeks=reeks, duur=float(k.get("duur", 3)))), encoding="utf8"); doel = uit / f"{lab}.json"; doel.unlink(missing_ok=True); (uit / "beeld.fout").unlink(missing_ok=True); [q.unlink() for q in M.CSVMAP.glob(f"{lab}_*.csv*")]; t = time.time()
+    vast = VAST + [f"r.HairStrands.Voxelization.DensityScale.{q} {w}" for q, w in P["vacht"]["schaduwdichtheid"].items()]; j = uit / f"opdracht-{lab}.json"; j.write_text(json.dumps(dict(naam=a[1], label=lab, profiel=str(Path(a[2]).resolve()), uit=str(uit), level="/Game/Genesis/Lab/L_MammothShowcase", breed=1920, schillen=k.get("schillen") == "1", vast=vast, reeks=reeks, duur=float(k.get("duur", 3)), lod_afstand=P["vacht"].get("lod_afstand"))), encoding="utf8"); doel = uit / f"{lab}.json"; doel.unlink(missing_ok=True); (uit / "beeld.fout").unlink(missing_ok=True); [q.unlink() for q in M.CSVMAP.glob(f"{lab}_*.csv*")]; t = time.time()
     p = subprocess.Popen([str(U.BIN / "UnrealEditor.exe"), str(U.PROJECT), "/Game/Genesis/Lab/L_MammothShowcase", "-game", "-EnablePython", "-windowed", f"-ResX={b}", f"-ResY={h}", "-ForceRes", "-RenderOffscreen", "-NoSound", "-nosplash", "-unattended", "-NoVSync", "-ini:Engine:[/Script/Engine.Engine]:bSmoothFrameRate=False", f"-ExecCmds=py {(H / 'dier_meting_spel.py').as_posix()}", f"-abslog={uit / (lab + '.log')}"], env={**os.environ, "GENESIS_METING": str(j), "GENESIS_MAP": str(H)}); g = M.Geheugen(p.pid); g.start()
     try: p.wait(60 + len(reeks) * (4 + len(af) * (float(k.get("duur", 3)) + 3)))
     except subprocess.TimeoutExpired: p.kill(); print("TE LANG, gestopt")
@@ -29,4 +29,6 @@ def main():
     for r in rij: print(f"  {r['stand']:>10} {r['afstand']:>5} fps {r['fps']:>6} laag {r['fps_1pct_laag']:>6} gpu {r['gpu_ms']} spel {r['spel_ms']} teken {r['teken_ms']} vram {r['vram_mb']} ram {r['ram_mb']} hap {r['haperingen']}")
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    import gpuwacht; gpuwacht.verbied(sys.argv[1:] + [o for q in json.loads(Path(sys.argv[3]).read_text(encoding="utf8")).get("kwaliteit", {}).values() for o in q["opdrachten"]] if len(sys.argv) > 3 else [])
+    with gpuwacht.Wacht(): main()

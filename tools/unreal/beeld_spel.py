@@ -22,9 +22,10 @@ def grondlicht(l, schaduw=.7):
 
 def licht(n):
     l = P["licht"][n]; z = met("zon"); r = l["zonrichting"]; z.set_actor_rotation(unreal.MathLibrary.make_rot_from_x(V(-r[0], r[1], -r[2])), False); c = z.light_component; c.set_intensity(l["zon"]); c.set_light_color(LC(*l["zonkleur"], 1), True); c.set_light_source_angle(l["zonbreed"]); k = mid("koepel")
-    for q in ("top", "horizon"): k.set_vector_parameter_value(q, LC(*l["hemel"], 1))
+    kk = l.get("koepel", {}) if O.get("viewerlicht") else {}
+    for q in ("top", "horizon"): k.set_vector_parameter_value(q, LC(*kk.get(q, l["hemel"]), 1))
     k.set_vector_parameter_value("grond", LC(*grondlicht(l), 1))
-    k.set_scalar_parameter_value("wolken", 0.); mid("grond").set_vector_parameter_value("kleur", LC(*l["grond"], 1)); pp = met("weergave"); s = pp.get_editor_property("settings"); m = unreal.MaterialLibrary.create_dynamic_material_instance(wereld(), unreal.load_object(None, "/Game/Genesis/Stoffen/M_agx.M_agx")); m.set_scalar_parameter_value("belichting", 2 ** l["belichting"]); s.set_editor_property("weighted_blendables", unreal.WeightedBlendables(array=[unreal.WeightedBlendable(1., m)])); pp.set_editor_property("settings", s); MID["agx"] = m
+    k.set_scalar_parameter_value("wolken", kk.get("wolken", 0.)); mid("grond").set_vector_parameter_value("kleur", LC(*l["grond"], 1)); pp = met("weergave"); s = pp.get_editor_property("settings"); m = unreal.MaterialLibrary.create_dynamic_material_instance(wereld(), unreal.load_object(None, "/Game/Genesis/Stoffen/M_agx.M_agx")); m.set_scalar_parameter_value("belichting", 2 ** l["belichting"]); s.set_editor_property("weighted_blendables", unreal.WeightedBlendables(array=[unreal.WeightedBlendable(1., m)])); pp.set_editor_property("settings", s); MID["agx"] = m
 
 
 def camera(n):
@@ -34,6 +35,9 @@ def camera(n):
 
 def stil(pc):
     """Kijker onzichtbaar en zonder tekst in beeld."""
+    for c in met("dier").get_components_by_class(unreal.StaticMeshComponent):          # het level bevat een versie van het dier; hier komt de gevraagde versie in beeld
+        m = unreal.load_object(None, f"/Game/Genesis/{O['naam']}/SM_{c.get_name()}.SM_{c.get_name()}") if not c.get_name().startswith("schil") else None
+        if m: c.set_static_mesh(m); [c.set_material(i, m.get_material(i)) for i in range(c.get_num_materials())]
     w = pc.get_controlled_pawn(); w and w.set_actor_hidden_in_game(True); w and w.get_class().get_name() == "BP_kijker_C" and w.set_editor_property("tekst", False)
 
 
@@ -46,6 +50,7 @@ def verloop():
             vorig = v["vacht"]; yield 2.
         [cmd(q) for q in v.get("opdrachten", [])]
         if "schillen" in v: [c.set_visibility(bool(v["schillen"])) for c in D.get_components_by_class(unreal.StaticMeshComponent) if c.get_name().startswith("schil")]
+        if "verberg" in v: [c.set_visibility(c.get_name() not in v["verberg"]) for c in D.get_components_by_class(unreal.StaticMeshComponent) if not c.get_name().startswith("schil")]
         if v.get("stof"):
             for c in D.get_components_by_class(unreal.PrimitiveComponent):
                 for i in range(c.get_num_materials()):

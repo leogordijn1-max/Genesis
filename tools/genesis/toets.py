@@ -129,6 +129,12 @@ def realtime():
     for f in (T / "unreal/profielen").glob("*.json"):
         P = json.loads(f.read_text(encoding="utf8"))
         if "kwaliteit" in P: k = kijker.kijker("Proef", P) + kijker.hud(P); eis(f"viewer uit {f.stem}: haakjes en alle standen", k.count("(") == k.count(")") and all(n + ": " in k for n in P["kwaliteit"]) and all(f"weergave_{n}" in k for n in P["licht"]))
+        for a, l in P.get("vacht", {}).get("lods", {}).items(): eis(f"uitdunning {f.stem} {a}: aflopend en nooit altijd aan", l[0][0] == 1 and all(p[0] > q[0] and p[1] >= q[1] for p, q in zip(l, l[1:])) and all(q[0] < 1 for q in l[1:]))
+    import gpuwacht
+    def geweigerd(o):
+        try: gpuwacht.verbied([o]); return False
+        except SystemExit: return True
+    eis("gevaarlijke instelling geweigerd", geweigerd("r.HairStrands.Visibility.ComputeRaster 1") and not geweigerd("r.HairStrands.MinLOD 1"))
     c, t = draai(H / "proefvorm.py", w, "vacht"); eis("proefvorm met vacht", c == 0 and w.is_file(), t[-300:] if c else "")
     if c: return
     c, t = draai(T / "unreal/uitvoer.py", u, T / "unreal/profielen/driepoot.json", bestand=w); eis("uitvoer voor Unreal", c == 0 and (u / "overdracht.json").is_file(), t[-500:] if c else "")

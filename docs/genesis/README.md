@@ -72,4 +72,6 @@ Elk script beschrijft bovenin zijn eigen aanroep. Volgorde:
 3. `kijker.py` schrijft de viewer; voer het resultaat uit via de Unreal-verbinding. Daarna `unreal.py showcase`.
 4. Toetsen: `toets_kijker.py`. Vergelijken: `ijkbeeld.py`, `beelden.py`, `kleurmaat.py`. Meten: `dier_meting.py`, `beweging.py`.
 
+Een verbeterde versie krijgt een eigen naam, zoals `MammoetV2`. Zo blijft de goedgekeurde versie heel en kun je beide in hetzelfde level vergelijken. De scripts die een spel starten zijn beveiligd met `gpuwacht.py`.
+
 Alles wat bij een dier hoort staat in het profiel. Een nieuw dier krijgt een nieuw profiel, geen nieuwe scripts.

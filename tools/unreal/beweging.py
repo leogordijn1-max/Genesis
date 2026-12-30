@@ -26,4 +26,6 @@ def main():
     Path(a[0]).write_text(json.dumps(R, indent=1), encoding="utf8")
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    import gpuwacht; gpuwacht.verbied(sys.argv[1:] + [o for q in json.loads(Path(sys.argv[3]).read_text(encoding="utf8")).get("kwaliteit", {}).values() for o in q["opdrachten"]] if len(sys.argv) > 3 else [])
+    with gpuwacht.Wacht(): main()

@@ -10,7 +10,14 @@
     "huid_lijf"
    ],
    "maat": 8192,
-   "vachtlicht": true
+   "vachtlicht": true,
+   "oogrand": [
+    "oog.L",
+    "oog.R"
+   ],
+   "holten": [
+    "slurfpunt_vocht"
+   ]
   },
   "tanden": {
    "objecten": [
@@ -111,7 +118,37 @@
     "punten": 9,
     "glad": 1,
     "open": 0.6,
-    "lang": 0.2
+    "lang": 0.2,
+    "aandacht": [
+     [
+      -1.93,
+      -0.52,
+      2.5,
+      0.22,
+      7.0
+     ],
+     [
+      -1.93,
+      0.5,
+      2.5,
+      0.22,
+      7.0
+     ],
+     [
+      -2.05,
+      0,
+      2.4,
+      0.75,
+      2.4
+     ],
+     [
+      -2.45,
+      -0.05,
+      1.3,
+      0.9,
+      1.8
+     ]
+    ]
    },
    "wol": {
     "deel": 0.18,
@@ -121,7 +158,44 @@
     },
     "glad": 1,
     "open": 1.0,
-    "lang": 0.0
+    "lang": 0.0,
+    "aandacht": [
+     [
+      -1.93,
+      -0.52,
+      2.5,
+      0.2,
+      14.0
+     ],
+     [
+      -1.93,
+      0.5,
+      2.5,
+      0.2,
+      14.0
+     ],
+     [
+      -2.05,
+      0,
+      2.35,
+      0.75,
+      3.0
+     ],
+     [
+      -2.5,
+      -0.1,
+      1.4,
+      0.7,
+      2.5
+     ],
+     [
+      -2.6,
+      -0.2,
+      0.55,
+      0.5,
+      3.0
+     ]
+    ]
    }
   },
   "diepte": {
@@ -132,33 +206,103 @@
   },
   "schaduwdichtheid": {
    "Shadow": 2,
-   "Transmittance": 2,
+   "Transmittance": 1,
    "Environment": 4
   },
   "lods": {
+   "400000": [
+    [
+     1,
+     1,
+     1,
+     true
+    ],
+    [
+     0.95,
+     0.8,
+     1.12,
+     true
+    ],
+    [
+     0.85,
+     0.6,
+     1.28,
+     true
+    ],
+    [
+     0.6,
+     0.42,
+     1.52,
+     true
+    ],
+    [
+     0.35,
+     0.24,
+     2.05,
+     true
+    ]
+   ],
    "200000": [
     [
-     1.0,
-     1.0,
-     1.0,
+     1,
+     1,
+     1,
      true
     ],
     [
-     0.45,
-     0.55,
-     1.35,
+     0.95,
+     1,
+     1,
      true
     ],
     [
-     0.22,
+     0.85,
+     0.9,
+     1.05,
+     true
+    ],
+    [
+     0.6,
+     0.5,
+     1.4,
+     true
+    ],
+    [
+     0.35,
      0.25,
-     2.0,
+     2,
+     true
+    ]
+   ],
+   "1000000": [
+    [
+     1,
+     1,
+     1,
      true
     ],
     [
-     0.1,
-     0.1,
-     3.2,
+     0.95,
+     0.72,
+     1.17,
+     true
+    ],
+    [
+     0.85,
+     0.5,
+     1.4,
+     true
+    ],
+    [
+     0.6,
+     0.32,
+     1.75,
+     true
+    ],
+    [
+     0.35,
+     0.15,
+     2.5,
      true
     ]
    ]
@@ -170,7 +314,12 @@
   "helder": {
    "400000": 1.35,
    "200000": 1.5
-  }
+  },
+  "lod_afstand": [
+   1.2,
+   2.3,
+   6.0
+  ]
  },
  "licht": {
   "dag": {
@@ -453,6 +602,171 @@
    4.6,
    0.5625,
    100
+  ],
+  "punt_zij": [
+   [
+    0.1,
+    -1,
+    0.05
+   ],
+   [
+    -2.62,
+    -0.28,
+    0.36
+   ],
+   0.55,
+   0.75,
+   50
+  ],
+  "punt_voor": [
+   [
+    1,
+    -0.25,
+    0.35
+   ],
+   [
+    -2.62,
+    -0.28,
+    0.36
+   ],
+   0.45,
+   0.75,
+   38
+  ],
+  "punt_onder": [
+   [
+    0.5,
+    -0.6,
+    -0.5
+   ],
+   [
+    -2.62,
+    -0.28,
+    0.36
+   ],
+   0.45,
+   0.75,
+   26
+  ],
+  "punt_boven": [
+   [
+    0.65,
+    -0.75,
+    0.75
+   ],
+   [
+    -2.62,
+    -0.28,
+    0.36
+   ],
+   0.5,
+   0.75,
+   38
+  ],
+  "oog_r": [
+   [
+    -0.62,
+    1,
+    0.0
+   ],
+   [
+    -2.072,
+    0.191,
+    2.506
+   ],
+   0.34,
+   0.66,
+   120
+  ],
+  "oog_schuin": [
+   [
+    -1,
+    -0.55,
+    -0.25
+   ],
+   [
+    -1.93,
+    -0.545,
+    2.497
+   ],
+   0.5,
+   0.66,
+   100
+  ],
+  "oog_ver": [
+   [
+    -0.45,
+    -1,
+    -0.12
+   ],
+   [
+    -1.95,
+    -0.5,
+    2.45
+   ],
+   1.1,
+   0.66,
+   85
+  ],
+  "gezicht": [
+   [
+    -1,
+    -0.8,
+    -0.05
+   ],
+   [
+    -2.05,
+    -0.2,
+    2.3
+   ],
+   2.0,
+   0.8,
+   85
+  ],
+  "punt_ander": [
+   [
+    0.45,
+    1,
+    0.1
+   ],
+   [
+    -2.62,
+    -0.28,
+    0.36
+   ],
+   0.5,
+   0.75,
+   38
+  ],
+  "kijk4": [
+   [
+    -0.55,
+    -1,
+    0.05
+   ],
+   [
+    -0.9,
+    -0.2,
+    1.7
+   ],
+   4.0,
+   0.5625,
+   36
+  ],
+  "kijk2": [
+   [
+    -0.75,
+    -1,
+    0.03
+   ],
+   [
+    -1.9,
+    -0.4,
+    2.2
+   ],
+   2.0,
+   0.5625,
+   36
   ]
  },
  "ogen": {
@@ -472,10 +786,6 @@
    "traanfilm.R"
   ],
   "kaal": {
-   "hoornvlies": [
-    "hoornvlies.L",
-    "hoornvlies.R"
-   ],
    "traanfilm": [
     "traanfilm.L",
     "traanfilm.R"
@@ -494,7 +804,10 @@
    "vachtschaduw": 0.7,
    "microsterkte": 0.45,
    "glans": 0.36,
-   "doorschijning": 1.0
+   "doorschijning": 1.0,
+   "plooidiepte": 0.6,
+   "relief": 1.35,
+   "oogrand_vocht": -0.3
   },
   "huid_lijf": {
    "microsterkte": 0.35
@@ -508,17 +821,15 @@
    "doorschijning": 1.0,
    "ruwheid": 1.2
   },
-  "oog": {
-   "glans": 0.2,
-   "doorschijning": 1.0
-  },
+  "oog": {},
   "vacht": {
    "kleurdiepte": 1.12,
-   "helderheid": 0.62,
-   "glans": 0.15,
-   "strooiing": 0.6,
-   "diepte": 0.72,
-   "diepte_macht": 1.0
+   "helderheid": 0.66,
+   "glans": 0.24,
+   "strooiing": 1.0,
+   "diepte": 0.6,
+   "diepte_macht": 1.0,
+   "ruwheid": 0.3
   }
  },
  "plekken": {
@@ -593,20 +904,33 @@
     1.28,
     1.21,
     1.16
+   ],
+   "oogrand": [
+    0.52,
+    0.46,
+    0.43
+   ]
+  },
+  "oog": {
+   "iristint": [
+    0.8,
+    0.64,
+    0.54
    ]
   }
  },
  "kwaliteit": {
   "CINEMATIC": {
-   "vacht": 1500000,
-   "tekst": "1,4 miljoen haren, 1080p of hoger",
+   "vacht": 1000000,
+   "tekst": "1 miljoen haren, 1080p of hoger",
    "opdrachten": [
     "r.AntiAliasingMethod 2",
     "r.ScreenPercentage 100",
     "r.Shadow.Virtual.SMRT.RayCountDirectional 16",
     "r.Lumen.ScreenProbeGather.DownsampleFactor 8",
     "r.HairStrands.SkyLighting.SampleCount 32",
-    "r.HairStrands.Visibility.MSAA.MeanSamplePerPixel 3"
+    "r.HairStrands.Visibility.MSAA.MeanSamplePerPixel 3",
+    "r.HairStrands.Voxelization.Virtual.Jitter 0"
    ]
   },
   "ULTRA": {
@@ -618,7 +942,8 @@
     "r.Shadow.Virtual.SMRT.RayCountDirectional 8",
     "r.Lumen.ScreenProbeGather.DownsampleFactor 16",
     "r.HairStrands.SkyLighting.SampleCount 16",
-    "r.HairStrands.Visibility.MSAA.MeanSamplePerPixel 2"
+    "r.HairStrands.Visibility.MSAA.MeanSamplePerPixel 2",
+    "r.HairStrands.Voxelization.Virtual.Jitter 0"
    ]
   },
   "BALANCED": {
@@ -630,7 +955,8 @@
     "r.Shadow.Virtual.SMRT.RayCountDirectional 4",
     "r.Lumen.ScreenProbeGather.DownsampleFactor 32",
     "r.HairStrands.SkyLighting.SampleCount 8",
-    "r.HairStrands.Visibility.MSAA.MeanSamplePerPixel 2"
+    "r.HairStrands.Visibility.MSAA.MeanSamplePerPixel 2",
+    "r.HairStrands.Voxelization.Virtual.Jitter 0"
    ]
   }
  },
@@ -638,5 +964,6 @@
   "aantal": 0,
   "hoogte_cm": 3.0
  },
- "kaartproef": 0
+ "kaartproef": 0,
+ "stofmap": "/Game/Genesis/MammoetV2/Stoffen"
 }

@@ -71,3 +71,5 @@ Bij zo'n kleine proef telt het opstarten zwaar mee, dus de videokaart wint in ee
 Vaste pc, Unreal 5.9.0, native 1080p, wandeling langs 50 behaarde proefwezens in een leeg level: 111 fps stilstaand, 77 fps bewegend. Leeg level: 280 fps. Zie [fase 7.5B](fase7.5b/README.md) voor de voorwaarden en wat niet bewezen is. De laptop is niet gemeten.
 
 Zelfde pc, een volledig behaarde mammoet op 4 m, native 1080p: 45 fps met 1,4 miljoen haren, 74 fps met 400.000. Met 200.000 haren en TSR 67%: 111 fps. Zie [fase 7.5C](fase7.5c/README.md).
+
+Na fase 7.5D, zelfde pc en afstand: 60 fps met 1 miljoen haren, 83 fps met 400.000, 112 fps met 200.000 en TSR 67%. Zie [fase 7.5D](fase7.5d/README.md).

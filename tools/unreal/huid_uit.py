@@ -8,7 +8,8 @@ Per deel uit het profiel (huid, tanden, nagels):
   3. wat het net niet kan dragen als normaalkaart bakken: de stof rekent met hoogte min de al toegepaste hoogte
   4. kleur, ruwheid, holte en doorschijning uit de stof halen via een lichtgevende uitgang, zodat er geen lamplicht in komt
 Schrijft <deel>.usdc, T_<tegel>_kleur/normaal/orm.png en <deel>.json. orm = omgevingsschaduw, ruwheid, doorschijning.
-Hoekpuntkleur: R = hemellicht onder de vacht (uit licht.npz als die er is), G = vachtdichtheid.
+Hoekpuntkleur: R = hemellicht onder de vacht (uit licht.npz als die er is), G = vachtdichtheid, B = oogrand.
+Met "alleen_net" achter de deelnamen blijven de bestaande kaarten staan (snel, voor een kleine vormwijziging).
 """
 import json, sys, time
 from pathlib import Path
@@ -98,7 +99,7 @@ def deel(naam, p, uit):
             N_, K = q["t"].nodes, q["t"].links; at = N_.new("ShaderNodeAttribute"); at.attribute_name = "toegepast"; mi = N_.new("ShaderNodeMath"); mi.operation = "SUBTRACT"; K.new(q["uv"], mi.inputs[0]); K.new(at.outputs["Fac"], mi.inputs[1]); K.new(mi.outputs[0], q["vp"].inputs["Height"])
     for m in d.materials: m.displacement_method = "BUMP"
     feit = dict(punten=len(V), driehoeken=int(sum(1 for _ in d.loop_triangles)) if d.calc_loop_triangles() is None else 0, min=V.min(0).round(4).tolist(), max=V.max(0).round(4).tolist(), verplaatsing_mm=(np.percentile(h, [0, 5, 50, 95, 100]) * 1e3).round(2).tolist(), tegels={})
-    for i in range(nt):
+    for i in range(nt if not NET else 0):
         n = f"T_{p['tegelnamen'][i]}"; B.bron(None); a, im = B.doe("NORMAL", i, monsters=4); bewaar(im, uit / f"{n}_normaal.png"); no = a[::8, ::8, :3].mean((0, 1)); meld(n, "normaal"); B.bron("kleur"); a, im = B.doe("EMIT", i, monsters=4, srgb=True); vol = a[::4, ::4, :3].max(-1) > .002; kl = a[::4, ::4, :3][vol].mean(0); bewaar(im, uit / f"{n}_kleur.png"); meld(n, "kleur")
         B.bron("orm"); a, im = B.doe("EMIT", i, monsters=4); feit["tegels"][n] = dict(kleur_srgb=kl.round(3).tolist(), normaal=no.round(3).tolist(), ao=round(float(a[::8, ::8, 0].mean()), 3), ruw=[round(float(v), 3) for v in np.percentile(a[::4, ::4, 1][vol], [5, 50, 95])], gevuld=round(float(vol.mean()), 3)); bewaar(im, uit / f"{n}_orm.png"); meld(n, "orm", feit["tegels"][n])
     # hoekpuntkleur: licht dat onder de vacht nog aankomt
@@ -110,6 +111,10 @@ def deel(naam, p, uit):
         for q in ("wol", "tussen", "dek"):
             if "vacht_d_" + q in d.attributes: w = np.empty(len(V), np.float32); d.attributes["vacht_d_" + q].data.foreach_get("value", w); dv = np.maximum(dv, w)
         K[:, 1] = np.clip(dv, 0, 1); feit["hemellicht"] = np.percentile(r, [5, 50, 95]).round(3).tolist(); feit["vachtdichtheid"] = np.percentile(dv, [5, 50, 95]).round(3).tolist()
+    for n in p.get("holten", []):          # diepe holten (attribuut 0-1): het raster met hemellicht is te grof voor een neusgat
+        if n in d.attributes: w = np.empty(len(V), np.float32); d.attributes[n].data.foreach_get("value", w); t = np.clip((w - .7) / .3, 0, 1); K[:, 0] *= 1 - .95 * t * t * (3 - 2 * t)
+    for b in ([bpy.data.objects[x] for x in p.get("oogrand", [])]):          # B = huid vlak rond een oog: donkerder en langs de rand vochtig
+        q = np.empty(len(b.data.vertices) * 3, np.float32); b.data.vertices.foreach_get("co", q); q = q.reshape(-1, 3) @ np.array(b.matrix_basis)[:3, :3].T + np.array(b.matrix_basis)[:3, 3]; m = (q.min(0) + q.max(0)) / 2; r = np.linalg.norm(q - m, axis=1).max(); t = np.clip((np.linalg.norm(V - m, axis=1) / r - 1.04) / 1.1, 0, 1); K[:, 2] = np.where(np.array(K[:, 2]) == 1, 0, K[:, 2]) if b.name == p["oogrand"][0] else K[:, 2]; K[:, 2] = np.maximum(K[:, 2], 1 - t * t * (3 - 2 * t))
     c = d.color_attributes.new("displayColor", "FLOAT_COLOR", "POINT"); c.data.foreach_set("color", K.ravel())
     # een materiaalvak per tegel, met de uv terug naar 0..1
     zachtvlies = [j for j, m in enumerate(d.materials) if m.name == "slijmvlies"]; mi = np.empty(len(d.polygons), np.int32); d.polygons.foreach_get("material_index", mi); ls = np.empty(len(mi), np.int32); d.polygons.foreach_get("loop_start", ls); nieuw = lt[ls]; nieuw[np.isin(mi, zachtvlies)] = nt; d.materials.clear()
@@ -141,6 +146,7 @@ def ogen(P, uit):
     for n in R["bollen"]:
         d = bpy.data.objects[n].data; X = np.empty(len(d.vertices) * 3, np.float32); d.attributes["oogrust"].data.foreach_get("vector", X); X = X.reshape(-1, 3); s = np.abs(X[:, :2]).max() * 1.04; L = np.empty(len(d.loops), np.int32); d.loops.foreach_get("vertex_index", L); q = X[:, :2] / (2 * s) + .5; z = X[:, 2] < -.2 * s; q[z] = .01 + .03 * q[z]; d.uv_layers.new(name="UVMap").data.foreach_set("uv", q[L].astype(np.float32).ravel()); print("BAK oog", n, "straal mm", round(float(s / 1.04 * 1e3), 1), "z", (X[:, 2].min() * 1e3).round(1), (X[:, 2].max() * 1e3).round(1))
     deel("ogen", dict(objecten=R["bollen"], tegelnamen=R["tegelnamen"], maat=2048, hoogtemaat=64, onderverdeling=0), uit)
+    hoornvlies(R, uit)
     import bmesh
     for naam, lijst in R["kaal"].items():
         obs = []
@@ -150,12 +156,31 @@ def ogen(P, uit):
         bpy.ops.object.select_all(action="DESELECT"); [q.select_set(True) for q in obs]; bpy.context.view_layer.objects.active = obs[0]; bpy.ops.object.join(); o = obs[0]; V = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get("co", V); V = V.reshape(-1, 3); o.data.calc_loop_triangles(); schrijf(o, uit / f"{naam}.usdc"); (uit / f"{naam}.json").write_text(json.dumps(dict(punten=len(V), driehoeken=len(o.data.loop_triangles), min=V.min(0).round(4).tolist(), max=V.max(0).round(4).tolist())), encoding="utf8"); meld(naam, len(V), "punten")
 
 
+def hoornvlies(R, uit):
+    """Hoornvlies als dekkend net voor een oogstof die de kijkstraal zelf breekt. st = zelfde plek op de oogkaart, st1 = (afstand tot de oogbol eronder, oogas z), st2 = oogas x, y.
+    Elke bol krijgt een eigen vak S_vlies_<kant>. De afstand komt uit de eigen vorm van de bol (gemiddeld per straal), dus een diepere iris schuift vanzelf meer."""
+    obs = []
+    for bol, vlies, tegel in zip(R["bollen"], R["vocht"], R["tegelnamen"]):
+        def punten(n, eigen): d = bpy.data.objects[n].data; q = np.empty(len(d.vertices) * 3, np.float32); (d.vertices if eigen else d.attributes["oogrust"].data).foreach_get("co" if eigen else "vector", q); return q.reshape(-1, 3).astype(float)
+        B, X, V = punten(bol, False), punten(vlies, False), punten(vlies, True); s = np.abs(B[:, :2]).max() * 1.04; v = B[:, 2] > 0; rb = np.hypot(*B[v, :2].T); vak = np.linspace(0, s, 81); t = np.digitize(rb, vak); z = np.array([B[v, 2][t == i].mean() if (t == i).any() else np.nan for i in range(1, 81)]); m = .5 * (vak[1:] + vak[:-1]); g = np.isfinite(z)
+        diep = np.maximum(X[:, 2] - np.interp(np.hypot(*X[:, :2].T), m[g], z[g]), 0); a, b = X.mean(0), V.mean(0); U, _, W = np.linalg.svd((X - a).T @ (V - b)); D = np.diag([1, 1, np.sign(np.linalg.det((U @ W).T))]); o = bpy.data.objects[vlies]; as_ = np.array(o.matrix_basis)[:3, :3] @ (U @ D @ W).T @ np.array([0, 0, 1.]); as_ /= np.linalg.norm(as_)
+        d = o.data.copy(); d.transform(o.matrix_basis); d.shade_smooth(); L = np.empty(len(d.loops), np.int32); d.loops.foreach_get("vertex_index", L); q = X[:, :2] / (2 * s) + .5
+        for naam, w in (("st", q), ("st1", np.c_[diep * 100, np.full(len(X), as_[2])]), ("st2", np.tile(as_[:2], (len(X), 1)))): d.uv_layers.new(name=naam).data.foreach_set("uv", w[L].astype(np.float32).ravel())
+        d.materials.clear(); d.materials.append(bpy.data.materials.new("S_vlies_" + tegel.split("_")[-1])); n = bpy.data.objects.new("vlies", d); bpy.context.scene.collection.objects.link(n); obs.append(n); meld(vlies, "diepte mm", (np.percentile(diep, [0, 50, 100]) * 1e3).round(2), "as", as_.round(3), "kaartmaat mm", round(2e3 * s, 1))
+    bpy.ops.object.select_all(action="DESELECT"); [q.select_set(True) for q in obs]; bpy.context.view_layer.objects.active = obs[0]; bpy.ops.object.join(); o = obs[0]; o.data.attributes.remove(o.data.attributes["oogrust"]); V = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get("co", V); V = V.reshape(-1, 3); o.data.calc_loop_triangles(); schrijf(o, uit / "hoornvlies.usdc")
+    (uit / "hoornvlies.json").write_text(json.dumps(dict(punten=len(V), driehoeken=len(o.data.loop_triangles), min=V.min(0).round(4).tolist(), max=V.max(0).round(4).tolist(), kaartmaat_cm=round(200 * s, 3))), encoding="utf8")
+
+
 def schrijf(o, pad):
     bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.wm.usd_export(filepath=str(pad), selected_objects_only=True, export_animation=False, export_hair=False, export_uvmaps=True, export_normals=True, export_materials=True, generate_preview_surface=True, export_textures_mode="KEEP", convert_orientation=False, root_prim_path="/" + pad.stem, triangulate_meshes=False, evaluation_mode="RENDER")
 
 
+NET = False
+
+
 def main():
-    a = sys.argv[sys.argv.index("--") + 1:]; uit = Path(a[0]).resolve(); P = json.loads(Path(a[1]).read_text(encoding="utf8")); kies = a[2:]; uit.mkdir(parents=True, exist_ok=True)
+    global NET
+    a = sys.argv[sys.argv.index("--") + 1:]; NET = "alleen_net" in a; a = [q for q in a if q != "alleen_net"]; uit = Path(a[0]).resolve(); P = json.loads(Path(a[1]).read_text(encoding="utf8")); kies = a[2:]; uit.mkdir(parents=True, exist_ok=True)
     for o in [q for q in bpy.data.objects if q.type == "CURVES"]: bpy.data.objects.remove(o)
     bpy.ops.outliner.orphans_purge(do_recursive=True); bpy.context.view_layer.update()
     bpy.context.view_layer.update(); oogrust(P)
