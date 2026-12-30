@@ -122,6 +122,13 @@ def keten():
 def realtime():
     UIT.mkdir(parents=True, exist_ok=True); w, u = UIT / "unreal-vorm.blend", UIT / "unreal"; [q.unlink() for q in u.glob("*") if q.is_file()]
     for p in (T / "unreal").glob("*.py"): compile(p.read_text(encoding="utf8"), str(p), "exec")
+    import types, numpy as np
+    for m in ("pxr",): sys.modules.setdefault(m, types.SimpleNamespace(Usd=0, UsdGeom=0, Sdf=0, Vt=0, Gf=0))
+    sys.path.insert(0, str(T / "unreal")); import vacht_usd, kijker; r = np.random.default_rng(1); W = r.random((20000, 3)).astype(np.float32); L = r.uniform(.01, .2, 20000); open_ = np.where(W[:, 0] > .5, 4., 1.)
+    i, _ = vacht_usd.kies(W, L, 4000, .5, [], np.random.default_rng(2)); j, _ = vacht_usd.kies(W, L, 4000, 0., [], np.random.default_rng(2), open_); eis("haarkeuze: juiste aantal, geen dubbele", abs(len(i) - 4000) < 3 and len(set(i)) == len(i), len(i)); eis("haarkeuze: lange haren vaker", L[i].mean() > 1.1 * L.mean(), round(float(L[i].mean() / L.mean()), 2)); q = (W[j, 0] > .5).mean(); eis("haarkeuze: korte wol naar open plekken", .74 < q < .86, round(float(q), 2))
+    for f in (T / "unreal/profielen").glob("*.json"):
+        P = json.loads(f.read_text(encoding="utf8"))
+        if "kwaliteit" in P: k = kijker.kijker("Proef", P) + kijker.hud(P); eis(f"viewer uit {f.stem}: haakjes en alle standen", k.count("(") == k.count(")") and all(n + ": " in k for n in P["kwaliteit"]) and all(f"weergave_{n}" in k for n in P["licht"]))
     c, t = draai(H / "proefvorm.py", w, "vacht"); eis("proefvorm met vacht", c == 0 and w.is_file(), t[-300:] if c else "")
     if c: return
     c, t = draai(T / "unreal/uitvoer.py", u, T / "unreal/profielen/driepoot.json", bestand=w); eis("uitvoer voor Unreal", c == 0 and (u / "overdracht.json").is_file(), t[-500:] if c else "")

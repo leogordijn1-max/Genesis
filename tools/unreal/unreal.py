@@ -2,6 +2,7 @@
 
 python tools/unreal/unreal.py invoer UITMAP NAAM [onderdeel ...]     inlezen en toetsen (ijk stoffen mesh groom skelet)
                                                                        stoffen eerst en alleen; mesh en groom mogen daarna naast elkaar
+python tools/unreal/unreal.py dier UITMAP NAAM profiel.json DEEL ...  volledig dier inlezen (kaarten[=huid] | stoffen | net | groom=AANTAL), zie dier_invoer.py
 python tools/unreal/unreal.py bouw NAAM [onderdeel ...]              wezens, speler en levels maken (wezens speler levels)
 python tools/unreal/unreal.py project                                bewezen instellingen in DefaultEngine.ini zetten; bestaande regels blijven staan
 python tools/unreal/unreal.py script BESTAND.py [json]               los script in een eigen Unreal-proces
@@ -29,8 +30,16 @@ def project():
 def script(pad, gegevens=None, tijd=1500, naam=None, kaal=True):
     """Draait een Python-script in een eigen, onzichtbare editor zonder grafische kant (dus zonder shaderwerk). Geeft (code, logregels van Python)."""
     UIT.mkdir(parents=True, exist_ok=True); naam = naam or Path(pad).stem; j = UIT / f"opdracht-{naam}-{os.getpid()}.json"; j.write_text(json.dumps(gegevens or {}), encoding="utf8"); log = UIT / f"log-{naam}-{os.getpid()}.log"
-    r = subprocess.run([str(BIN / "UnrealEditor-Cmd.exe"), str(PROJECT), f"-ExecutePythonScript={Path(pad).resolve().as_posix()} {j.as_posix()}", "-unattended", "-nopause", "-nosplash", *(["-nullrhi"] if kaal else ["-RenderOffscreen"]), "-ModelContextProtocolPort=8011", f"-abslog={log}"], capture_output=True, timeout=tijd); j.unlink(missing_ok=True); t = log.read_text(encoding="utf8", errors="replace") if log.is_file() else ""
+    r = subprocess.run([str(BIN / "UnrealEditor-Cmd.exe"), str(PROJECT), f"-ExecutePythonScript={Path(pad).resolve().as_posix()} {j.as_posix()}", "-unattended", "-nopause", "-nosplash", *(["-nullrhi"] if kaal else ["-RenderOffscreen"]), "-EnablePlugins=USDImporter,InterchangeOpenUSD", "-ModelContextProtocolPort=8011", f"-abslog={log}"], capture_output=True, timeout=tijd); j.unlink(missing_ok=True); t = log.read_text(encoding="utf8", errors="replace") if log.is_file() else ""
     regels = [q.split("LogPython: ")[-1] for q in t.splitlines() if ("LogPython" in q and not any(w in q for w in ("start-up script", "Python Content Module", "test runner", "registering <class"))) or ": Error:" in q and "[Callstack]" not in q]; return r.returncode, regels, log
+
+
+def opzij(naam, delen):
+    """Zet oude grooms die opnieuw ingelezen worden eerst opzij. Unreal weigert ze te vervangen zolang een blauwdruk ernaar verwijst; het pad blijft gelijk, dus de verwijzing klopt daarna weer."""
+    oud = PROJECT.parent / "Saved/genesis-oud"
+    for d in delen:
+        f = PROJECT.parent / f"Content/Genesis/{naam}/GR_{d[6:]}.uasset"
+        if d.startswith("groom=") and f.is_file(): oud.mkdir(parents=True, exist_ok=True); os.replace(f, oud / f.name)
 
 
 def main():
@@ -41,6 +50,8 @@ def main():
     t = time.time()
     if a[0] == "project": return project()
     if a[0] == "invoer": c, r, log = script(H / "invoer.py", dict(bron=str(Path(a[1]).resolve()), naam=a[2], alleen=a[3:], **VACHT), naam="invoer-" + "-".join(a[3:]) if a[3:] else "invoer", kaal="stoffen" not in a[3:] and bool(a[3:]))
+    elif a[0] == "dier": opzij(a[2], a[4:]); c, r, log = script(H / "dier_invoer.py", dict(bron=str(Path(a[1]).resolve()), naam=a[2], profiel=str(Path(a[3]).resolve()), alleen=a[4:]), naam="dier-" + "-".join(a[4:]).replace("=", ""), kaal=not {"stoffen", "kaartvacht"} & set(a[4:]))
+    elif a[0] == "showcase": c, r, log = script(H / "showcase.py", dict(naam=a[1], profiel=str(Path(a[2]).resolve()), alleen=a[3:]), naam="showcase")
     elif a[0] == "bouw": c, r, log = script(H / "bouw.py", dict(naam=a[1], alleen=a[2:], feit=str(UIT / a[1].lower() / "overdracht.json")), naam="bouw", kaal=False)
     elif a[0] == "script": c, r, log = script(a[1], json.loads(Path(a[2]).read_text(encoding="utf8")) if len(a) > 2 else {})
     else: raise SystemExit(__doc__)

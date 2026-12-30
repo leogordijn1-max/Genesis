@@ -1,0 +1,23 @@
+[
+ {
+  "stand": "CINEMATIC",
+  "nasleep": 3.02,
+  "flikkering": 0.29,
+  "flikkering_p99": 0.88,
+  "vacht_deel": 0.93
+ },
+ {
+  "stand": "ULTRA",
+  "nasleep": 4.91,
+  "flikkering": 0.3,
+  "flikkering_p99": 0.99,
+  "vacht_deel": 0.93
+ },
+ {
+  "stand": "BALANCED",
+  "nasleep": 8.47,
+  "flikkering": 0.35,
+  "flikkering_p99": 1.38,
+  "vacht_deel": 0.92
+ }
+]

@@ -40,6 +40,7 @@ De code staat waar hij stond. `tools/genesis` is de ingang en bevat alleen wat n
 | Lucht, licht, beeld | `wereld/stoffen.py`, `weer.py`, `licht.py`, `kleur.py`, `genesis/kader.py` | idem |
 | Render en meting | `apparaat.py`, `genesis/meten.py`, `wereld/render.py` | |
 | Realtime in Unreal | `unreal/uitvoer.py`, `invoer.py`, `bouw.py`, `meting.py`, `verslag.py`, `overgang.py` | botten in `unreal/profielen` |
+| Volledig dier in Unreal | `unreal/huid_uit.py`, `vacht_uit.py`, `vacht_usd.py`, `dier_invoer.py`, `showcase.py`, `kijker.py`, `dier_meting.py` | `unreal/profielen/mammoet.json` |
 | Controle en back-up | `genesis/toets.py`, `keuring.py`, `herbouw.py`, `veilig.py` | |
 
 In eigen scripts laad je modules met `genesis.haal("wereld/stoffen")`. Er zijn namelijk twee bestanden `stoffen.py` en twee mappen `profielen`. Met een gewone import wint stilletjes de eerste.
@@ -61,3 +62,14 @@ Komt een getal van een dier in een algemene module terecht, dan valt dat op bij 
 Maten, vorm, keuring, net, UV, huid en ogen, bedekking, houding, bakken, wereld, eindbeeld. Sla je het ringennet over, dan heb je een stilstaand beeld dat nooit goed kan bewegen. De opdracht `/nieuw-creature` loopt deze stappen langs.
 
 Moet het wezen speelbaar worden, dan volgt daarna de overdracht naar Unreal met `zoek.py realtime`. Houd het aan het [prestatiebudget](../fase7.5b/README.md#prestatiebudget).
+
+## Volledig dier naar Unreal
+
+Elk script beschrijft bovenin zijn eigen aanroep. Volgorde:
+
+1. In Blender: `huid_uit.py` (net en kaarten), `vacht_uit.py` (alle haren), `vacht_usd.py` per dichtheid.
+2. `unreal.py dier ...` met `kaarten`, `stoffen`, `net` en `groom=AANTAL`.
+3. `kijker.py` schrijft de viewer; voer het resultaat uit via de Unreal-verbinding. Daarna `unreal.py showcase`.
+4. Toetsen: `toets_kijker.py`. Vergelijken: `ijkbeeld.py`, `beelden.py`, `kleurmaat.py`. Meten: `dier_meting.py`, `beweging.py`.
+
+Alles wat bij een dier hoort staat in het profiel. Een nieuw dier krijgt een nieuw profiel, geen nieuwe scripts.

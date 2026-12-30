@@ -1,0 +1,20 @@
+"""Draait in het spel: schrijft de stand van de kijker weg en maakt foto's op verzoek. Gestart door toets_kijker.py."""
+import json, os, time
+from pathlib import Path
+import unreal
+UIT = Path(os.environ["GENESIS_KIJKER"]); GS = unreal.GameplayStatics; RIJ = []; FOTO = set(); W = "/Game/Genesis/Lab/L_MammothShowcase.L_MammothShowcase"
+
+
+def tik(dt):
+    w = unreal.find_object(None, W); p = w and GS.get_player_pawn(w, 0)
+    if not p: return True
+    l = p.get_actor_location(); r = p.get_control_rotation(); v = {k: p.get_editor_property(k) for k in ("licht", "stand", "vlieg", "tekst", "meten", "snelheid", "standnaam", "lichtnaam")}; g = GS.get_all_actors_with_tag(w, "dier")[0].get_component_by_class(unreal.GroomComponent).get_editor_property("groom_asset"); z = GS.get_all_actors_with_tag(w, "zon")[0]; pp = [str(a.tags[0]) for a in GS.get_all_actors_of_class(w, unreal.PostProcessVolume) if a.get_editor_property("enabled")]
+    RIJ.append(dict(t=time.time(), x=l.x, y=l.y, z=l.z, oog=GS.get_player_camera_manager(w, 0).get_camera_location().z, pitch=r.pitch, yaw=r.yaw, groom=g.get_name(), zon=round(z.light_component.intensity, 2), pp=pp, **v))
+    if len(RIJ) % 8 == 0: (UIT / "kijker.tmp").write_text(json.dumps(RIJ[-4000:]), encoding="utf8"); os.replace(UIT / "kijker.tmp", UIT / "kijker.json")
+    for f in UIT.glob("foto-*"):
+        if f.name not in FOTO: FOTO.add(f.name); unreal.SystemLibrary.execute_console_command(w, f'Shot showui filename="{(UIT / (f.name[5:] + ".png")).as_posix()}"')
+    if (UIT / "stop").is_file(): unreal.SystemLibrary.execute_console_command(w, "quit"); return False
+    return True
+
+
+HAAK = unreal.register_ticker_callback(tik)
