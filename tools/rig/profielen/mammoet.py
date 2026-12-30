@@ -27,9 +27,12 @@ BOTTEN = {
     "oor_1_R": ("kop", (-1.40, .43, 2.62), (-1.415, .50, 2.62), OP), "oor_boven_R": ("oor_1_R", (-1.415, .50, 2.62), (-1.41, .555, 2.80), V), "oor_onder_R": ("oor_1_R", (-1.415, .50, 2.62), (-1.43, .55, 2.43), V),
 }
 STAART = dict(naam="staart", ouder="bekken", punten=[(1.60, 0, 2.30), (1.76, 0, 2.17), (1.845, 0, 2.02), (1.875, 0, 1.87), (1.885, 0, 1.73), (1.888, 0, 1.61), (1.888, 0, 1.51)])
-# slurf: 18 korte botten langs de gemeten hartlijn; de vinger en duim hangen aan het laatste [O: geen bot, spierhydrostaat]
-SLURF = dict(naam="slurf", ouder="kop", aantal=18, begin_z=2.02, sturen=6)
-VINGER, DUIM = "vinger", "duim"
+# slurf: korte botten langs de gemeten hartlijn [O: geen bot, spierhydrostaat]. De eerste 15 stukken volgen het net, de laatste 4 een vloeiende bocht door de grijppunt.
+SLURF = dict(naam="slurf", ouder="kop", deling=18, vast=15, einde=[(-2.330, -.126, .280), (-2.245, -.123, .262), (-2.180, -.120, .335), (-2.150, -.118, .445)], aantal=19, begin_z=2.02, sturen=6)
+# grijppunt: as door de punt (a) en de richting naar de rugvinger (b), in meters. kern: (b van, b tot, a van, a tot) = waar de huid overgaat van palm naar vinger. Gevonden met een zoektocht op de kleinste rek bij open, dicht en scheef.
+GRIJPPUNT = dict(oorsprong=(-2.200, -.12, .290), as_=(.307, 0, .952), rug=(.952, 0, -.307), greep=(-2.183, -0.117, 0.514), greep_straal=.024, poort=(.35, .95), glad=2, begin=(.06, .16), grens_a=(.15, .20), grens_half=(.07, .03), vingers={
+    "vinger": dict(grens=(.0, -.055), knopen=[(.075, .095), (.145, .095), (.205, .075), (.275, .020)], gewricht=(.077, .145, .205, .27), aandeel=(.3, .4, .3), capsules=[(.070, .020, .0), (.063, .034, .037), (.089, .017, .013)]),
+    "duim": dict(grens=(-.08, -.055), knopen=[(.075, -.10), (.145, -.105), (.205, -.090)], gewricht=(.079, .145, .205), aandeel=(.5, .5), capsules=[(.070, .015, .0), (.030, .018, .002)], voet=(.045, .015))})
 OGEN = ("oog.L", "oog.R")
 
 # gewricht: (bovenste bot, onderste bot). Hier komt een hulpbot dat de halve hoek draait, tegen volumeverlies [T]
@@ -55,3 +58,13 @@ CORRECTIES = {
 ZWAARTEPUNT = (-.02, 0, 1.85)            # uit de verdeling 60% voor, 40% achter bij olifanten (Ren e.a. 2010, PMC2872429) [O]
 # botlengte in procent van de romplengte bij volwassen wolharige mammoeten (Belyaev e.a. 2024, PMC11684385) [M]
 VERHOUDING = {"schouderblad": 39.9, "bovenarm": 47.7, "onderarm": 37.2, "bovenbeen": 56.0, "onderbeen": 30.8}
+
+# ---- slurf als spierorgaan (slurf_kern.py). u = plek langs de slurf, 0 = basis, 1 = punt; waarden ertussen lopen recht.
+SLURFSPIER = dict(
+    reactie=(.22, .05),          # seconden tot een spier volgt; punt eerst, basis later: verschil 0,2 s bij strekken (Schulz e.a., SICB) [O]
+    stijf=(.92, .55), demping=(.90, .975), los=((0, 0.), (.12, .10), (.5, .65), (1, 1.)),          # basis zwaar en krachtig, punt los en snel [K]
+    aandeel=((0, .10), (.35, .45), (.75, 1.), (1, .55)),          # wie buigt er mee om een doel te halen [K]
+    buig_max=.72,                 # grootste bocht per stuk: 1 = de binnenkant raakt zichzelf [T]
+    rek=(-.15, .20))              # rek 10-25% bij strekken (Schulz e.a. 2022, PMC9351381) [O]
+# botsing: capsules aan botten. tand = uit het net gemeten; poot = straal van de huid rond het bot; vrij = (bot, begin, eind, straal) in wereldmaten van de ruststand
+BOTSING = dict(tand=("slagtand_L", "slagtand_R"), tandstukken=6, poot=("bovenarm", "onderarm", "middenhand"), vrij=[("borst_3", (-1.02, 0, 1.62), (-.45, 0, 1.50), .44), ("kaak", (-1.72, -.02, 1.93), (-1.89, -.02, 1.86), .155)])

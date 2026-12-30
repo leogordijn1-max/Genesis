@@ -15,6 +15,7 @@ Lees CLAUDE.md, daarna het [verslag van fase 8A](../../../docs/fase8a/README.md)
 5. **Proeven.** Schrijf een eigen proefmodule naar het voorbeeld van `proeven_mammoet.py`. Draai `proef.py meet` en `toets_rig.py`. Open daarna de beelden: maten zien geen lelijke plooi.
 6. **Vacht.** `vachtveld.py` als de vacht in een andere stand is gemaakt.
 7. **Unreal.** `uitvoer.py`, `unreal.py rig`, `unreal.py riglab`, `kijker.py` met de rignaam en de proefmodule. Toets met `toets_kijker.py rig`, meet met `dier_meting.py ... rig=stil,beweegt`.
+8. **Slurf, grijpstaart of tentakel.** Alleen als hij iets moet bereiken, vasthouden of ergens op moet liggen: volg [de stappen in de bibliotheek](../../../docs/genesis/README.md#slurf-of-grijpstaart). Meet contact altijd op de vervormde huid.
 
 ## Grenzen om door te gaan
 

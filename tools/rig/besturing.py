@@ -119,8 +119,8 @@ def bouw(rig, P, slurf, staart):
         r.kopie(f"st_oor_{k}", f"oor_1_{k}", "st_kop", 2.); [r.kopie(f"st_oor_{n}_{k}", f"oor_{n}_{k}", f"st_oor_{k}") for n in ("boven", "onder")]
     m = (E["oog_L"].head + E["oog_R"].head) / 2; r.bot("st_blik", m, m + Vector((-.5, 0, 0)), "st_kop")
     for k in "LR": e = E[f"oog_{k}"]; d = (e.tail - e.head).normalized(); r.bot(f"st_blik_{k}", e.head + d * 1.2, e.head + d * 1.35, "st_blik")
-    p = E[slurf[0]].head; r.bot("st_slurf", p + Vector((-.35, 0, .1)), p + Vector((-.6, 0, .1)), "st_kop"); HS, SS, bs = keten_fk(r, slurf, P.SLURF["sturen"], "st_slurf", "st_kop", .3); r.kopie("st_vinger", "vinger_1", None); r.kopie("st_vinger_2", "vinger_2", "st_vinger"); r.kopie("st_duim", "duim_1", None); r.kopie("hlp_punt", slurf[-1])
-    for n in ("st_vinger", "st_duim"): E[n].parent = E["hlp_punt"]
+    p = E[slurf[0]].head; r.bot("st_slurf", p + Vector((-.35, 0, .1)), p + Vector((-.6, 0, .1)), "st_kop"); HS, SS, bs = keten_fk(r, slurf, P.SLURF["sturen"], "st_slurf", "st_kop", .3); r.kopie("hlp_punt", slurf[-1]); vingers = [b.name for b in E if b.name.startswith(tuple(P.GRIJPPUNT["vingers"]))]; stv = lambda b: "st_" + b.removesuffix("_1")
+    for b in vingers: q, i = b.rsplit("_", 1); r.kopie(stv(b), b, "hlp_punt" if i == "1" else stv(f"{q}_{int(i) - 1}"))
     p = E[staart[0]].head; r.bot("st_staart", p + Vector((.35, 0, .1)), p + Vector((.6, 0, .1)), "hlp_bekken"); HT, ST, bt = keten_fk(r, staart, 3, "st_staart", "hlp_bekken", .15); US, IS = slurf_ik(r, slurf, "st_slurf", "st_kop", P.SLURF["sturen"])
     # ---------------------------------------------------------------- regels
     bpy.context.view_layer.update(); r.modus("POSE"); bw = lambda n: tuple(np.radians(g) for g in P.BEREIK[n])
@@ -163,7 +163,7 @@ def bouw(rig, P, slurf, staart):
     for b, i, f in zip(slurf, US, HS): r.meng(b, i, f, "st_slurf", "ik", omgekeerd=True)
     for b, f in zip(staart, HT): r.regel(b, "COPY_TRANSFORMS", f)
     r.regel("hlp_punt", "COPY_TRANSFORMS", slurf[-1])
-    for b, st in (("vinger_1", "st_vinger"), ("vinger_2", "st_vinger_2"), ("duim_1", "st_duim")): r.regel(b, "COPY_TRANSFORMS", st)
+    for b in vingers: r.regel(b, "COPY_TRANSFORMS", stv(b))
     opmaak(r); r.modus("OBJECT"); return r
 
 
@@ -190,7 +190,7 @@ def opmaak(r):
         elif n.startswith("st_blad"): zet(b, "Poten IK", "blok", (.10, .40, .16), kant, .42)
         elif n.startswith("st_slurf_fk"): zet(b, "Slurf per stuk", "ring", .30 - .025 * int(n[-1]), "slurf")
         elif n.startswith("st_slurf_ik"): zet(b, "Slurf kromme", "blok", .06, "slurf")
-        elif n in ("st_slurf", "st_vinger", "st_vinger_2", "st_duim"): zet(b, "Slurf", "bol" if n == "st_slurf" else "ring", .11 if n == "st_slurf" else .05, "slurf")
+        elif n == "st_slurf" or n.startswith(("st_vinger", "st_duim")): zet(b, "Slurf", "bol" if n == "st_slurf" else "ring", .11 if n == "st_slurf" else .05, "slurf")
         elif n.startswith("st_staart"): zet(b, "Staart", "bol" if n == "st_staart" else "ring", .10 if n == "st_staart" else .17, "romp")
         else: zet(b, "Gezicht en oren", "bol" if "blik" in n else "ring", .09 if "blik" in n else .12, "gezicht")
     for n in ("Vervorming", "Hulp", "Poten FK", "Slurf kromme"): C[n].is_visible = False

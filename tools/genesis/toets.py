@@ -6,6 +6,7 @@ python tools/genesis/toets.py [deel ...]       zonder deel: alles, met drie tege
   mammoet      nieuwe vormbouw, houding, terrein en voetafdrukken tegen de oorspronkelijke code en vastgelegde waarden
   keten        proefvorm: vorm, vacht, bakken, sneeuw; daarna een kleine wereld met render
   rig          skelet, spiegeling, gewichten, slurfkromme en rafelharen op een zelfgemaakt proefskelet; een echt dier toetst tools/rig/toets_rig.py
+  slurf        de rekenkern voor slurf, staart of tentakel op een verzonnen keten: rust, doel, lengte, oprollen, obstakel, vloer, grijpen en loslaten (geen Blender)
   realtime     proefvorm klaarzetten voor Unreal, maten en trappen; het Unreal-deel zelf toetst tools/unreal
   bestanden    lokale modellen: aanwezig, keuring van v014, contact met de grond
 Uitvoer komt in cache/toets. Ontbrekende lokale bestanden geven 'overgeslagen', geen goedkeuring.
@@ -157,6 +158,21 @@ def rig():
     s = np.linspace(0, .3, 6); lok = np.stack([np.stack([np.full(6, q * .002), 0 * s, s], 1) for q in range(40)]); los = np.stack([np.stack([np.full(6, .001), .001 + .1 * s, .15 + s / 3], 1)]); H = np.concatenate([lok, los]).astype(np.float32).reshape(-1, 3); d = np.full(len(H), 1e-4, np.float32); v = N(van=np.array([[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0.]]), F=np.array([[0, 1, 2, 3]])); oud = H[-1].copy(); n = vachtveld.aan_lok(v, [H], [d], [6]); eis("rafelhaar krijgt de wortel van zijn lok, het uiteinde blijft", n == 1 and abs(H[-6, 2]) < 1e-6 and d[-6] == 0 and np.allclose(H[-1], oud, atol=1e-6), n)
 
 
+def slurf():
+    """De rekenkern op een staart die niets met de mammoet te maken heeft."""
+    import numpy as np; sys.path.insert(0, str(T / "rig")); import slurf_keten as KT, slurf_sim as SS, slurf_regie as RG; UIT.mkdir(parents=True, exist_ok=True); f = UIT / "keten.json"; n = 12; X = np.stack([np.linspace(0, 1.1, n + 1), 0 * np.arange(n + 1.), np.linspace(1, .75, n + 1)], 1); R = np.linspace(.07, .015, n + 1); f.write_text(json.dumps(KT.maak(X, R)), encoding="utf8"); stil = lambda b: np.eye(4)
+    def loop(w, duur=4., stang=()):
+        S = SS.Slurf(f); B = []
+        for i in range(int(duur * 60)): S.stap(1 / 60, stil, w(i / 60), stang); B.append(S.P)
+        return np.array(B)
+    P = loop(lambda t: {}, 2.); eis("slurf: rust blijft rust", abs(P[-1] - X).max() < .01 and np.linalg.norm(np.diff(P[-30:], axis=0), axis=2).max() < 1e-4, round(float(abs(P[-1] - X).max()), 4))
+    d = np.array([.6, .3, .5]); P = loop(lambda t: dict(doel=tuple(d), doel_kracht=min(t, 1.))); e = np.linalg.norm(P[-1, -1] - d); eis("slurf: punt haalt een doel", e < .01, f"{e * 1e3:.1f} mm")
+    P = loop(lambda t: dict(rol=min(t / 2, .8))); L = np.linalg.norm(np.diff(P, axis=1), axis=2).sum(1); D = np.linalg.norm(P[-1][:, None] - P[-1][None], axis=2) - R[:, None] - R[None]; i, j = np.triu_indices(n + 1, 4); eis("slurf: oprollen houdt lengte en dikte", abs(L / L[0] - 1).max() < .03 and D[i, j].min() > -.02, f"lengte {L.min() / L[0]:.3f}-{L.max() / L[0]:.3f}, eigen contact {D[i, j].min() * 1e3:.0f} mm")
+    P = loop(lambda t: dict(doel=(.8, 0, .3), doel_kracht=min(t, 1.)), stang=[((.5, -.6, .7), (.5, .6, .7), .05, 2)]); m = (np.linalg.norm(P[..., [0, 2]] - [.5, .7], axis=2) - R - .05)[:, 2:].min(); eis("slurf: raakt een stang en gaat er niet doorheen", -.005 < m < .01, f"{m * 1e3:.0f} mm")
+    P = loop(lambda t: dict(krul=-140 * min(t, 1.), gr_p=(0, 0, .45))); m = (P[..., 2] - R - .45)[-60:].min(); eis("slurf: ligt na een krul op de vloer en niet eronder", m > -.002, f"{m * 1e3:.1f} mm")
+    G = RG.Regie(dict(duur=1, sleutels=[(0, {}), (1., dict(krul=10.))], dingen=dict(bal=dict(a=(0, 0, 1.), b=(.01, 0, 1.), r=.03, grijp=True))), RG.STANDAARD, 1); P, Q = [(0, 0, 1.1), (0, 0, 1.)], [(0, 0, 0, 1)]; [G.na(k / 60, 1 / 60, P, Q, [.1, .03], (0., 1.)) for k in range(20)]; los = G.d["bal"]["staat"]; [G.na(k / 60, 1 / 60, P, Q, [.1, .03], (1., 1.)) for k in range(20)]; vast = G.d["bal"]["staat"]; eis("slurf: een ding hecht pas bij contact aan twee kanten", los == "ligt" and vast == "vast", f"een kant: {los}, twee kanten: {vast}")
+
+
 def bestanden():
     import genesis
     for soort, haal in (("creatures", genesis.creature), ("werelden", genesis.wereld)):
@@ -167,7 +183,7 @@ def bestanden():
     c, t = draai(H / "keuring.py", UIT / "keur-v014.json", "--wezen", "mammoet", bestand=f); eis("keuring v014 in houding", c == 0, t[-300:] if c else "")
 
 
-DELEN = dict(gegevens=gegevens, modules=modules, mammoet=mammoet, keten=keten, rig=rig, realtime=realtime, bestanden=bestanden); IN_BLENDER = ("modules", "mammoet", "rig")
+DELEN = dict(gegevens=gegevens, modules=modules, mammoet=mammoet, keten=keten, rig=rig, slurf=slurf, realtime=realtime, bestanden=bestanden); IN_BLENDER = ("modules", "mammoet", "rig")
 
 
 def main():

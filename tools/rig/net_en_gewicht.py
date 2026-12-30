@@ -66,11 +66,10 @@ def gewichten(rig, P, G, V1, slurf):
             W[f"lid_{d}_{k}"] = q
     # slurf
     u, kies, kas, L, val, gr = slurf; u1 = GW.mee(u, G["p1"]); s = np.interp(u1, val, L); in_ = GW.mee(kies * 1., G["p1"]); kas1 = GW.mee(np.minimum(kas, 1.), G["p1"]); begin = net.glad(in_ * zacht(s, .02, .34) * zacht(kas1, .055, .13), 8)
-    sk = GW.keten(s, gr); n = len(sk); namen = [f"{P.SLURF['naam']}_{i + 1:02d}" for i in range(n)]; punt = zacht(z, .425, .475) * (x > -2.26) * (z < .62) * (u1 > .9)
-    vg, dm = zacht(-x, -2.0, 2.0) * punt * (x > -2.155), punt * (x <= -2.155); vg, dm = net.glad(vg, 3), net.glad(dm, 3)
+    sk = GW.keten(s, gr); n = len(sk); namen = [f"{P.SLURF['naam']}_{i + 1:02d}" for i in range(n)]
     for b in W: W[b] = W[b] * (1 - begin)
-    for b, w in zip(namen, sk): W[b] = begin * w * (1 - vg - dm)
-    top = zacht(z, .485, .525); W["vinger_1"], W["vinger_2"], W["duim_1"] = begin * vg * (1 - top), begin * vg * top, begin * dm
+    for b, w in zip(namen, sk): W[b] = begin * w
+    grijppunt(net, W, namen, P.GRIJPPUNT)
     # poten: scharnieren korter, zool plat en apart
     for voor, (bo, on, vo, te, ku) in dict(voor=("bovenarm", "onderarm", "middenhand", "tenen_v", "kussen_v"), achter=("bovenbeen", "onderbeen", "middenvoet", "tenen_a", "kussen_a")).items():
         for k in "LR":
@@ -83,13 +82,27 @@ def gewichten(rig, P, G, V1, slurf):
     return net, W, begin, s
 
 
+def grijppunt(net, W, slurf, Q):
+    """Verdeelt het einde van de slurf over palm en vingers. Elke vinger heeft haar eigen grens, zodat de huid ertussen bij de palm blijft; breed in de palm, smal bij de toppen: overal breed rekt minder, maar dan volgt een top haar bot maar half en grijpt zij in de lucht."""
+    tot = np.maximum(sum(W.values()), 1e-6)          # de spline van GW.keten telt aan het einde op tot 0,63; zonder dit volgen de toppen hun bot maar voor 55%
+    for n in W: W[n] = W[n] / tot
+    X = net.V - np.array(Q["oorsprong"]); a, b = X @ np.array(Q["as_"]), X @ np.array(Q["rug"]); poort = zacht(sum(W[n] for n in slurf[-3:]), *Q["poort"]); namen = []; G = []; half = np.interp(a, Q["grens_a"], Q["grens_half"])
+    for i, (n, q) in enumerate(Q["vingers"].items()):
+        w = zacht((b - np.interp(a, Q["grens_a"], q["grens"])) * (1 if i == 0 else -1), -half, half) * zacht(a, *Q["begin"]) * poort; k = GW.keten_kort(a, list(q["gewricht"])); som = sum(k); namen += [f"{n}_{j + 1}" for j in range(len(k))]; G += [w * v / som for v in k]
+    G = np.stack(G, 1); som = G.sum(1, keepdims=True); G /= np.maximum(som, 1); G = net.glad(G, Q["glad"]); rest = 1 - G.sum(1)
+    for n in W: W[n] = W[n] * rest
+    for n, g in zip(namen, G.T): W[n] = g
+
+
 def main():
     uit, prof, lagen, usdc = sys.argv[sys.argv.index("--") + 1:]; P = importlib.import_module(prof); G = np.load(lagen); o = bpy.data.objects["huid"]; K = o.data.shape_keys.key_blocks; n = len(o.data.vertices); R, S = co(K["rust"].data, n), co(K["stap"].data, n); h, kleur = relief(G, S, usdc); Nr = normalen(R, G["f3"]); V3 = R + Nr * h[:, None]
-    net0 = GW.Net(V3[G["i0"]], G["f0"]); u, kies, kas = slurfveld(net0, P, G); C, L, val = SK.hartlijn(net0.V, u, kies & (u > .0) & (u < .97)); gr = np.linspace(0, L[-1], P.SLURF["aantal"] + 1); X = np.stack([np.interp(gr, L, C[:, i]) for i in range(3)], 1); print("SLURF lengte", L[-1].round(3), "begin", X[0].round(3), "eind", X[-1].round(3))
-    X[-1] = (-2.155, -.118, .435); r = np.gradient(X, axis=0); z = [tuple(np.cross([0, 1., 0], r[i])) for i in range(len(r))]
+    net0 = GW.Net(V3[G["i0"]], G["f0"]); u, kies, kas = slurfveld(net0, P, G); C, L, val = SK.hartlijn(net0.V, u, kies & (u > .0) & (u < .97)); n0, S0 = P.SLURF["vast"], P.SLURF; g0 = np.linspace(0, L[-1], S0["deling"] + 1); gr = np.r_[g0[:n0 + 1], np.linspace(g0[n0], g0[-1], S0["aantal"] - n0 + 1)[1:]]; X = np.stack([np.interp(gr, L, C[:, i]) for i in range(3)], 1); print("SLURF lengte", L[-1].round(3), "begin", X[0].round(3), "eind", X[-1].round(3))
+    X[n0 + 1:] = S0["einde"]; r = np.gradient(X, axis=0); z = [tuple(np.cross([0, 1., 0], r[i])) for i in range(len(r))]
     # as die bij een hangende slurf naar voren wijst en met de krul meedraait
     extra = SK.keten("slurf", "kop", X, [tuple(-np.array(q)) if q[0] > 0 and i < 4 else q for i, q in enumerate(z)][:-1]); laatst = f"slurf_{P.SLURF['aantal']:02d}"
-    extra.update({"vinger_1": (laatst, (-2.068, -.12, .435), (-2.080, -.12, .505), (1, 0, 0)), "vinger_2": ("vinger_1", (-2.080, -.12, .505), (-2.105, -.12, .565), (1, 0, 0)), "duim_1": (laatst, (-2.215, -.12, .435), (-2.225, -.12, .505), (1, 0, 0))}); extra.update(SK.keten("staart", "bekken", P.STAART["punten"], (-1, 0, 0)))
+    Q = P.GRIJPPUNT; o_, a_, b_ = (np.array(Q[k], float) for k in ("oorsprong", "as_", "rug"))
+    for n_, q in Q["vingers"].items(): extra.update({k: (ou if i else laatst, h, s, (1, 0, 0)) for i, (k, (ou, h, s, _)) in enumerate(SK.keten_los(n_, [tuple(o_ + a_ * u + b_ * v) for u, v in q["knopen"]]).items())})
+    extra.update(SK.keten("staart", "bekken", P.STAART["punten"], (-1, 0, 0)))
     for k in "LR": q = bpy.data.objects["oog." + k]; e = co(q.data.shape_keys.key_blocks["rust"].data if q.data.shape_keys else q.data.vertices, len(q.data.vertices)); m = (e.min(0) + e.max(0)) / 2 if not q.matrix_world.translation.length else None; W_ = np.array(q.matrix_world); e = e @ W_[:3, :3].T + W_[:3, 3]; m = (e.min(0) + e.max(0)) / 2; zij = -1 if k == "L" else 1; extra[f"oog_{k}"] = ("kop", tuple(m), tuple(m + np.array([-.25, 1., 0]) * zij * np.array([zij, 1, 1]) * .06), OP); [extra.__setitem__(f"lid_{w}_{k}", ("kop", tuple(m), tuple(m + np.array([-.25 * zij, 1., t]) * zij * np.array([1, 1, zij]) * .05), OP)) for w, t in (("boven", .4), ("onder", -.4))]
     bestaand = set(bpy.data.objects); rig = SK.bouw("skelet", P, extra); V1 = V3[G["i1"]]; net, W, begin, s = gewichten(rig, P, G, V1, (u, kies, kas, L, val, gr)); namen = [b.name for b in rig.data.bones if b.use_deform and W.get(b.name) is not None and W[b.name].max() > .01]; A1 = GW.beperk(W, namen); print("BOTTEN", len(rig.data.bones), "met huid", len(namen), "som", A1.sum(1).min().round(3))
     A2 = GW.beperk(dict(zip(namen, GW.mee(A1, G["p2"]).T)), namen); np.savez_compressed(Path(uit).with_suffix(".npz"), namen=np.array(namen), A1=A1.astype(np.float32), A2=A2.astype(np.float32), V3=V3.astype(np.float32), rust=R.astype(np.float32), stap=S.astype(np.float32), relief=h.astype(np.float32), kleur=kleur, begin=begin, slurf_s=s, grenzen=gr)

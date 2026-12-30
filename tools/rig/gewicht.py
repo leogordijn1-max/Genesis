@@ -40,6 +40,12 @@ def warmte(net, rig, botten):
     return {b: w / np.maximum(som, 1e-9) for b, w in W.items()}, leeg
 
 
+def keten_kort(s, grenzen, half=.03):
+    """Voor korte ketens zoals vingers: elk bot heeft zijn eigen stuk, met een vaste halve overgang in meters. De spline van `keten` is over drie botten zo breed dat de top maar half meebuigt."""
+    n = len(grenzen) - 1; op = [np.ones_like(s)] + [zacht(s, g - half, g + half) for g in grenzen[1:-1]] + [np.zeros_like(s)]
+    return [op[i] * (1 - op[i + 1]) + 1e-6 for i in range(n)]
+
+
 def keten(s, grenzen):
     """Kwadratische B-spline over de botten: grenzen = lengte van elk botbegin plus het einde. s = plek van elk punt op die lengte."""
     n = len(grenzen) - 1; t = np.interp(s, grenzen, np.arange(n + 1)); W = []

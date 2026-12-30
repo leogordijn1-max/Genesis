@@ -48,3 +48,4 @@ def bouw(naam, P, extra):
 
 
 def keten(naam, ouder, X, z): return {f"{naam}_{i + 1:02d}": (ouder if i == 0 else f"{naam}_{i:02d}", tuple(X[i]), tuple(X[i + 1]), z[i] if isinstance(z, list) else z) for i in range(len(X) - 1)}
+def keten_los(naam, X, z=(1, 0, 0)): return {f"{naam}_{i + 1}": (f"{naam}_{i}" if i else None, tuple(X[i]), tuple(X[i + 1]), z) for i in range(len(X) - 1)}

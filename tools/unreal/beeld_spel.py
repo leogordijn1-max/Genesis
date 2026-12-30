@@ -35,7 +35,7 @@ def camera(n):
 
 def haar(G, v):
     """Andere vacht op het dier; een bewegend dier krijgt de bijbehorende binding erbij."""
-    d = f"/Game/Genesis/{O['naam']}/GR_{v}"; G.set_groom_asset(unreal.load_object(None, f"{d}.GR_{v}")); b = unreal.load_object(None, f"{d}_binding.GR_{v}_binding") if O.get("rig") else None; b and G.set_binding_asset(b)
+    d = f"/Game/Genesis/{O['naam']}/GR_{v}"; g = d if unreal.load_object(None, f"{d}.GR_{v}") else f"{O.get('rigbron')}/GR_{v}"; G.set_groom_asset(unreal.load_object(None, f"{g}.GR_{v}")); b = unreal.load_object(None, f"{d}_binding.GR_{v}_binding") if O.get("rig") else None; b and G.set_binding_asset(b)
 
 
 def houding(D, naam, t):

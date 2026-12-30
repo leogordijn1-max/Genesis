@@ -83,6 +83,26 @@ Elk script beschrijft bovenin zijn eigen aanroep. Volgorde:
 5. `kijker.py` met de rignaam en proefmodule, uitvoeren via de Unreal-verbinding, dan `unreal.py riglab ... level`.
 6. Toetsen: `toets_kijker.py rig`. Meten: `dier_meting.py ... rig=stil,beweegt`.
 
+## Slurf of grijpstaart
+
+Voor een keten die zelf zijn vorm houdt, iets bereikt, ergens op ligt of iets vastpakt. Zie [fase 8A.5](../fase8a5/README.md).
+
+| Laag | Bestand | Weet van het dier |
+|---|---|---|
+| Rekenkern | `rig/slurf_kern.py` | niets; krijgt punten, stralen, stijfheid en botsvormen |
+| Gegevens | `rig/slurf_gegevens.py` uit een rig, of `rig/slurf_keten.py` uit alleen punten en stralen | leest `SLURFSPIER`, `BOTSING` en `GRIJPPUNT` uit het profiel |
+| Tijdlijn en vastpakken | `rig/slurf_regie.py` | niets |
+| Proeven | `rig/proeven_slurf.py` | alles: doelen, camera's, voorwerpen |
+
+1. Een dier met botten: `rig/slurf_gegevens.py`, daarna `rig/slurf_lijf.py` met een eigen proefmodule. Een losse staart of tentakel: `slurf_keten.maak(...)`.
+2. `rig/slurf_reeks.py` rekent alle proeven in seconden door, zonder Blender. Regel hier af.
+3. `rig/slurf_huid.py meet` meet doorsnijding, rek en volume op de echte huid. Geloof stap 2 pas als deze stap het bevestigt.
+4. `unreal.py script unreal/slurf_rig.py` bouwt de Control Rig uit dezelfde kern, `slurf_lab.py` het testlevel.
+5. `slurflab.py gelijk` vergelijkt Unreal met Python, `film` neemt op, `meet` meet de prestaties, `speel` start de speelbare versie.
+6. `rig/slurf_opname.py` zet de uitkomst als acties terug in Blender. Films naast elkaar: `unreal/naast_film.py`.
+
+Alleen een staart die naslingert heeft dit niet nodig. De kern zelf is getoetst met een losse keten (`toets.py slurf`), maar nog niet op een ander dier.
+
 Een verbeterde versie krijgt een eigen naam, zoals `MammoetV2`. Zo blijft de goedgekeurde versie heel en kun je beide in hetzelfde level vergelijken. De scripts die een spel starten zijn beveiligd met `gpuwacht.py`.
 
 Alles wat bij een dier hoort staat in het profiel. Een nieuw dier krijgt een nieuw profiel, geen nieuwe scripts.

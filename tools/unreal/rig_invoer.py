@@ -32,7 +32,7 @@ def net(bron, doel, vast):
     f = json.loads((bron / "rig.json").read_text(encoding="utf8")); m = fbx(bron / "SKM.fbx", doel, "SKM"); SK = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
     for i in (1, 2): eis(f"lichtere stand {i}", SK.import_lod(m, i, str(bron / f"SKM_LOD{i}.fbx")) == i)
     M = list(m.get_editor_property("materials")); uit = []
-    for s in M: n = str(s.get_editor_property("material_slot_name")).removeprefix("S_"); p = next((q for q in (f"{doel}/MI_{n}", f"{vast}/MI_{n}") if EL.does_asset_exist(q)), None); eis(f"stof voor {n}", p is not None, p); uit.append(zet(unreal.SkeletalMaterial(), material_interface=EL.load_asset(p), material_slot_name=s.get_editor_property("material_slot_name")))
+    for s in M: n = str(s.get_editor_property("material_slot_name")).removeprefix("S_"); p = next((q for q in (f"{doel}/MI_{n}", *([f"{a_['rigbron']}/MI_{n}"] if a_.get("rigbron") else []), f"{vast}/MI_{n}") if EL.does_asset_exist(q)), None); eis(f"stof voor {n}", p is not None, p); uit.append(zet(unreal.SkeletalMaterial(), material_interface=EL.load_asset(p), material_slot_name=s.get_editor_property("material_slot_name")))
     # schermmaten per stand zijn vanuit Python niet te zetten; de kijker kiest de stand op echte afstand, net als bij de vacht
     m.set_editor_property("materials", uit); b = m.get_bounds(); o, e = b.origin, b.box_extent; w = f["lod0"]; g = (o.x - e.x, o.y - e.y, o.z - e.z, o.x + e.x, o.y + e.y, o.z + e.z); h = (w["min"][0], -w["max"][1], w["min"][2], w["max"][0], -w["min"][1], w["max"][2]); eis("even groot en gelijk georienteerd als in Blender", all(abs(x - y) < 1. for x, y in zip(g, h)), [round(v, 1) for v in g]); eis("correctievormen", len(m.get_all_morph_target_names()) == w["sleutels"], len(m.get_all_morph_target_names())); eis("lichtere standen", SK.get_lod_count(m) == 3, SK.get_lod_count(m)); eis("punten", True, [SK.get_num_verts(m, i) for i in range(3)]); bewaar(m); bewaar(m.get_editor_property("skeleton"))
 
@@ -61,7 +61,7 @@ def main():
         elif d == "beweging": beweging(bron, doel)
         elif d == "groom": DI.groom(bron, doel, n, EL.load_asset(f"{vast}/MI_vacht"), lods=P["vacht"].get("lods", {}).get(n))
         elif d == "binding":
-            p = f"{doel}/GR_{n}_binding"; m = EL.load_asset(f"{doel}/SKM"); EL.does_asset_exist(p) and EL.delete_asset(p); b = unreal.GroomLibrary.create_new_groom_binding_asset_with_path(p, EL.load_asset(f"{doel}/GR_{n}"), m); eis(f"binding {n}", b is not None and b.get_editor_property("target_skeletal_mesh") == m); bewaar(b)
+            p = f"{doel}/GR_{n}_binding"; m = EL.load_asset(f"{doel}/SKM"); EL.does_asset_exist(p) and EL.delete_asset(p); b = unreal.GroomLibrary.create_new_groom_binding_asset_with_path(p, EL.load_asset(f"{doel}/GR_{n}" if EL.does_asset_exist(f"{doel}/GR_{n}") else f"{a_['rigbron']}/GR_{n}"), m); eis(f"binding {n}", b is not None and b.get_editor_property("target_skeletal_mesh") == m); bewaar(b)
         else: raise SystemExit(__doc__)
     schrijf_toets(bron / f"toets-rig-{'-'.join(a['alleen']).replace('=', '')}.json", t)
 

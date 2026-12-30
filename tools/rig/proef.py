@@ -116,6 +116,11 @@ def acties(PM, fps=30):
             for k in kan: b, c = k.split("."); p = r.pose.bones[b]; p.keyframe_insert(AS[c][0], index=AS[c][1], frame=t) if c in AS else p.keyframe_insert(f'["{c}"]', frame=t)
         a.frame_range  # lengte volgt uit de sleutels
         zet(r, {}, False)
+    # kanalen die een actie niet gebruikt blijven anders staan zoals de vorige actie ze achterliet: geef elke actie alle kanalen
+    K = {q.name: {(c.data_path, c.array_index) for l in q.layers for s in l.strips for b in s.channelbags for c in b.fcurves} for q in bpy.data.actions}; K = {n: k for n, k in K.items() if any(p.startswith('pose.bones["st_') for p, _ in k)}; alle = set().union(*K.values())
+    for n, k in K.items():
+        r.animation_data.action = bpy.data.actions[n]
+        for p, i in sorted(alle - k): c = bpy.data.actions[n].fcurve_ensure_for_datablock(r, p, index=i); c.keyframe_points.insert(0, 0.)
     r.animation_data.action = None; zet(r, {})
 
 
@@ -124,7 +129,7 @@ def main():
     if wat == "meet": meet(uit, PM, rest)
     elif wat == "beeld": beeld(uit, PM, rest)
     else:
-        acties(PM); r = rig(); prof = importlib.import_module(mod.replace("proeven_", ""))
+        acties(PM); r = rig(); prof = importlib.import_module(getattr(PM, "PROFIEL", mod.replace("proeven_", "")))
         for w, q in prof.POTEN.items(): r["genesis_" + w] = ",".join(q[k] for k in ("boven", "onder", "voet", "tenen"))
         tx = bpy.data.texts.get("wissel.py") or bpy.data.texts.new("wissel.py"); tx.clear(); tx.write((HIER / "wissel.py").read_text(encoding="utf8")); bpy.context.view_layer.objects.active = r; r.select_set(True); r.hide_set(False); bpy.ops.object.mode_set(mode="POSE")
         for o in bpy.data.objects:
