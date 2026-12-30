@@ -1,6 +1,7 @@
 """Bescherming voor zware Unreal-processen. Een hangende videokaart treft elk programma dat hem gebruikt, dus ook een editor die de maker open heeft staan.
 
 verbied(opdrachten)   weigert instellingen waarvan bewezen is dat ze de kaart laten hangen
+python gpuwacht.py PROGRAMMA ...   hetzelfde vanaf de opdrachtregel
 met Wacht():          een zwaar proces tegelijk (slotbestand); stopt vooraf bij te weinig videogeheugen en meldt achteraf nieuwe driverfouten als harde fout
 """
 import os, re, subprocess, sys, tempfile, time
@@ -37,3 +38,9 @@ class Wacht:
     def __exit__(s, *_):
         SLOT.unlink(missing_ok=True); n = driverfouten(s.t)
         if n: sys.exit(f"STOP: {n} nieuwe drivermeldingen tijdens deze run. Niet verder renderen voordat de oorzaak bekend is.")
+
+
+if __name__ == "__main__":          # python tools/unreal/gpuwacht.py PROGRAMMA ARGUMENTEN: draait een zwaar programma onder bewaking
+    verbied(sys.argv[1:])
+    with Wacht(): code = subprocess.run(sys.argv[1:]).returncode
+    sys.exit(code)

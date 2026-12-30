@@ -8,7 +8,7 @@ Lees CLAUDE.md en gebruik de vraag of het bestandspad uit de invoer. Neem een ee
 
 ## Wat Genesis al heeft
 
-De houding van v014 staat stil en is geen stap uit een cyclus. `python tools/genesis/zoek.py houding` toont hoe die als gegevens is vastgelegd. `tools/genesis/keuring.py` meet waar zolen de grond raken; gebruik dat per frame voor de drift.
+Een rig met voetdoelen, voetrol en zwaartepunt, plus zestien technische proefbewegingen in `tools/rig/proeven_mammoet.py`. Dat zijn geen loopcyclus en geen idle; die moeten nog gemaakt worden. `tools/rig/proef.py meet` meet voetdrift, rek en volume per beeld. Bronnen over gewrichtshoeken en gewichtsverdeling staan in [fase 8A](../../../docs/fase8a/README.md).
 
 ## Voorbereiding
 

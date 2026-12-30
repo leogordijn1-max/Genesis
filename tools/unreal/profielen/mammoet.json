@@ -15,6 +15,7 @@
     "oog.L",
     "oog.R"
    ],
+   "randlicht": {"attribuut": "kasrand", "hard": ["slagtand.L", "slagtand.R"]},
    "holten": [
     "slurfpunt_vocht"
    ]

@@ -3,6 +3,8 @@
 python tools/unreal/unreal.py invoer UITMAP NAAM [onderdeel ...]     inlezen en toetsen (ijk stoffen mesh groom skelet)
                                                                        stoffen eerst en alleen; mesh en groom mogen daarna naast elkaar
 python tools/unreal/unreal.py dier UITMAP NAAM profiel.json DEEL ...  volledig dier inlezen (kaarten[=huid] | stoffen | net | groom=AANTAL), zie dier_invoer.py
+python tools/unreal/unreal.py rig UITMAP NAAM profiel.json STATISCH DEEL ...   bewegend dier (kaarten | stoffen | net | beweging | groom=N | binding=N), zie rig_invoer.py
+python tools/unreal/unreal.py riglab NAAM profiel.json STATISCH LEVEL         testlevel voor het bewegende dier, zie riglab.py
 python tools/unreal/unreal.py bouw NAAM [onderdeel ...]              wezens, speler en levels maken (wezens speler levels)
 python tools/unreal/unreal.py project                                bewezen instellingen in DefaultEngine.ini zetten; bestaande regels blijven staan
 python tools/unreal/unreal.py script BESTAND.py [json]               los script in een eigen Unreal-proces
@@ -51,6 +53,8 @@ def main():
     if a[0] == "project": return project()
     if a[0] == "invoer": c, r, log = script(H / "invoer.py", dict(bron=str(Path(a[1]).resolve()), naam=a[2], alleen=a[3:], **VACHT), naam="invoer-" + "-".join(a[3:]) if a[3:] else "invoer", kaal="stoffen" not in a[3:] and bool(a[3:]))
     elif a[0] == "dier": opzij(a[2], a[4:]); c, r, log = script(H / "dier_invoer.py", dict(bron=str(Path(a[1]).resolve()), naam=a[2], profiel=str(Path(a[3]).resolve()), alleen=a[4:]), naam="dier-" + "-".join(a[4:]).replace("=", ""), kaal=not {"stoffen", "kaartvacht"} & set(a[4:]))
+    elif a[0] == "rig": opzij(a[2], a[5:]); c, r, log = script(H / "rig_invoer.py", dict(bron=str(Path(a[1]).resolve()), naam=a[2], profiel=str(Path(a[3]).resolve()), statisch=a[4], statischmap=os.environ.get("GENESIS_STATISCH", str(UIT / "mammoet75d")), alleen=a[5:]), naam="rig-" + "-".join(a[5:]).replace("=", ""), kaal="stoffen" not in a[5:])
+    elif a[0] == "riglab": c, r, log = script(H / "riglab.py", dict(naam=a[1], profiel=str(Path(a[2]).resolve()), statisch=a[3], level=a[4], alleen=a[5:]), naam="riglab")
     elif a[0] == "showcase": c, r, log = script(H / "showcase.py", dict(naam=a[1], profiel=str(Path(a[2]).resolve()), alleen=a[3:]), naam="showcase")
     elif a[0] == "bouw": c, r, log = script(H / "bouw.py", dict(naam=a[1], alleen=a[2:], feit=str(UIT / a[1].lower() / "overdracht.json")), naam="bouw", kaal=False)
     elif a[0] == "script": c, r, log = script(a[1], json.loads(Path(a[2]).read_text(encoding="utf8")) if len(a) > 2 else {})

@@ -57,4 +57,4 @@ def main():
     schrijf_toets(bron / f"toets-{'-'.join(wat).replace('=', '')}.json", t)
 
 
-main()
+if Path(sys.argv[0]).stem == "dier_invoer": main()          # ook als bibliotheek te gebruiken

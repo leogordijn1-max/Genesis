@@ -8,7 +8,7 @@ Lees CLAUDE.md en gebruik de vraag of het bestandspad uit de invoer. Neem een ee
 
 ## Wat Genesis al heeft
 
-Een rig bestaat nog niet in Genesis. Wel klaar: ringen bij elk gewricht, een vervormtest in `tools/retopo/vervorm.py` en `python tools/genesis/zoek.py houding` voor een vaste stand. Bekend open punt: de heup verliest in de testhouding ongeveer 2 procent inhoud. Neem dat als eerste meetpunt.
+Een volledige rig van de mammoet, gemaakt in fase 8A ([verslag](../../../docs/fase8a/README.md)). De bouwers staan in `tools/rig`, de getallen in `tools/rig/profielen/mammoet.py`. Zoek met `python tools/genesis/zoek.py beweging`. Deze skill geeft les met een eigen kleine rig; wil de maker een complete rig laten maken, gebruik dan `/creature-rig-bouwen`.
 
 ## Voorbereiding
 

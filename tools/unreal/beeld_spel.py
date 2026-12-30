@@ -33,12 +33,22 @@ def camera(n):
     r, d, b, hv, f = P["cameras"][n]; r = V(r[0], -r[1], r[2]).normal(); d = V(d[0] * 100, -d[1] * 100, d[2] * 100); p = d + r * (b * 100 * f / 36); c = met("meetcamera"); c.camera_component.set_editor_property("constrain_aspect_ratio", False); c.camera_component.set_field_of_view(math.degrees(2 * math.atan(18 / f * hv * 16 / 9))); c.set_actor_location_and_rotation(p, unreal.MathLibrary.make_rot_from_x(r * -1), False, True); return O["breed"], int(O["breed"] * hv) // 2 * 2
 
 
+def haar(G, v):
+    """Andere vacht op het dier; een bewegend dier krijgt de bijbehorende binding erbij."""
+    d = f"/Game/Genesis/{O['naam']}/GR_{v}"; G.set_groom_asset(unreal.load_object(None, f"{d}.GR_{v}")); b = unreal.load_object(None, f"{d}_binding.GR_{v}_binding") if O.get("rig") else None; b and G.set_binding_asset(b)
+
+
+def houding(D, naam, t):
+    """Zet het dier stil op seconde t van een testbeweging."""
+    c = D.get_component_by_class(unreal.SkeletalMeshComponent); a = unreal.load_object(None, f"/Game/Genesis/{O['naam']}/Bewegingen/A_{naam}.A_{naam}"); c.play_animation(a, True); c.stop(); c.set_position(t, False)
+
+
 def stil(pc):
     """Kijker onzichtbaar en zonder tekst in beeld."""
     for c in met("dier").get_components_by_class(unreal.StaticMeshComponent):          # het level bevat een versie van het dier; hier komt de gevraagde versie in beeld
         m = unreal.load_object(None, f"/Game/Genesis/{O['naam']}/SM_{c.get_name()}.SM_{c.get_name()}") if not c.get_name().startswith("schil") else None
         if m: c.set_static_mesh(m); [c.set_material(i, m.get_material(i)) for i in range(c.get_num_materials())]
-    w = pc.get_controlled_pawn(); w and w.set_actor_hidden_in_game(True); w and w.get_class().get_name() == "BP_kijker_C" and w.set_editor_property("tekst", False)
+    w = pc.get_controlled_pawn(); w and w.set_actor_hidden_in_game(True); w and w.get_class().get_name() in ("BP_kijker_C", "BP_rigkijker_C") and w.set_editor_property("tekst", False)
 
 
 def verloop():
@@ -46,9 +56,10 @@ def verloop():
     for v in O["reeks"]:
         if v["vacht"] != vorig:
             if v["vacht"] == "geen": G.set_visibility(False)
-            else: G.set_visibility(True); G.set_groom_asset(unreal.load_object(None, f"/Game/Genesis/{O['naam']}/GR_{v['vacht']}.GR_{v['vacht']}"))
+            else: G.set_visibility(True); haar(G, v["vacht"])
             vorig = v["vacht"]; yield 2.
         [cmd(q) for q in v.get("opdrachten", [])]
+        if "houding" in v: houding(D, *v["houding"])
         if "schillen" in v: [c.set_visibility(bool(v["schillen"])) for c in D.get_components_by_class(unreal.StaticMeshComponent) if c.get_name().startswith("schil")]
         if "verberg" in v: [c.set_visibility(c.get_name() not in v["verberg"]) for c in D.get_components_by_class(unreal.StaticMeshComponent) if not c.get_name().startswith("schil")]
         if v.get("stof"):

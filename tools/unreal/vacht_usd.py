@@ -1,6 +1,8 @@
 """Overdracht van een volledige vacht, deel 2 (Blender als rekenmachine): haren kiezen, kleuren en als USD-groom schrijven.
 
-blender -b --factory-startup --python-exit-code 1 -P tools/unreal/vacht_usd.py -- BRONMAP UIT.usdc profiel.json AANTAL
+blender -b --factory-startup --python-exit-code 1 -P tools/unreal/vacht_usd.py -- BRONMAP UIT.usdc profiel.json AANTAL [VACHTVELD.npz]
+
+Met VACHTVELD (tools/rig/vachtveld.py) komen de haren in de ruststand van een rig te staan.
 
 Kiezen is geen gelijkmatige verdunning:
   - de haren staan op volgorde van hun wortelplek, daaruit gaat een vaste stap: elke plek houdt zijn eigen dichtheid en elke lok een paar haren
@@ -85,7 +87,7 @@ def kleur(P, k, s):
 
 
 def main():
-    bron, uit, prof, N = sys.argv[sys.argv.index("--") + 1:]; bron, uit, N = Path(bron), Path(uit).resolve(), int(N); A = json.loads(Path(prof).read_text(encoding="utf8"))["vacht"]; rng = np.random.default_rng(A["zaad"]); t0 = time.time(); G = np.load(bron / "licht.npz"); GL, lo, cel = G["L"], G["lo"], float(G["cel"]); hoe = bedekking(bron, A["lang_lagen"]) if A.get("lang_lagen") else None
+    bron, uit, prof, N, *veld = sys.argv[sys.argv.index("--") + 1:]; bron, uit, N = Path(bron), Path(uit).resolve(), int(N); A = json.loads(Path(prof).read_text(encoding="utf8"))["vacht"]; rng = np.random.default_rng(A["zaad"]); t0 = time.time(); G = np.load(bron / "licht.npz"); GL, lo, cel = G["L"], G["lo"], float(G["cel"]); hoe = bedekking(bron, A["lang_lagen"]) if A.get("lang_lagen") else None
     Xs, Rs, Cs, As, Ks, UV, feit = [], [], [], [], [], [], {}; opp = 0.
     for j, (naam, l) in enumerate(A["lagen"].items()):
         X = np.load(bron / f"{naam}_X.npy", mmap_mode="r"); r = np.load(bron / f"{naam}_r.npy", mmap_mode="r"); P = np.load(bron / f"{naam}_P.npy"); s = slice(None); L = np.linalg.norm(np.diff(X, axis=1), axis=2).sum(1); D = float((np.linalg.norm(np.diff(X, axis=1), axis=2) * (r[:, 1:] + r[:, :-1])).sum())
@@ -93,7 +95,12 @@ def main():
         k = np.linspace(0, 1, l["punten"])[None]; c = kleur(P[i], k, {**A["stof"], **l.get("stof", {})}); g = np.clip(((x - lo) / cel - .5), 0, np.array(GL.shape) - 1.001); b = g.astype(int); h = g - b; a = np.zeros(x.shape[:2], np.float32)
         for e in np.ndindex(2, 2, 2): w = np.prod(np.where(np.array(e), h, 1 - h), -1); a += w * GL[tuple((b + np.array(e)).reshape(-1, 3).T)].reshape(a.shape)
         Xs.append(x.reshape(-1, 3)); Rs.append(q.ravel()); Cs.append(c.reshape(-1, 3)); As.append(a.ravel()); Ks.append(np.full(len(i), l["punten"], np.int32)); UV.append(np.stack([np.full(len(i), (j + .5) / 4), np.clip(P[i, 3], 0, .99)], 1)); feit[naam] = dict(haren=len(i), dikte_mm=round(float(q[:, 0].mean() * 2e3), 3), factor=round(f, 2), hemellicht=[round(float(v), 3) for v in np.percentile(a, [5, 50, 95])], kleur_wortel=c[:, 0].mean(0).round(4).tolist(), kleur_punt=c[:, -1].mean(0).round(4).tolist()); print("LAAG", naam, feit[naam], flush=True)
-    X, R, C, AO, K, UV = (np.concatenate(v) for v in (Xs, Rs, Cs, As, Ks, UV)); C = np.clip(C * A.get("helder", {}).get(str(N), 1.), 0, 1); e = np.cumsum(K) - 1; LG = lijflicht(X, X[e - K // 2]); d = A["diepte"]; AO = np.clip(AO * d["fijn"], 0, 1) ** d["fijn_macht"] * np.repeat(np.clip(LG * d["lijf"], 0, 1) ** d["lijf_macht"], K); assert np.isfinite(AO).all(); print("DIEPTE", np.percentile(AO, [2, 25, 50, 75, 98]).round(3)); st = Usd.Stage.CreateNew(str(uit)); UsdGeom.SetStageUpAxis(st, UsdGeom.Tokens.z); UsdGeom.SetStageMetersPerUnit(st, 1.); g = UsdGeom.BasisCurves.Define(st, "/vacht"); st.SetDefaultPrim(g.GetPrim()); g.GetPrim().AddAppliedSchema("GroomAPI"); g.CreateTypeAttr("linear")
+    X, R, C, AO, K, UV = (np.concatenate(v) for v in (Xs, Rs, Cs, As, Ks, UV)); C = np.clip(C * A.get("helder", {}).get(str(N), 1.), 0, 1); e = np.cumsum(K) - 1; LG = lijflicht(X, X[e - K // 2]); d = A["diepte"]; AO = np.clip(AO * d["fijn"], 0, 1) ** d["fijn_macht"] * np.repeat(np.clip(LG * d["lijf"], 0, 1) ** d["lijf_macht"], K)
+    if veld:          # pas na kleur en licht: die horen bij de stand waarin de vacht is gebakken
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rig")); from vachtveld import Veld, aan_lok
+        W = Veld(veld[0]); o = 0; aan_lok(W, Xs, Rs, [int(k[0]) for k in Ks]); X, R = np.concatenate(Xs), np.concatenate(Rs)
+        for x in Xs: n = len(x); p = K[np.searchsorted(np.cumsum(K), o, "right")]; X[o:o + n] = W(x.reshape(-1, p, 3)).reshape(-1, 3); o += n
+    assert np.isfinite(AO).all(); print("DIEPTE", np.percentile(AO, [2, 25, 50, 75, 98]).round(3)); st = Usd.Stage.CreateNew(str(uit)); UsdGeom.SetStageUpAxis(st, UsdGeom.Tokens.z); UsdGeom.SetStageMetersPerUnit(st, 1.); g = UsdGeom.BasisCurves.Define(st, "/vacht"); st.SetDefaultPrim(g.GetPrim()); g.GetPrim().AddAppliedSchema("GroomAPI"); g.CreateTypeAttr("linear")
     v3 = lambda a: Vt.Vec3fArray.FromNumpy(np.ascontiguousarray(a, np.float32)); g.CreatePointsAttr(v3(X)); g.CreateCurveVertexCountsAttr(Vt.IntArray.FromNumpy(K)); g.CreateWidthsAttr(Vt.FloatArray.FromNumpy((R * 2).astype(np.float32))); g.SetWidthsInterpolation("vertex"); g.CreateExtentAttr([Gf.Vec3f(*map(float, X.min(0))), Gf.Vec3f(*map(float, X.max(0)))])
     pv = UsdGeom.PrimvarsAPI(g); T = Sdf.ValueTypeNames; pv.CreatePrimvar("groom_color", T.Float3Array, "vertex").Set(v3(C)); pv.CreatePrimvar("groom_ao", T.FloatArray, "vertex").Set(Vt.FloatArray.FromNumpy(AO.astype(np.float32))); pv.CreatePrimvar("groom_root_uv", T.Float2Array, "uniform").Set(Vt.Vec2fArray.FromNumpy(np.ascontiguousarray(UV, np.float32))); st.GetRootLayer().Save()
     J = dict(haren=int(len(K)), punten=int(len(X)), dekking=A["dekking"], dekking_m2=round(opp, 1), min=X.min(0).round(4).tolist(), max=X.max(0).round(4).tolist(), lagen=feit); uit.with_suffix(".json").write_text(json.dumps(J, indent=1), encoding="utf8"); print("KLAAR", J["haren"], J["punten"], round(time.time() - t0), "s", uit.stat().st_size // 10 ** 6, "MB")

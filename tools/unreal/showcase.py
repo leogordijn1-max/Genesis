@@ -25,7 +25,7 @@ def dier(naam, P):
     delen.append(("vacht", unreal.GroomComponent, dict(groom_asset=EL.load_asset(f"{d}/GR_{P['vacht'].get('standaard', 400000)}"), mobility=unreal.ComponentMobility.MOVABLE))); bp = blauwdruk(f"{d}/BP_{naam}", unreal.Actor, delen); opruimen(bp, {n for n, *_ in delen}); unreal.log("GOED  dier")
 
 
-def level(naam, P, spelregels=None):
+def level(naam, P, spelregels=None, LEVEL=LEVEL, dier=None):          # naam levert hemel, grond en weergave; dier is de blauwdruk die er komt te staan
     L = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem); A = unreal.get_editor_subsystem(unreal.EditorActorSubsystem); W = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem); l = P["licht"]["dag"]; D = f"/Game/Genesis/{naam}"; G = "/Game/Genesis/Stoffen"
     if EL.does_asset_exist(LEVEL): L.load_level(LEVEL); [A.destroy_actor(a) for a in A.get_all_level_actors() if not isinstance(a, unreal.WorldSettings) and type(a) is not unreal.Brush]
     elif not L.new_level(LEVEL): raise RuntimeError("Level maken mislukt")
@@ -36,7 +36,7 @@ def level(naam, P, spelregels=None):
     h = S(unreal.SkyLight, "hemel"); zet(h.light_component, mobility=unreal.ComponentMobility.MOVABLE, real_time_capture=True, intensity=1., lower_hemisphere_is_black=False)
     for i, n in enumerate(P["licht"]):
         pp = S(unreal.PostProcessVolume, "weergave_" + n); zet(pp, unbound=True, enabled=not i, tags=["weergave_" + n] + ([] if i else ["weergave"])); s = pp.get_editor_property("settings"); zet(s, override_auto_exposure_method=True, auto_exposure_method=unreal.AutoExposureMethod.AEM_MANUAL, override_auto_exposure_bias=True, auto_exposure_bias=0., override_auto_exposure_apply_physical_camera_exposure=True, auto_exposure_apply_physical_camera_exposure=False, override_motion_blur_amount=True, motion_blur_amount=0., override_bloom_intensity=True, bloom_intensity=0., override_vignette_intensity=True, vignette_intensity=0., weighted_blendables=unreal.WeightedBlendables(array=[unreal.WeightedBlendable(1., EL.load_asset(f"{D}/MI_agx_{n}"))])); pp.set_editor_property("settings", s)
-    b = A.spawn_actor_from_class(EL.load_blueprint_class(f"/Game/Genesis/{naam}/BP_{naam}"), V(0, 0, 0)); b.set_actor_label(naam.lower()); b.set_editor_property("tags", ["dier"]); S(unreal.CameraActor, "meetcamera", -600, 600, 165); st = S(unreal.PlayerStart, "start", -680, 430, 100, unreal.Rotator(roll=0, pitch=0, yaw=-34))
+    b = A.spawn_actor_from_class(EL.load_blueprint_class(f"/Game/Genesis/{dier or naam}/BP_{dier or naam}"), V(0, 0, 0)); b.set_actor_label((dier or naam).lower()); b.set_editor_property("tags", ["dier"]); S(unreal.CameraActor, "meetcamera", -600, 600, 165); st = S(unreal.PlayerStart, "start", -680, 430, 100, unreal.Rotator(roll=0, pitch=0, yaw=-34))
     W.get_editor_world().get_world_settings().set_editor_property("default_game_mode", EL.load_blueprint_class(spelregels) if spelregels and EL.does_asset_exist(spelregels) else unreal.GameModeBase)
     if not L.save_current_level(): raise RuntimeError("Level opslaan mislukt")
     unreal.log("GOED  level " + LEVEL)

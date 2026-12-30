@@ -41,6 +41,8 @@ De code staat waar hij stond. `tools/genesis` is de ingang en bevat alleen wat n
 | Render en meting | `apparaat.py`, `genesis/meten.py`, `wereld/render.py` | |
 | Realtime in Unreal | `unreal/uitvoer.py`, `invoer.py`, `bouw.py`, `meting.py`, `verslag.py`, `overgang.py` | botten in `unreal/profielen` |
 | Volledig dier in Unreal | `unreal/huid_uit.py`, `vacht_uit.py`, `vacht_usd.py`, `dier_invoer.py`, `showcase.py`, `kijker.py`, `dier_meting.py` | `unreal/profielen/mammoet.json` |
+| Rig en beweging | `rig/lagen.py`, `skelet.py`, `besturing.py`, `correctie.py`, `wissel.py`, `proef.py`, `toets_rig.py`, `vachtveld.py`, `uitvoer.py` | `rig/profielen/mammoet.py`, `proeven_mammoet.py`, regels in `net_en_gewicht.py` en `maak_rig.py` |
+| Rig in Unreal | `unreal/rig_invoer.py`, `riglab.py`, `kijker.py` met rignaam | `unreal/profielen/mammoet.json` |
 | Controle en back-up | `genesis/toets.py`, `keuring.py`, `herbouw.py`, `veilig.py` | |
 
 In eigen scripts laad je modules met `genesis.haal("wereld/stoffen")`. Er zijn namelijk twee bestanden `stoffen.py` en twee mappen `profielen`. Met een gewone import wint stilletjes de eerste.
@@ -71,6 +73,15 @@ Elk script beschrijft bovenin zijn eigen aanroep. Volgorde:
 2. `unreal.py dier ...` met `kaarten`, `stoffen`, `net` en `groom=AANTAL`.
 3. `kijker.py` schrijft de viewer; voer het resultaat uit via de Unreal-verbinding. Daarna `unreal.py showcase`.
 4. Toetsen: `toets_kijker.py`. Vergelijken: `ijkbeeld.py`, `beelden.py`, `kleurmaat.py`. Meten: `dier_meting.py`, `beweging.py`.
+
+## Rig naar Unreal
+
+1. In Blender: `rig/lagen.py`, `net_en_gewicht.py`, `maak_rig.py`, `correctie.py`. Daarna `toets_rig.py` en `proef.py meet`.
+2. `rig/vachtveld.py` en opnieuw `vacht_usd.py` met dat bestand als vijfde argument.
+3. `rig/uitvoer.py` met `net=...` en `beweging`, daarna `rig/bak_normaal.py`.
+4. `unreal.py rig ...` met `kaarten`, `stoffen`, `net`, `beweging`, `groom=AANTAL`, `binding=AANTAL`.
+5. `kijker.py` met de rignaam en proefmodule, uitvoeren via de Unreal-verbinding, dan `unreal.py riglab ... level`.
+6. Toetsen: `toets_kijker.py rig`. Meten: `dier_meting.py ... rig=stil,beweegt`.
 
 Een verbeterde versie krijgt een eigen naam, zoals `MammoetV2`. Zo blijft de goedgekeurde versie heel en kun je beide in hetzelfde level vergelijken. De scripts die een spel starten zijn beveiligd met `gpuwacht.py`.
 

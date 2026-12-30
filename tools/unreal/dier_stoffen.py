@@ -21,14 +21,14 @@ def dierhuid(pad, T, ssp):
     n = s.eigen("return normalize(float3(N.xy * R + M.xy * S, N.z));", "FLOAT3", R=s.getal("relief", 1.), N=(N, "RGB"), M=(M, "RGB"), S=s.getal("microsterkte", 0.)); s.uit(MP.MP_NORMAL, n); s.uit(MP.MP_ROUGHNESS, s.klem(s.lerp(s.plus(s.plus(s.maal((O, "G"), s.getal("ruwheid", 1.)), s.getal("ruwheid_erbij", 0.)), s.maal(s.macht((V, "B"), s.vast(6.)), s.getal("oogrand_vocht", 0.))), s.vast(.9), vacht))); s.uit(MP.MP_SPECULAR, s.maal(s.lerp(s.getal("glans", .36), s.vast(.1), vacht), (O, "R"))); s.uit(MP.MP_AMBIENT_OCCLUSION, s.maal((O, "R"), licht)); s.uit(MP.MP_OPACITY, s.klem(s.maal((O, "B"), s.getal("doorschijning", 3.)))); return s.klaar("NANITE", "SKELETAL_MESH", "MORPH_TARGETS")
 
 
-def oog(pad, T):
+def oog(pad, T, bot=False):
     """Dekkend oog. Het hoornvlies breekt de kijkstraal zelf en leest de iris op de plek waar die straal hem raakt; daarboven ligt een gladde waterlaag.
     Dekkend, want doorzichtige lagen krijgen in Unreal de hele hemel als spiegeling, zonder afscherming door oogleden en vacht: dat gaf een melkachtig grijs oog.
     Losse haren zitten niet in de reflecties van Lumen, dus wimpers, wenkbrauw en wangvacht schermen niets af. Daarom telt de spiegeling alleen vol mee in de strook lucht die
     een oog onder een behaarde wenkbrauw echt ziet (open_vanaf tot open_tot graden boven de horizon); daarbuiten blijft open_rest over. Er komt nergens licht bij.
-    breking 0 = de kale oogbol. Straal op de kaart: 0 = midden van de pupil."""
+    bot = de kijkas staat in raakruimte (tools/rig/uitvoer.py) en draait dus mee met een bewegend oog. breking 0 = de kale oogbol. Straal op de kaart: 0 = midden van de pupil."""
     s = Stof(pad, shading_model=SM.MSM_CLEAR_COAT); uv = s.k("TextureCoordinate"); u1 = s.k("TextureCoordinate", coordinate_index=1); u2 = s.k("TextureCoordinate", coordinate_index=2)
-    p = s.eigen("""if (Breking <= 0) return UV; float3 a = normalize(float3(U2.x, U2.y - 1, 1 - U1.y)); float3 n = normalize(N); float3 v = -normalize(V); float3 r = refract(v, n, 1 / Index); float diep = max(U1.x, 0);
+    p = s.eigen("""if (Breking <= 0) return UV; float3 a = """ + ("normalize(mul(float3(U2.x, U2.y - 1, 1 - U1.y), (float3x3)Parameters.TangentToWorld))" if bot else "normalize(float3(U2.x, U2.y - 1, 1 - U1.y))") + """; float3 n = normalize(N); float3 v = -normalize(V); float3 r = refract(v, n, 1 / Index); float diep = max(U1.x, 0);
 float3 ex = normalize(X - a * dot(X, a)); float3 ey = normalize(cross(a, ex)); float3 h = r * diep / max(-dot(r, a), .25); return UV + Breking * float2(dot(h, ex), dot(h, ey) * Spiegel) / Maat;""", "FLOAT2", UV=uv, U1=u1, U2=u2, N=s.k("VertexNormalWS"), V=s.k("CameraVectorWS"), X=s.k("VertexTangentWS"), Breking=s.getal("breking", 0.), Index=s.getal("index", 1.336), Maat=s.getal("kaartmaat_cm", 6.8), Spiegel=s.getal("spiegel", 1.))
     K = s.kaart("kleur", T["kleur"], p); O = s.kaart("orm", T["orm"], uv, ST.SAMPLERTYPE_MASKS)
     k = s.eigen("""float r = length(P - .5); float iris = 1 - smoothstep(Iris * .94, Iris * 1.10, r); float pupil = 1 - smoothstep(Pupil * .90, Pupil * 1.06, r); float3 c = K; float l = dot(c, float3(.3, .6, .1));

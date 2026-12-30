@@ -9,7 +9,7 @@ Per deel uit het profiel (huid, tanden, nagels):
   4. kleur, ruwheid, holte en doorschijning uit de stof halen via een lichtgevende uitgang, zodat er geen lamplicht in komt
 Schrijft <deel>.usdc, T_<tegel>_kleur/normaal/orm.png en <deel>.json. orm = omgevingsschaduw, ruwheid, doorschijning.
 Hoekpuntkleur: R = hemellicht onder de vacht (uit licht.npz als die er is), G = vachtdichtheid, B = oogrand.
-Met "alleen_net" achter de deelnamen blijven de bestaande kaarten staan (snel, voor een kleine vormwijziging).
+Met "alleen_net" achter de deelnamen blijven de bestaande kaarten staan (snel, voor een kleine vormwijziging). Met "tegel=huid_kop" erachter worden alleen die kaarten opnieuw gebakken.
 """
 import json, sys, time
 from pathlib import Path
@@ -99,7 +99,7 @@ def deel(naam, p, uit):
             N_, K = q["t"].nodes, q["t"].links; at = N_.new("ShaderNodeAttribute"); at.attribute_name = "toegepast"; mi = N_.new("ShaderNodeMath"); mi.operation = "SUBTRACT"; K.new(q["uv"], mi.inputs[0]); K.new(at.outputs["Fac"], mi.inputs[1]); K.new(mi.outputs[0], q["vp"].inputs["Height"])
     for m in d.materials: m.displacement_method = "BUMP"
     feit = dict(punten=len(V), driehoeken=int(sum(1 for _ in d.loop_triangles)) if d.calc_loop_triangles() is None else 0, min=V.min(0).round(4).tolist(), max=V.max(0).round(4).tolist(), verplaatsing_mm=(np.percentile(h, [0, 5, 50, 95, 100]) * 1e3).round(2).tolist(), tegels={})
-    for i in range(nt if not NET else 0):
+    for i in [j for j in range(nt if not NET else 0) if not TEGEL or p["tegelnamen"][j] in TEGEL]:
         n = f"T_{p['tegelnamen'][i]}"; B.bron(None); a, im = B.doe("NORMAL", i, monsters=4); bewaar(im, uit / f"{n}_normaal.png"); no = a[::8, ::8, :3].mean((0, 1)); meld(n, "normaal"); B.bron("kleur"); a, im = B.doe("EMIT", i, monsters=4, srgb=True); vol = a[::4, ::4, :3].max(-1) > .002; kl = a[::4, ::4, :3][vol].mean(0); bewaar(im, uit / f"{n}_kleur.png"); meld(n, "kleur")
         B.bron("orm"); a, im = B.doe("EMIT", i, monsters=4); feit["tegels"][n] = dict(kleur_srgb=kl.round(3).tolist(), normaal=no.round(3).tolist(), ao=round(float(a[::8, ::8, 0].mean()), 3), ruw=[round(float(v), 3) for v in np.percentile(a[::4, ::4, 1][vol], [5, 50, 95])], gevuld=round(float(vol.mean()), 3)); bewaar(im, uit / f"{n}_orm.png"); meld(n, "orm", feit["tegels"][n])
     # hoekpuntkleur: licht dat onder de vacht nog aankomt
@@ -111,6 +111,7 @@ def deel(naam, p, uit):
         for q in ("wol", "tussen", "dek"):
             if "vacht_d_" + q in d.attributes: w = np.empty(len(V), np.float32); d.attributes["vacht_d_" + q].data.foreach_get("value", w); dv = np.maximum(dv, w)
         K[:, 1] = np.clip(dv, 0, 1); feit["hemellicht"] = np.percentile(r, [5, 50, 95]).round(3).tolist(); feit["vachtdichtheid"] = np.percentile(dv, [5, 50, 95]).round(3).tolist()
+    if p.get("randlicht"): K[:, 0] = randlicht(d, V, N.reshape(-1, 3), K[:, 0], p["randlicht"], lz, feit)
     for n in p.get("holten", []):          # diepe holten (attribuut 0-1): het raster met hemellicht is te grof voor een neusgat
         if n in d.attributes: w = np.empty(len(V), np.float32); d.attributes[n].data.foreach_get("value", w); t = np.clip((w - .7) / .3, 0, 1); K[:, 0] *= 1 - .95 * t * t * (3 - 2 * t)
     for b in ([bpy.data.objects[x] for x in p.get("oogrand", [])]):          # B = huid vlak rond een oog: donkerder en langs de rand vochtig
@@ -124,6 +125,23 @@ def deel(naam, p, uit):
     d.uv_layers["bak"].name = "st"
     for a in [x.name for x in d.attributes if x.name not in ("st", "displayColor", "position", "material_index", "sharp_face") and not x.name.startswith(".") and not x.is_required]: d.attributes.remove(d.attributes[a])
     schrijf(o, uit / f"{naam}.usdc"); (uit / f"{naam}.json").write_text(json.dumps(feit, indent=1), encoding="utf8"); meld(naam, "klaar", feit["driehoeken"], "driehoeken"); o.hide_render = False; return o
+
+
+def randlicht(d, V, N, oud, R, lz, feit, stralen=40, ver=.16):
+    """Huid tegen een hard deel (slagtand): het raster met hemellicht is daar te grof en noemt alles donker, omdat het de tand zelf voor vacht aanziet. Hier per punt echt rondkijken:
+    een straal die huid noch tand raakt, leest het hemellicht een stuk verderop in het raster."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    w = np.empty(len(V), np.float32); d.attributes[R["attribuut"]].data.foreach_get("value", w); i = np.flatnonzero(w > .02)
+    if not len(i) or not lz.is_file(): return oud
+    G = {k: v for k, v in np.load(lz).items()}; lo, hi = V[i].min(0) - ver, V[i].max(0) + ver; L = np.empty(len(d.loops), np.int32); d.loops.foreach_get("vertex_index", L); F = L.reshape(-1, 4); F = F[((V[F[:, 0]] > lo) & (V[F[:, 0]] < hi)).all(1)]; nr, G2 = np.unique(F, return_inverse=True); bomen = [BVHTree.FromPolygons(V[nr].tolist(), G2.reshape(-1, 4).tolist())]
+    for n in R["hard"]: o = bpy.data.objects[n]; q = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get("co", q); M = np.array(o.matrix_basis); q = q.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]; bomen.append(BVHTree.FromPolygons(q.tolist(), [tuple(x.vertices) for x in o.data.polygons]))
+    j = i[np.linspace(0, len(i) - 1, min(len(i), 14000)).astype(int)]; k = np.arange(stralen) + .5; z = np.sqrt(1 - k / stralen); f = np.pi * (1 + 5 ** .5) * k; B = np.stack([np.cos(f) * np.sqrt(1 - z * z), np.sin(f) * np.sqrt(1 - z * z), z], 1); r = np.zeros(len(j))
+    for a, v in enumerate(j):
+        n = N[v].astype(float); h = np.cross(n, [0, 0, 1.] if abs(n[2]) < .9 else [1., 0, 0]); h /= np.linalg.norm(h); D = B @ np.stack([h, np.cross(n, h), n]); p = V[v] + n * .003; vrij = np.array([all(b.ray_cast(Vector(p), Vector(q), ver)[0] is None for b in bomen) for q in D]); x = np.clip(((p + D[vrij] * ver) - G["lo"]) / G["cel"], 0, np.array(G["L"].shape) - 1).astype(int); r[a] = G["L"][tuple(x.T)].sum() / stralen if vrij.any() else 0.
+    from mathutils.kdtree import KDTree
+    t = KDTree(len(j)); [t.insert(V[v], a) for a, v in enumerate(j)]; t.balance(); nieuw = oud.copy(); g = np.array([np.average([r[b] for _, b, _ in q], weights=[1 / (c + .002) for *_, c in q]) for q in (t.find_n(V[v], 5) for v in i)]); s = np.clip(w[i] * 2.2, 0, 1); nieuw[i] = oud[i] * (1 - s) + np.maximum(g, oud[i]) * s
+    feit["randlicht"] = dict(punten=len(i), voor=np.percentile(oud[i], [5, 50, 95]).round(3).tolist(), na=np.percentile(nieuw[i], [5, 50, 95]).round(3).tolist()); meld("randlicht", feit["randlicht"]); return nieuw
 
 
 def oogrust(P):
@@ -175,12 +193,12 @@ def schrijf(o, pad):
     bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.wm.usd_export(filepath=str(pad), selected_objects_only=True, export_animation=False, export_hair=False, export_uvmaps=True, export_normals=True, export_materials=True, generate_preview_surface=True, export_textures_mode="KEEP", convert_orientation=False, root_prim_path="/" + pad.stem, triangulate_meshes=False, evaluation_mode="RENDER")
 
 
-NET = False
+NET, TEGEL = False, ()
 
 
 def main():
-    global NET
-    a = sys.argv[sys.argv.index("--") + 1:]; NET = "alleen_net" in a; a = [q for q in a if q != "alleen_net"]; uit = Path(a[0]).resolve(); P = json.loads(Path(a[1]).read_text(encoding="utf8")); kies = a[2:]; uit.mkdir(parents=True, exist_ok=True)
+    global NET, TEGEL
+    a = sys.argv[sys.argv.index("--") + 1:]; NET = "alleen_net" in a; TEGEL = [q[6:] for q in a if q.startswith("tegel=")]; a = [q for q in a if q != "alleen_net" and not q.startswith("tegel=")]; uit = Path(a[0]).resolve(); P = json.loads(Path(a[1]).read_text(encoding="utf8")); kies = a[2:]; uit.mkdir(parents=True, exist_ok=True)
     for o in [q for q in bpy.data.objects if q.type == "CURVES"]: bpy.data.objects.remove(o)
     bpy.ops.outliner.orphans_purge(do_recursive=True); bpy.context.view_layer.update()
     bpy.context.view_layer.update(); oogrust(P)

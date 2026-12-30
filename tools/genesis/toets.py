@@ -5,6 +5,7 @@ python tools/genesis/toets.py [deel ...]       zonder deel: alles, met drie tege
   modules      losse onderdelen op zelfgemaakte proefgegevens
   mammoet      nieuwe vormbouw, houding, terrein en voetafdrukken tegen de oorspronkelijke code en vastgelegde waarden
   keten        proefvorm: vorm, vacht, bakken, sneeuw; daarna een kleine wereld met render
+  rig          skelet, spiegeling, gewichten, slurfkromme en rafelharen op een zelfgemaakt proefskelet; een echt dier toetst tools/rig/toets_rig.py
   realtime     proefvorm klaarzetten voor Unreal, maten en trappen; het Unreal-deel zelf toetst tools/unreal
   bestanden    lokale modellen: aanwezig, keuring van v014, contact met de grond
 Uitvoer komt in cache/toets. Ontbrekende lokale bestanden geven 'overgeslagen', geen goedkeuring.
@@ -144,6 +145,18 @@ def realtime():
     weg = [n for n in ("ijk.fbx", "huid.fbx", "dier.fbx", "dier_onder_2.fbx", "T_kleur.png", "T_normaal.png", "T_ruw.png", "T_haar.png", *[f"vacht_{n}.abc" for n in f["haren"]["dichtheden"]]) if not (u / n).is_file()]; eis("alle bestanden geschreven", not weg, weg or "")
 
 
+
+def rig():
+    """De algemene rigdelen op een dier dat geen mammoet is: andere maat, twee poten per kant, korte staart."""
+    import bpy, numpy as np; from types import SimpleNamespace as N; sys.path[:0] = [str(T / "rig"), str(T / "rig/profielen")]
+    import skelet, gewicht, vachtveld; from besturing import basis
+    X = np.stack([np.linspace(.5, .9, 5), np.zeros(5), np.linspace(.8, .4, 5)], 1); P = N(BOTTEN={"wortel": (None, (0, 0, 0), (-.2, 0, 0), (0, 0, 1)), "romp": ("wortel", (.5, 0, .8), (-.4, 0, .9), (0, 0, 1)), "dij_R": ("romp", (.4, .2, .75), (.35, .2, .4), (-1, 0, 0)), "scheen_R": ("dij_R", (.35, .2, .4), (.42, .2, .05), (-1, 0, 0))}, HALF={"knie_h": ("dij", "scheen")}); r = skelet.bouw("proef", P, skelet.keten("staart", "romp", X, (0, 0, 1))); b = r.data.bones
+    eis("skelet: gespiegeld met eigen ouder", b["scheen_L"].parent.name == "dij_L" and abs(b["scheen_L"].head_local.y + .2) < 1e-6 and b["knie_h_L"].parent.name == "dij_L"); eis("skelet: links en rechts buigen om dezelfde as", (b["dij_L"].matrix_local.col[0].xyz - b["dij_R"].matrix_local.col[0].xyz).length < 1e-5); eis("skelet: keten sluit aan", all((b[f"staart_{i:02d}"].tail_local - b[f"staart_{i + 1:02d}"].head_local).length < 1e-6 for i in range(1, 4))); eis("skelet: wortel vervormt niet", not b["wortel"].use_deform); eis("skelet: namen passen in Unreal", not any("." in q.name for q in b))
+    W = {f"b{i}": np.r_[np.full(50, .1), np.random.default_rng(i).random(50)] for i in range(12)}; A = gewicht.beperk(W, list(W)); eis("gewicht: hooguit 8 botten, ook bij gelijke waarden, som 1", (A > 0).sum(1).max() == 8 and abs(A.sum(1) - 1).max() < 1e-9); eis("gewicht: naar zwaarder net is het gemiddelde van de ouders", np.allclose(gewicht.mee(A, np.array([[0, 60], [3, 3]])), [(A[0] + A[60]) / 2, A[3]]))
+    B = basis(40, 7); eis("slurfkromme: gewichten tellen op tot 1 en raken begin en eind", abs(B.sum(1) - 1).max() < 1e-9 and B[0, 0] == 1 and abs(B[-1, -1] - 1) < 1e-9)
+    s = np.linspace(0, .3, 6); lok = np.stack([np.stack([np.full(6, q * .002), 0 * s, s], 1) for q in range(40)]); los = np.stack([np.stack([np.full(6, .001), .001 + .1 * s, .15 + s / 3], 1)]); H = np.concatenate([lok, los]).astype(np.float32).reshape(-1, 3); d = np.full(len(H), 1e-4, np.float32); v = N(van=np.array([[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0.]]), F=np.array([[0, 1, 2, 3]])); oud = H[-1].copy(); n = vachtveld.aan_lok(v, [H], [d], [6]); eis("rafelhaar krijgt de wortel van zijn lok, het uiteinde blijft", n == 1 and abs(H[-6, 2]) < 1e-6 and d[-6] == 0 and np.allclose(H[-1], oud, atol=1e-6), n)
+
+
 def bestanden():
     import genesis
     for soort, haal in (("creatures", genesis.creature), ("werelden", genesis.wereld)):
@@ -154,7 +167,7 @@ def bestanden():
     c, t = draai(H / "keuring.py", UIT / "keur-v014.json", "--wezen", "mammoet", bestand=f); eis("keuring v014 in houding", c == 0, t[-300:] if c else "")
 
 
-DELEN = dict(gegevens=gegevens, modules=modules, mammoet=mammoet, keten=keten, realtime=realtime, bestanden=bestanden); IN_BLENDER = ("modules", "mammoet")
+DELEN = dict(gegevens=gegevens, modules=modules, mammoet=mammoet, keten=keten, rig=rig, realtime=realtime, bestanden=bestanden); IN_BLENDER = ("modules", "mammoet", "rig")
 
 
 def main():

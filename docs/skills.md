@@ -18,6 +18,7 @@ Open de projectmap in Claude Code. Typ een opdracht gevolgd door de vraag of het
 - [/organic-sculpting](../.claude/skills/organic-sculpting/SKILL.md) · Grote lichaamsvormen en plooien in eigen geometrie modelleren
 - [/retopology](../.claude/skills/retopology/SKILL.md) · Een vervormbare huid met gerichte ringen voorbereiden
 - [/creature-rigging](../.claude/skills/creature-rigging/SKILL.md) · Een eigen skelet en eenvoudige IK-test voorbereiden
+- [/creature-rig-bouwen](../.claude/skills/creature-rig-bouwen/SKILL.md) · Een complete, exporteerbare rig bouwen, toetsen en naar Unreal brengen
 - [/biomechanics](../.claude/skills/biomechanics/SKILL.md) · Een geloofwaardige stap en gewichtsverplaatsing beoordelen
 - [/skin-materials](../.claude/skills/skin-materials/SKILL.md) · Huid, oog en slagtand onder constant licht vergelijken
 - [/fur-grooming](../.claude/skills/fur-grooming/SKILL.md) · Een lichte, gelaagde vacht op een proefvlak maken

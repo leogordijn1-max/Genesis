@@ -1,0 +1,1297 @@
+{
+ "omstandigheden": "RTX 4070 SUPER 12 GB, Ryzen 5 7600X, 32 GB, Unreal 5.9.0, 1920x1080, venster, VSync uit, geen frame generation, 3 s per meting",
+ "vervorming": {
+  "01_neutraal": {
+   "volume_pct": [
+    0,
+    0.24
+   ],
+   "streek_pct": {},
+   "rek": [
+    0.98,
+    1.04,
+    1.11
+   ],
+   "doorsnijdende_paren": 0,
+   "gewricht_mm": 1.6,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0.0
+  },
+  "02_gewicht_zij": {
+   "volume_pct": [
+    0,
+    0.24
+   ],
+   "streek_pct": {
+    "schouder_h_L": [
+     -6.7,
+     6.2
+    ],
+    "schouder_h_R": [
+     -6.9,
+     6.4
+    ],
+    "elleboog_h_L": [
+     -1.7,
+     3.3
+    ],
+    "elleboog_h_R": [
+     -1.7,
+     3.3
+    ],
+    "heup_h_L": [
+     -3.9,
+     4.3
+    ],
+    "heup_h_R": [
+     -4.0,
+     4.4
+    ]
+   },
+   "rek": [
+    0.91,
+    1.11,
+    1.24
+   ],
+   "doorsnijdende_paren": 6,
+   "gewricht_mm": 0.3,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0.0
+  },
+  "03_gewicht_voor_achter": {
+   "volume_pct": [
+    -0.92,
+    0.4
+   ],
+   "streek_pct": {
+    "knie_h_L": [
+     0,
+     3.9
+    ],
+    "knie_h_R": [
+     0,
+     3.9
+    ]
+   },
+   "rek": [
+    0.74,
+    1.24,
+    1.39
+   ],
+   "doorsnijdende_paren": 9,
+   "gewricht_mm": 0.0,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0.0
+  },
+  "04_voorpoot_op": {
+   "volume_pct": [
+    -0.61,
+    0.47
+   ],
+   "streek_pct": {
+    "schouder_h_L": [
+     -9.6,
+     0
+    ],
+    "schouder_h_R": [
+     0,
+     5.4
+    ],
+    "elleboog_h_L": [
+     -5.5,
+     3.4
+    ],
+    "elleboog_h_R": [
+     0,
+     3.4
+    ],
+    "heup_h_L": [
+     -4.8,
+     0
+    ],
+    "heup_h_R": [
+     0,
+     5.2
+    ]
+   },
+   "rek": [
+    0.34,
+    1.94,
+    3.92
+   ],
+   "doorsnijdende_paren": 165,
+   "gewricht_mm": 4.2,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0.0
+  },
+  "05_achterpoot_op": {
+   "volume_pct": [
+    -2.68,
+    0.63
+   ],
+   "streek_pct": {
+    "schouder_h_L": [
+     -6.2,
+     0
+    ],
+    "schouder_h_R": [
+     0,
+     6.8
+    ],
+    "elleboog_h_L": [
+     0,
+     5.9
+    ],
+    "heup_h_L": [
+     -8.2,
+     0
+    ],
+    "heup_h_R": [
+     0,
+     8.9
+    ],
+    "knie_h_L": [
+     0,
+     11.1
+    ],
+    "knie_h_R": [
+     -2.5,
+     6.2
+    ]
+   },
+   "rek": [
+    0.33,
+    1.62,
+    4.75
+   ],
+   "doorsnijdende_paren": 73,
+   "gewricht_mm": 3.3,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0.0
+  },
+  "06_stapstand": {
+   "volume_pct": [
+    0,
+    0.75
+   ],
+   "streek_pct": {
+    "elleboog_h_R": [
+     0,
+     3.5
+    ],
+    "knie_h_R": [
+     0,
+     11.2
+    ]
+   },
+   "rek": [
+    0.65,
+    1.58,
+    1.85
+   ],
+   "doorsnijdende_paren": 19,
+   "gewricht_mm": 4.0,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0
+  },
+  "07_hoofd_op_neer": {
+   "volume_pct": [
+    -1.35,
+    1.15
+   ],
+   "streek_pct": {
+    "schouder_h_L": [
+     -1.5,
+     4.6
+    ],
+    "schouder_h_R": [
+     -1.2,
+     4.3
+    ]
+   },
+   "rek": [
+    0.48,
+    1.8,
+    2.45
+   ],
+   "doorsnijdende_paren": 50,
+   "gewricht_mm": 0.0,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0.0
+  },
+  "08_hoofd_zij": {
+   "volume_pct": [
+    -0.07,
+    0
+   ],
+   "streek_pct": {
+    "schouder_h_L": [
+     -4.8,
+     24.2
+    ],
+    "schouder_h_R": [
+     -4.9,
+     23.8
+    ]
+   },
+   "rek": [
+    0.57,
+    1.79,
+    2.81
+   ],
+   "doorsnijdende_paren": 90,
+   "gewricht_mm": 4.9,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0.0
+  },
+  "09_slurf_ontspannen": {
+   "volume_pct": [
+    -0.01,
+    0.01
+   ],
+   "streek_pct": {},
+   "rek": [
+    0.93,
+    1.1,
+    1.19
+   ],
+   "doorsnijdende_paren": 0,
+   "gewricht_mm": 0.0,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0.0
+  },
+  "10_slurf_mond": {
+   "volume_pct": [
+    0,
+    0.38
+   ],
+   "streek_pct": {},
+   "rek": [
+    0.4,
+    2.45,
+    4.03
+   ],
+   "doorsnijdende_paren": 354,
+   "gewricht_mm": 0.0,
+   "tandrand_mm": 0.6,
+   "voet_mm": 0.0
+  },
+  "11_slurf_zij": {
+   "volume_pct": [
+    -0.01,
+    0.02
+   ],
+   "streek_pct": {},
+   "rek": [
+    0.75,
+    1.41,
+    1.71
+   ],
+   "doorsnijdende_paren": 35,
+   "gewricht_mm": 0.0,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0.0
+  },
+  "12_slurfpunt": {
+   "volume_pct": [
+    -0.01,
+    0
+   ],
+   "streek_pct": {},
+   "rek": [
+    0.68,
+    1.33,
+    2.81
+   ],
+   "doorsnijdende_paren": 3,
+   "gewricht_mm": 0.0,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0.0
+  },
+  "13_knipperen": {
+   "volume_pct": [
+    -0.0,
+    0.0
+   ],
+   "streek_pct": {},
+   "rek": [
+    0.97,
+    1.19,
+    1.77
+   ],
+   "doorsnijdende_paren": 11,
+   "gewricht_mm": 0.0,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0.0
+  },
+  "14_oren": {
+   "volume_pct": [
+    -0.01,
+    0.0
+   ],
+   "streek_pct": {},
+   "rek": [
+    0.74,
+    1.13,
+    1.41
+   ],
+   "doorsnijdende_paren": 16,
+   "gewricht_mm": 0.0,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0.0
+  },
+  "15_staart": {
+   "volume_pct": [
+    0,
+    0.39
+   ],
+   "streek_pct": {
+    "heup_h_L": [
+     -7.4,
+     2.1
+    ],
+    "heup_h_R": [
+     -7.6,
+     2.2
+    ]
+   },
+   "rek": [
+    0.83,
+    1.31,
+    2.3
+   ],
+   "doorsnijdende_paren": 0,
+   "gewricht_mm": 0.0,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0.0
+  },
+  "16_samen": {
+   "volume_pct": [
+    0,
+    1.52
+   ],
+   "streek_pct": {
+    "schouder_h_L": [
+     -8.7,
+     0
+    ],
+    "schouder_h_R": [
+     0,
+     15.0
+    ],
+    "elleboog_h_R": [
+     0,
+     3.5
+    ],
+    "heup_h_L": [
+     -3.6,
+     0
+    ],
+    "knie_h_R": [
+     0,
+     11.2
+    ]
+   },
+   "rek": [
+    0.55,
+    1.67,
+    2.45
+   ],
+   "doorsnijdende_paren": 50,
+   "gewricht_mm": 4.0,
+   "tandrand_mm": 0.0,
+   "voet_mm": 0
+  }
+ },
+ "rigtoets": {
+  "rust gelijk aan het goedgekeurde model (mm)": {
+   "goed": true,
+   "waarde": 0.4763
+  },
+  "elke punt volledig gebonden, hooguit 8 botten": {
+   "goed": true,
+   "waarde": [
+    0.0003,
+    8
+   ]
+  },
+  "geen lege vervormingsbotten in de huid": {
+   "goed": true,
+   "waarde": 84
+  },
+  "dijbeen langer dan opperarm, onderbeen kortste": {
+   "goed": true,
+   "waarde": {
+    "schouderblad": [
+     41.8,
+     39.9
+    ],
+    "bovenarm": [
+     40.6,
+     47.7
+    ],
+    "onderarm": [
+     33.6,
+     37.2
+    ],
+    "bovenbeen": [
+     48.6,
+     56.0
+    ],
+    "onderbeen": [
+     29.6,
+     30.8
+    ]
+   }
+  },
+  "IK/FK-wissel zonder sprong (mm naar FK, terug naar IK)": {
+   "goed": true,
+   "waarde": {
+    "voor_L": [
+     0.0,
+     0.0
+    ],
+    "achter_L": [
+     0.0,
+     0.0
+    ],
+    "voor_R": [
+     0.0,
+     0.0
+    ],
+    "achter_R": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "slurf van krul naar kromme (mm, benadering met 6 punten)": {
+   "goed": true,
+   "waarde": {
+    "09_slurf_ontspannen": 6.6,
+    "16_samen": 7.8
+   }
+  },
+  "slurf met 18 botten dicht bij het ideaal": {
+   "goed": true,
+   "waarde": {
+    "wiskundig ideaal (bendy bones, spline-wrap)": {
+     "rek_max": 1.55,
+     "rek_min": 0.45,
+     "doorsnede_min": 1.0,
+     "knik_graden": 2.35
+    },
+    "8 botten, gewicht lineair": {
+     "rek_max": 1.52,
+     "rek_min": 0.51,
+     "doorsnede_min": 0.939,
+     "knik_graden": 22.79
+    },
+    "8 botten, gewicht B-spline": {
+     "rek_max": 1.4,
+     "rek_min": 0.62,
+     "doorsnede_min": 0.926,
+     "knik_graden": 2.7
+    },
+    "12 botten, gewicht lineair": {
+     "rek_max": 1.51,
+     "rek_min": 0.5,
+     "doorsnede_min": 0.969,
+     "knik_graden": 18.12
+    },
+    "12 botten, gewicht B-spline": {
+     "rek_max": 1.45,
+     "rek_min": 0.58,
+     "doorsnede_min": 0.962,
+     "knik_graden": 2.79
+    },
+    "18 botten, gewicht lineair": {
+     "rek_max": 1.51,
+     "rek_min": 0.49,
+     "doorsnede_min": 0.985,
+     "knik_graden": 12.1
+    },
+    "18 botten, gewicht B-spline": {
+     "rek_max": 1.48,
+     "rek_min": 0.53,
+     "doorsnede_min": 0.981,
+     "knik_graden": 2.85
+    },
+    "26 botten, gewicht lineair": {
+     "rek_max": 1.52,
+     "rek_min": 0.48,
+     "doorsnede_min": 0.993,
+     "knik_graden": 6.91
+    },
+    "26 botten, gewicht B-spline": {
+     "rek_max": 1.5,
+     "rek_min": 0.51,
+     "doorsnede_min": 0.991,
+     "knik_graden": 2.88
+    }
+   }
+  },
+  "haarwortels onder de huid, onzichtbaar (mm, 99,9%)": {
+   "goed": true,
+   "waarde": 15.8
+  },
+  "haarwortels boven de huid in rust (mm: midden, 95%, 99,9%)": {
+   "goed": true,
+   "waarde": [
+    0.0,
+    1.68,
+    10.92
+   ]
+  }
+ },
+ "blender_tegen_unreal": {
+  "01_neutraal": {
+   "bot_mm": 0.172,
+   "bot": "vinger_2",
+   "vorm": 0.0005,
+   "welke": "cor_schouder_voor_R"
+  },
+  "02_gewicht_zij": {
+   "bot_mm": 0.091,
+   "bot": "kussen_v_R",
+   "vorm": 0.0006,
+   "welke": "cor_schouder_voor_R"
+  },
+  "03_gewicht_voor_achter": {
+   "bot_mm": 0.1,
+   "bot": "tenen_v_L",
+   "vorm": 0.0007,
+   "welke": "cor_sprong_R"
+  },
+  "04_voorpoot_op": {
+   "bot_mm": 0.059,
+   "bot": "kussen_v_R",
+   "vorm": 0.0007,
+   "welke": "cor_elleboog_L"
+  },
+  "05_achterpoot_op": {
+   "bot_mm": 0.105,
+   "bot": "tenen_v_L",
+   "vorm": 0.0006,
+   "welke": "cor_heup_voor_L"
+  },
+  "06_stapstand": {
+   "bot_mm": 0.092,
+   "bot": "kussen_a_R",
+   "vorm": 0.0009,
+   "welke": "cor_sprong_R"
+  },
+  "07_hoofd_op_neer": {
+   "bot_mm": 0.091,
+   "bot": "slurf_16",
+   "vorm": 0.0,
+   "welke": ""
+  },
+  "08_hoofd_zij": {
+   "bot_mm": 0.086,
+   "bot": "slurf_03",
+   "vorm": 0.0005,
+   "welke": "cor_schouder_achter_R"
+  },
+  "09_slurf_ontspannen": {
+   "bot_mm": 0.071,
+   "bot": "slurf_18",
+   "vorm": 0.0,
+   "welke": ""
+  },
+  "10_slurf_mond": {
+   "bot_mm": 0.081,
+   "bot": "slurf_17",
+   "vorm": 0.0,
+   "welke": ""
+  },
+  "11_slurf_zij": {
+   "bot_mm": 0.044,
+   "bot": "slurf_17",
+   "vorm": 0.0,
+   "welke": ""
+  },
+  "12_slurfpunt": {
+   "bot_mm": 0.036,
+   "bot": "vinger_2",
+   "vorm": 0.0,
+   "welke": ""
+  },
+  "13_knipperen": {
+   "bot_mm": 0.017,
+   "bot": "slurf_13",
+   "vorm": 0.0,
+   "welke": ""
+  },
+  "14_oren": {
+   "bot_mm": 0.036,
+   "bot": "oor_boven_R",
+   "vorm": 0.0,
+   "welke": ""
+  },
+  "15_staart": {
+   "bot_mm": 0.071,
+   "bot": "staart_06",
+   "vorm": 0.0,
+   "welke": ""
+  },
+  "16_samen": {
+   "bot_mm": 0.01,
+   "bot": "slurf_04",
+   "vorm": 0.0008,
+   "welke": "cor_sprong_R"
+  }
+ },
+ "benchmark": [
+  {
+   "label": "statisch_kaal",
+   "stand": "geen",
+   "vacht": "geen",
+   "afstand": "dicht",
+   "fps": 205.2,
+   "fps_1pct_laag": 169.4,
+   "gpu_ms": 4.19,
+   "spel_ms": 1.69,
+   "teken_ms": 4.86,
+   "vram_mb": 3788,
+   "ram_mb": 6846,
+   "haperingen": 0
+  },
+  {
+   "label": "statisch_kaal",
+   "stand": "geen",
+   "vacht": "geen",
+   "afstand": "4",
+   "fps": 206.7,
+   "fps_1pct_laag": 150.6,
+   "gpu_ms": 3.98,
+   "spel_ms": 1.48,
+   "teken_ms": 4.83,
+   "vram_mb": 3789,
+   "ram_mb": 6801,
+   "haperingen": 0
+  },
+  {
+   "label": "statisch_kaal",
+   "stand": "geen",
+   "vacht": "geen",
+   "afstand": "10",
+   "fps": 216.3,
+   "fps_1pct_laag": 144.0,
+   "gpu_ms": 3.29,
+   "spel_ms": 1.73,
+   "teken_ms": 4.59,
+   "vram_mb": 3789,
+   "ram_mb": 6623,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_kaal",
+   "stand": "geen-stil",
+   "vacht": "geen",
+   "afstand": "dicht",
+   "fps": 208.3,
+   "fps_1pct_laag": 106.7,
+   "gpu_ms": 4.2,
+   "spel_ms": 3.0,
+   "teken_ms": 4.76,
+   "vram_mb": 3239,
+   "ram_mb": 6514,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_kaal",
+   "stand": "geen-stil",
+   "vacht": "geen",
+   "afstand": "4",
+   "fps": 212.0,
+   "fps_1pct_laag": 151.6,
+   "gpu_ms": 4.14,
+   "spel_ms": 2.33,
+   "teken_ms": 4.7,
+   "vram_mb": 3239,
+   "ram_mb": 6506,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_kaal",
+   "stand": "geen-stil",
+   "vacht": "geen",
+   "afstand": "10",
+   "fps": 248.4,
+   "fps_1pct_laag": 152.3,
+   "gpu_ms": 3.36,
+   "spel_ms": 2.65,
+   "teken_ms": 4.01,
+   "vram_mb": 3245,
+   "ram_mb": 6350,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_kaal",
+   "stand": "geen-beweegt",
+   "vacht": "geen",
+   "afstand": "dicht",
+   "fps": 210.8,
+   "fps_1pct_laag": 109.9,
+   "gpu_ms": 4.21,
+   "spel_ms": 2.68,
+   "teken_ms": 4.72,
+   "vram_mb": 3240,
+   "ram_mb": 6352,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_kaal",
+   "stand": "geen-beweegt",
+   "vacht": "geen",
+   "afstand": "4",
+   "fps": 210.4,
+   "fps_1pct_laag": 156.4,
+   "gpu_ms": 4.2,
+   "spel_ms": 2.23,
+   "teken_ms": 4.73,
+   "vram_mb": 3240,
+   "ram_mb": 6352,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_kaal",
+   "stand": "geen-beweegt",
+   "vacht": "geen",
+   "afstand": "10",
+   "fps": 247.0,
+   "fps_1pct_laag": 171.3,
+   "gpu_ms": 3.4,
+   "spel_ms": 2.12,
+   "teken_ms": 4.04,
+   "vram_mb": 3246,
+   "ram_mb": 6359,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_kaal",
+   "stand": "geen-zonder-correcties",
+   "vacht": "geen",
+   "afstand": "dicht",
+   "fps": 211.9,
+   "fps_1pct_laag": 165.0,
+   "gpu_ms": 4.19,
+   "spel_ms": 1.88,
+   "teken_ms": 4.71,
+   "vram_mb": 3100,
+   "ram_mb": 6220,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_kaal",
+   "stand": "geen-zonder-correcties",
+   "vacht": "geen",
+   "afstand": "4",
+   "fps": 213.3,
+   "fps_1pct_laag": 169.6,
+   "gpu_ms": 4.15,
+   "spel_ms": 2.16,
+   "teken_ms": 4.67,
+   "vram_mb": 3100,
+   "ram_mb": 6182,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_kaal",
+   "stand": "geen-zonder-correcties",
+   "vacht": "geen",
+   "afstand": "10",
+   "fps": 250.3,
+   "fps_1pct_laag": 171.5,
+   "gpu_ms": 3.33,
+   "spel_ms": 2.12,
+   "teken_ms": 3.98,
+   "vram_mb": 3105,
+   "ram_mb": 6213,
+   "haperingen": 0
+  },
+  {
+   "label": "statisch_vacht",
+   "stand": "CINEMATIC",
+   "vacht": "1000000",
+   "afstand": "dicht",
+   "fps": 61.7,
+   "fps_1pct_laag": 52.6,
+   "gpu_ms": 15.28,
+   "spel_ms": 2.48,
+   "teken_ms": 16.2,
+   "vram_mb": 4323,
+   "ram_mb": 7422,
+   "haperingen": 0
+  },
+  {
+   "label": "statisch_vacht",
+   "stand": "CINEMATIC",
+   "vacht": "1000000",
+   "afstand": "4",
+   "fps": 60.4,
+   "fps_1pct_laag": 49.4,
+   "gpu_ms": 15.62,
+   "spel_ms": 2.47,
+   "teken_ms": 16.56,
+   "vram_mb": 4323,
+   "ram_mb": 7322,
+   "haperingen": 0
+  },
+  {
+   "label": "statisch_vacht",
+   "stand": "CINEMATIC",
+   "vacht": "1000000",
+   "afstand": "10",
+   "fps": 108.8,
+   "fps_1pct_laag": 87.7,
+   "gpu_ms": 8.33,
+   "spel_ms": 2.53,
+   "teken_ms": 9.16,
+   "vram_mb": 4324,
+   "ram_mb": 7228,
+   "haperingen": 0
+  },
+  {
+   "label": "statisch_vacht",
+   "stand": "ULTRA",
+   "vacht": "400000",
+   "afstand": "dicht",
+   "fps": 88.9,
+   "fps_1pct_laag": 63.5,
+   "gpu_ms": 10.35,
+   "spel_ms": 1.63,
+   "teken_ms": 11.24,
+   "vram_mb": 4292,
+   "ram_mb": 7239,
+   "haperingen": 0
+  },
+  {
+   "label": "statisch_vacht",
+   "stand": "ULTRA",
+   "vacht": "400000",
+   "afstand": "4",
+   "fps": 83.0,
+   "fps_1pct_laag": 75.2,
+   "gpu_ms": 11.14,
+   "spel_ms": 1.59,
+   "teken_ms": 12.02,
+   "vram_mb": 4292,
+   "ram_mb": 7190,
+   "haperingen": 0
+  },
+  {
+   "label": "statisch_vacht",
+   "stand": "ULTRA",
+   "vacht": "400000",
+   "afstand": "10",
+   "fps": 127.4,
+   "fps_1pct_laag": 91.1,
+   "gpu_ms": 7.0,
+   "spel_ms": 1.69,
+   "teken_ms": 7.82,
+   "vram_mb": 4293,
+   "ram_mb": 7319,
+   "haperingen": 0
+  },
+  {
+   "label": "statisch_vacht",
+   "stand": "BALANCED",
+   "vacht": "200000",
+   "afstand": "dicht",
+   "fps": 124.0,
+   "fps_1pct_laag": 104.5,
+   "gpu_ms": 7.1,
+   "spel_ms": 1.62,
+   "teken_ms": 8.05,
+   "vram_mb": 4252,
+   "ram_mb": 7208,
+   "haperingen": 0
+  },
+  {
+   "label": "statisch_vacht",
+   "stand": "BALANCED",
+   "vacht": "200000",
+   "afstand": "4",
+   "fps": 109.0,
+   "fps_1pct_laag": 91.8,
+   "gpu_ms": 8.14,
+   "spel_ms": 1.61,
+   "teken_ms": 9.12,
+   "vram_mb": 4252,
+   "ram_mb": 7268,
+   "haperingen": 0
+  },
+  {
+   "label": "statisch_vacht",
+   "stand": "BALANCED",
+   "vacht": "200000",
+   "afstand": "10",
+   "fps": 150.2,
+   "fps_1pct_laag": 113.9,
+   "gpu_ms": 5.62,
+   "spel_ms": 1.81,
+   "teken_ms": 6.65,
+   "vram_mb": 4124,
+   "ram_mb": 7140,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "CINEMATIC-stil",
+   "vacht": "1000000",
+   "afstand": "dicht",
+   "fps": 56.0,
+   "fps_1pct_laag": 50.3,
+   "gpu_ms": 17.1,
+   "spel_ms": 2.72,
+   "teken_ms": 17.85,
+   "vram_mb": 4102,
+   "ram_mb": 7334,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "CINEMATIC-stil",
+   "vacht": "1000000",
+   "afstand": "4",
+   "fps": 53.4,
+   "fps_1pct_laag": 48.3,
+   "gpu_ms": 17.89,
+   "spel_ms": 1.67,
+   "teken_ms": 18.7,
+   "vram_mb": 4102,
+   "ram_mb": 7278,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "CINEMATIC-stil",
+   "vacht": "1000000",
+   "afstand": "10",
+   "fps": 106.6,
+   "fps_1pct_laag": 90.7,
+   "gpu_ms": 8.63,
+   "spel_ms": 1.66,
+   "teken_ms": 9.4,
+   "vram_mb": 4154,
+   "ram_mb": 7292,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "CINEMATIC-beweegt",
+   "vacht": "1000000",
+   "afstand": "dicht",
+   "fps": 55.7,
+   "fps_1pct_laag": 53.3,
+   "gpu_ms": 17.27,
+   "spel_ms": 1.93,
+   "teken_ms": 17.96,
+   "vram_mb": 4117,
+   "ram_mb": 7322,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "CINEMATIC-beweegt",
+   "vacht": "1000000",
+   "afstand": "4",
+   "fps": 53.2,
+   "fps_1pct_laag": 48.5,
+   "gpu_ms": 18.04,
+   "spel_ms": 1.68,
+   "teken_ms": 18.8,
+   "vram_mb": 4117,
+   "ram_mb": 7195,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "CINEMATIC-beweegt",
+   "vacht": "1000000",
+   "afstand": "10",
+   "fps": 106.2,
+   "fps_1pct_laag": 91.3,
+   "gpu_ms": 8.69,
+   "spel_ms": 1.67,
+   "teken_ms": 9.44,
+   "vram_mb": 4122,
+   "ram_mb": 7228,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "ULTRA-stil",
+   "vacht": "400000",
+   "afstand": "dicht",
+   "fps": 85.0,
+   "fps_1pct_laag": 79.8,
+   "gpu_ms": 11.07,
+   "spel_ms": 1.89,
+   "teken_ms": 11.76,
+   "vram_mb": 3892,
+   "ram_mb": 7058,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "ULTRA-stil",
+   "vacht": "400000",
+   "afstand": "4",
+   "fps": 77.7,
+   "fps_1pct_laag": 67.0,
+   "gpu_ms": 12.08,
+   "spel_ms": 1.64,
+   "teken_ms": 12.84,
+   "vram_mb": 3892,
+   "ram_mb": 6974,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "ULTRA-stil",
+   "vacht": "400000",
+   "afstand": "10",
+   "fps": 136.0,
+   "fps_1pct_laag": 118.6,
+   "gpu_ms": 6.65,
+   "spel_ms": 1.8,
+   "teken_ms": 7.35,
+   "vram_mb": 3897,
+   "ram_mb": 7009,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "ULTRA-beweegt",
+   "vacht": "400000",
+   "afstand": "dicht",
+   "fps": 84.3,
+   "fps_1pct_laag": 65.2,
+   "gpu_ms": 11.21,
+   "spel_ms": 2.04,
+   "teken_ms": 11.83,
+   "vram_mb": 3860,
+   "ram_mb": 7017,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "ULTRA-beweegt",
+   "vacht": "400000",
+   "afstand": "4",
+   "fps": 77.1,
+   "fps_1pct_laag": 71.0,
+   "gpu_ms": 12.25,
+   "spel_ms": 1.64,
+   "teken_ms": 12.94,
+   "vram_mb": 3860,
+   "ram_mb": 6945,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "ULTRA-beweegt",
+   "vacht": "400000",
+   "afstand": "10",
+   "fps": 135.3,
+   "fps_1pct_laag": 114.8,
+   "gpu_ms": 6.71,
+   "spel_ms": 1.78,
+   "teken_ms": 7.39,
+   "vram_mb": 3865,
+   "ram_mb": 6978,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "BALANCED-stil",
+   "vacht": "200000",
+   "afstand": "dicht",
+   "fps": 125.1,
+   "fps_1pct_laag": 112.6,
+   "gpu_ms": 7.19,
+   "spel_ms": 1.97,
+   "teken_ms": 7.99,
+   "vram_mb": 3653,
+   "ram_mb": 6816,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "BALANCED-stil",
+   "vacht": "200000",
+   "afstand": "4",
+   "fps": 109.1,
+   "fps_1pct_laag": 91.6,
+   "gpu_ms": 8.29,
+   "spel_ms": 1.71,
+   "teken_ms": 9.13,
+   "vram_mb": 3653,
+   "ram_mb": 6726,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "BALANCED-stil",
+   "vacht": "200000",
+   "afstand": "10",
+   "fps": 157.4,
+   "fps_1pct_laag": 123.7,
+   "gpu_ms": 5.47,
+   "spel_ms": 1.93,
+   "teken_ms": 6.37,
+   "vram_mb": 3659,
+   "ram_mb": 6910,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "BALANCED-beweegt",
+   "vacht": "200000",
+   "afstand": "dicht",
+   "fps": 124.6,
+   "fps_1pct_laag": 112.6,
+   "gpu_ms": 7.23,
+   "spel_ms": 1.9,
+   "teken_ms": 8.02,
+   "vram_mb": 3654,
+   "ram_mb": 6789,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "BALANCED-beweegt",
+   "vacht": "200000",
+   "afstand": "4",
+   "fps": 109.7,
+   "fps_1pct_laag": 94.9,
+   "gpu_ms": 8.24,
+   "spel_ms": 1.71,
+   "teken_ms": 9.09,
+   "vram_mb": 3654,
+   "ram_mb": 6726,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht",
+   "stand": "BALANCED-beweegt",
+   "vacht": "200000",
+   "afstand": "10",
+   "fps": 155.8,
+   "fps_1pct_laag": 124.5,
+   "gpu_ms": 5.57,
+   "spel_ms": 1.89,
+   "teken_ms": 6.44,
+   "vram_mb": 3660,
+   "ram_mb": 6848,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht_zc",
+   "stand": "ULTRA-beweegt",
+   "vacht": "400000",
+   "afstand": "dicht",
+   "fps": 83.7,
+   "fps_1pct_laag": 69.4,
+   "gpu_ms": 11.25,
+   "spel_ms": 2.62,
+   "teken_ms": 11.97,
+   "vram_mb": 3635,
+   "ram_mb": 6879,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht_zc",
+   "stand": "ULTRA-beweegt",
+   "vacht": "400000",
+   "afstand": "4",
+   "fps": 76.1,
+   "fps_1pct_laag": 64.4,
+   "gpu_ms": 12.33,
+   "spel_ms": 2.4,
+   "teken_ms": 13.11,
+   "vram_mb": 3635,
+   "ram_mb": 6816,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht_zc",
+   "stand": "ULTRA-beweegt",
+   "vacht": "400000",
+   "afstand": "10",
+   "fps": 135.2,
+   "fps_1pct_laag": 102.5,
+   "gpu_ms": 6.71,
+   "spel_ms": 1.89,
+   "teken_ms": 7.41,
+   "vram_mb": 3692,
+   "ram_mb": 6788,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht_zc",
+   "stand": "ULTRA-zonder-correcties",
+   "vacht": "400000",
+   "afstand": "dicht",
+   "fps": 85.7,
+   "fps_1pct_laag": 78.9,
+   "gpu_ms": 10.93,
+   "spel_ms": 1.88,
+   "teken_ms": 11.66,
+   "vram_mb": 3686,
+   "ram_mb": 6798,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht_zc",
+   "stand": "ULTRA-zonder-correcties",
+   "vacht": "400000",
+   "afstand": "4",
+   "fps": 82.9,
+   "fps_1pct_laag": 76.9,
+   "gpu_ms": 11.28,
+   "spel_ms": 1.6,
+   "teken_ms": 12.06,
+   "vram_mb": 3686,
+   "ram_mb": 6749,
+   "haperingen": 0
+  },
+  {
+   "label": "rig_vacht_zc",
+   "stand": "ULTRA-zonder-correcties",
+   "vacht": "400000",
+   "afstand": "10",
+   "fps": 139.8,
+   "fps_1pct_laag": 122.7,
+   "gpu_ms": 6.42,
+   "spel_ms": 1.67,
+   "teken_ms": 7.14,
+   "vram_mb": 3692,
+   "ram_mb": 6781,
+   "haperingen": 0
+  }
+ ],
+ "silhouet_mm_midden_95_999_max": {
+  "LOD0": [
+   0.13,
+   1.32,
+   5.01,
+   13.32
+  ],
+  "LOD1": [
+   0.44,
+   2.39,
+   9.62,
+   23.5
+  ],
+  "LOD2": [
+   1.07,
+   5.73,
+   25.32,
+   38.62
+  ]
+ }
+}
