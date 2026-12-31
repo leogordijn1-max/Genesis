@@ -15,7 +15,8 @@ class Koers:
     def stap(s, dt, v=0., zij=0., draai=0., helling=0., nood=False):
         """helling: stijging in de looprichting (tan). Geeft niets terug; lees x, y, koers, v, zij, draai."""
         p = s.pr; v = min(max(v, -p.ACHTERUIT), p.SNELHEID["snel"]); v *= min(max(1 - p.HELLING_TRAAG * (helling if helling * v > 0 else -.55 * helling), .3), 1.) if v > 0 else 1.
-        n = s.pas(max(abs(s.v), abs(s.draai) * 2.2))[0]; m = min(p.DRAAI_MAX, p.DRAAI_STAP / n * 1.35); s.wd = min(max(draai, -m), m); s.wz = min(max(zij, -p.OPZIJ), p.OPZIJ) * max(0., 1 - abs(s.v) / 1.); s.wv = v
+        n = s.pas(max(abs(s.v), abs(s.draai) * 2.2))[0]; m = min(p.DRAAI_MAX, p.DRAAI_STAP / n * 1.35); s.wd = min(max(draai, -m), m); s.wz = min(max(zij, -p.OPZIJ), p.OPZIJ) * max(0., 1 - abs(s.v) / 1.); s.wv = v; q = getattr(p, "SAMEN", 0.)          # SAMEN: hoeveel draaien en achteruit moeten inleveren zolang het dier ook opzij stapt; anders kruisen de poten
+        if q: o = min((abs(s.zij) + abs(s.wz)) / p.OPZIJ, 1.); s.wd *= 1 - q * o; s.wv = v = v * (1 - q * o) if v < 0 else v; s.wd *= 1 - .4 * q * min(max(-s.v, 0.) / p.ACHTERUIT, 1.)
         s.rem = p.OPTREK if abs(v) > abs(s.v) and v * s.v >= 0 else (p.NOODREM if nood else p.REM)
         g = naar(s.a, min(max((v - s.v) / .35, -s.rem), s.rem), 1.6 * dt * (2.5 if nood else 1.)); s.a = g; s.v += g * dt          # ook de versnelling zelf komt geleidelijk op gang: tonnen schieten niet weg
         s.zij = naar(s.zij, s.wz, p.ZIJTREK * dt); s.draai = naar(s.draai, s.wd, p.DRAAITREK * dt); h = s.koers + s.draai * dt / 2; c, q = math.cos(h), math.sin(h); s.x += (-s.v * c - s.zij * q) * dt; s.y += (-s.v * q + s.zij * c) * dt; s.koers += s.draai * dt

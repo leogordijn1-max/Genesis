@@ -12,7 +12,7 @@ class Gang:
         s.J = J = json.loads(Path(gegevens).read_text(encoding="utf8")); s.t = terrein; s.vast = {k: ([V(*q) for q in J[k]] if t[0] == "V" else list(J[k])) for k, t in K.GVAST.items()}; s.nz = len(J["gZO"])
         for k, v in (maat or {}).items(): s.vast["gMaat"][K.MAAT.index(k)] = v
         o = lambda n: [V(0., 0., 0.) for _ in range(n)]; e = lambda n: [Q(0., 0., 0., 1.)] * n; nz = s.nz
-        s.g = dict(gLos=[0] * 4, gS=[0.] * 4, gT=[.5] * 4, gTel=[0] * 4, gVP=o(4), gVN=o(4), gVY=[0.] * 4, gAP=o(4), gAN=o(4), gAY=[0.] * 4, gDP=o(4), gDN=o(4), gDY=[0.] * 4, gHo=[0.] * 4, gRol=[0.] * 4, gRl=[0.] * 4, gLast=[0.] * 4, gDruk=[1.] * 4, gRek=[0.] * 4, gRP=o(9), gRQ=e(9), gPP=o(24), gPQ=e(24), gSC=o(4), gZX=o(nz), gZV=o(nz), gZR=e(nz), gZB=o(nz), gHk=[0.] * 16, gAct=[0.] * 16)
+        s.g = dict(gLos=[0] * 4, gS=[0.] * 4, gT=[.5] * 4, gTel=[0] * 4, gVP=o(4), gVN=o(4), gVY=[0.] * 4, gAP=o(4), gAN=o(4), gAY=[0.] * 4, gDP=o(4), gDN=o(4), gDY=[0.] * 4, gHo=[0.] * 4, gRol=[0.] * 4, gRl=[0.] * 4, gLast=[0.] * 4, gDruk=[1.] * 4, gRek=[0.] * 4, gUit=[0.] * 4, gDF=o(4), gDV=o(4), gRP=o(9), gRQ=e(9), gPP=o(24), gPQ=e(24), gSC=o(4), gZX=o(nz), gZV=o(nz), gZR=e(nz), gZB=o(nz), gHk=[0.] * 16, gAct=[0.] * 16)
         s.los = {k: (V(0., 0., 0.) if t == "V" else 0.) for k, t in K.GGEHEUGEN.items() if not t.endswith("[]")}; s.R0 = {b: np.array(q["M"]) for b, q in J["rust"].items()}
         assert [k for k, t in K.GGEHEUGEN.items() if t.endswith("[]")] == list(s.g)
     def stap(s, dt, x, y, z=0., **w):
