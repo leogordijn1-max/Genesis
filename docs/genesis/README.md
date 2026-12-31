@@ -128,6 +128,33 @@ Voor een dier op vier poten dat zelf over een wereld loopt. Zie [fase 8B](../fas
 
 **Verwachting, niet getest:** olifant en neushoorn liggen dichtbij, omdat ze zwaar zijn en vlak neerkomen. Nijlpaard en beer vragen een andere voet. Wolf en katachtigen lopen op hun tenen en draven of galopperen; de kern kent alleen een stap waarbij er altijd een voet staat. Tweevoeters passen niet: de kern gaat uit van vier poten.
 
+## Zelfstandig leven
+
+Voor een dier dat zelf kiest wat het doet. Zie [fase 8C](../fase8c/RESULTATEN.md). Alles is gewone Python zonder Unreal: dezelfde klasse draait in de proef en in het spel.
+
+| Laag | Bestand | Weet van het dier |
+|---|---|---|
+| Behoeften, keuze en reeksen | `rig/gedrag.py` | leest `NOOD`, `ETEN`, `REIK`, `TANDEN` uit `profielen/mammoet_geest.py`; de slurfreeksen horen bij een dier met een slurf |
+| Route | `rig/route.py` | halve breedte en steilste helling |
+| Adem, blik, knipperen, oren, kauwen | `rig/leven.py` | leest `ADEM`, `BLIK`, `LEVEN` |
+| Handelingen met de slurf | `rig/slurf_doen.py` | maten van slurf en mond |
+| Alles samen, met voorwerpen | `rig/leefdier.py` | maat van takje en bek |
+| Verschil per dier | `rig/individu.py` | grenzen waarbinnen alles getest is |
+| Wereld en wind | `rig/leefwereld.py`, `rig/wind.py` | niets |
+| Proef zonder beeld | `rig/leef_sim.py` | dikte van de poten |
+| Unreal | `unreal/leef_spel.py`, `leef_speel.py`, `leef_films.py` | camera's |
+
+1. Laat het dier eerst lopen en grijpen. Gedrag maakt fouten daarin zichtbaar, het lost ze niet op.
+2. Schrijf een geestprofiel. Zet bij elk getal of het gemeten is; voor uitgestorven dieren is bijna alles een keuze.
+3. `leef_sim.py` met acht zaden van vijf minuten. Elke fout heeft een zaad, tijd en plek en is te herhalen.
+4. Pas daarna Unreal: rig bouwen, `looplab.py film`, bekijken, meten.
+
+**Kosten:** Python 0,7 ms per beeld voor een dier, 2,9 ms voor acht.
+
+**Per dier opnieuw onderzoeken:** wat het eet en hoe, hoe breed het is met horens of slagtanden, waar het van schrikt, hoe het rust.
+
+**Verwachting, niet getest:** route, levenstekens en de keuze op behoeften passen bij neushoorn, beer, wolf, tijger en paard. De eetreeks niet: die is voor een slurf en moet per bek of klauw opnieuw. Jagen, een roedel, vliegen en zwemmen bestaan niet.
+
 Een verbeterde versie krijgt een eigen naam, zoals `MammoetV2`. Zo blijft de goedgekeurde versie heel en kun je beide in hetzelfde level vergelijken. De scripts die een spel starten zijn beveiligd met `gpuwacht.py`.
 
 Alles wat bij een dier hoort staat in het profiel. Een nieuw dier krijgt een nieuw profiel, geen nieuwe scripts.

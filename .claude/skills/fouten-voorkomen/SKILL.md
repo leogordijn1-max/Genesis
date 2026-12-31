@@ -28,6 +28,9 @@ Lees voor de geplande stap `python tools/genesis/zoek.py --fouten WOORD` en loop
 - Een geslaagd script betekent niet dat het beeld goed is. Open het.
 - 'Zou hetzelfde moeten zijn' is geen bewijs. Vergelijk de getallen.
 
+- Een rekenkern gewijzigd? Bouw de rig opnieuw, anders toont Unreal de oude. Draai ook `toets.py slurf gang leven`: een verbetering bij de mammoet kan de losse keten breken.
+- Contact, botsing en rek gemeten op botten of capsules? Controleer het een keer op de vervormde huid.
+
 ## Vorm en houding
 
 - Na een andere houding: vacht opnieuw bakken, contact opnieuw meten.

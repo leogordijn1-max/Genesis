@@ -10,6 +10,8 @@ Lees CLAUDE.md en gebruik de vraag of het bestandspad uit de invoer. Neem een ee
 
 Een rig met voetdoelen, voetrol en zwaartepunt, plus zestien technische proefbewegingen in `tools/rig/proeven_mammoet.py`. Dat zijn geen loopcycli. Lopen staat apart: de kern `tools/rig/gang_kern.py`, het profiel met bronnen `tools/rig/profielen/mammoet_gang.py` en het verslag `docs/fase8b/README.md`. Zie ook het kopje Lopen in `docs/genesis/README.md`. `tools/rig/proef.py meet` meet voetdrift, rek en volume per beeld. Bronnen over gewrichtshoeken en gewichtsverdeling staan in [fase 8A](../../../docs/fase8a/README.md).
 
+Een rustiger gang met drie vergelijkbare varianten staat in [fase 8C](../../../docs/fase8c/RESULTATEN.md). `gang_zwaai.py` meet pieksnelheid en stilvallen van de voet, `gang_balans.py` of het gewicht op tijd verschuift. Lijkt een voet te schieten, kijk dan eerst naar het afrollen voor de zwaai.
+
 ## Voorbereiding
 
 Begin met twee seconden zonder haar. Markeer per voet wereldpositie, eerste contact, maximale belasting en loskomen. Gebruik een olifant als bewegingsreferentie voor de mammoet en benoem onzekerheden.

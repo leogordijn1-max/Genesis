@@ -8,6 +8,7 @@ python tools/genesis/toets.py [deel ...]       zonder deel: alles, met drie tege
   rig          skelet, spiegeling, gewichten, slurfkromme en rafelharen op een zelfgemaakt proefskelet; een echt dier toetst tools/rig/toets_rig.py
   slurf        de rekenkern voor slurf, staart of tentakel op een verzonnen keten: rust, doel, lengte, oprollen, obstakel, vloer, grijpen en loslaten (geen Blender)
   gang         de rekenkern voor lopen: stilstand, voeten vast in de wereld, tempo, bocht, helling, obstakel en stoppen, op de gegevens van de mammoet in docs/fase8b (geen Blender)
+  leven        gangvarianten, rakende poten met vaste zaden, en een dier dat zelf voedsel zoekt, op docs/fase8c (geen Blender, ruim een minuut)
   realtime     proefvorm klaarzetten voor Unreal, maten en trappen; het Unreal-deel zelf toetst tools/unreal
   bestanden    lokale modellen: aanwezig, keuring van v014, contact met de grond
 Uitvoer komt in cache/toets. Ontbrekende lokale bestanden geven 'overgeslagen', geen goedkeuring.
@@ -174,6 +175,20 @@ def slurf():
     G = RG.Regie(dict(duur=1, sleutels=[(0, {}), (1., dict(krul=10.))], dingen=dict(bal=dict(a=(0, 0, 1.), b=(.01, 0, 1.), r=.03, grijp=True))), RG.STANDAARD, 1); P, Q = [(0, 0, 1.1), (0, 0, 1.)], [(0, 0, 0, 1)]; [G.na(k / 60, 1 / 60, P, Q, [.1, .03], (0., 1.)) for k in range(20)]; los = G.d["bal"]["staat"]; [G.na(k / 60, 1 / 60, P, Q, [.1, .03], (1., 1.)) for k in range(20)]; vast = G.d["bal"]["staat"]; eis("slurf: een ding hecht pas bij contact aan twee kanten", los == "ligt" and vast == "vast", f"een kant: {los}, twee kanten: {vast}")
 
 
+def leven():
+    """Gangvarianten, botsing tussen poten en een kort eigen leven, op de gegevens in docs/fase8c. Vaste zaden: elke fout is te herhalen."""
+    sys.path[:0] = [str(T / "rig"), str(T / "rig/profielen")]; import gang_bots as GB, leef_sim as LS, namen
+    d = R / "docs/fase8c"; geg, sl = str(d / "gang.json"), str(d / "slurf.json"); q = namen.botst(); eis("leven: rekenkernen delen geen namen", not q, q)
+    B = GB.alles(geg, n=8, zaad=1, kern=5); erg = {k: v["ergst"][2] for k, v in B.items()}; k = min(erg, key=erg.get); eis("leven: poten raken elkaar niet in 28 vaste bochten en 8 ritten", erg[k] > -1., f"krapst {k} {erg[k]} cm"); eis("leven: geen poot rekt te ver", max(v["rek"] for v in B.values()) < 1.06, max(v["rek"] for v in B.values()))
+    A = GB.alles(geg, maat_8b(), 0, 1, "mammoet_gang", 5); eis("leven: de toets ziet wel de botsingen van fase 8B", min(v["ergst"][2] for v in A.values()) < -5., min(v["ergst"][2] for v in A.values()))
+    z, m, F, log, dl = LS.een((geg, sl, 4, dict(duur="150", nood="honger:1.0"))); eis("leven: pakt voedsel en brengt het naar de mond", m["gepakt"] >= 1 and m["bek"] and max(m["bek"]) < .3, f"{m['gepakt']} gepakt, afstand tot de bek {m['bek']}"); eis("leven: 150 s zonder fout", not F, F[:3]); eis("leven: steeds iets anders", len({x["wat"] for x in log}) >= 5, len({x["wat"] for x in log}))
+    a, b = LS.een((geg, sl, 3, dict(duur="20"))), LS.een((geg, sl, 3, dict(duur="20"))); eis("leven: zelfde zaad, zelfde leven", a[3] == b[3] and a[1]["poot_cm"] == b[1]["poot_cm"])
+
+
+def maat_8b():
+    import mammoet_gang as G; return G.GANG
+
+
 def bestanden():
     import genesis
     for soort, haal in (("creatures", genesis.creature), ("werelden", genesis.wereld)):
@@ -207,7 +222,7 @@ def gang():
     A, B = loop(w, 8., 30, v=1.3)[2], loop(w, 8., 120, v=1.3)[2]; eis("gang: zelfde weg bij 30 en 120 beelden", abs(A.x - B.x) < .1, f"{abs(A.x - B.x) * 100:.1f} cm")
 
 
-DELEN = dict(gegevens=gegevens, modules=modules, mammoet=mammoet, keten=keten, rig=rig, slurf=slurf, gang=gang, realtime=realtime, bestanden=bestanden); IN_BLENDER = ("modules", "mammoet", "rig")
+DELEN = dict(gegevens=gegevens, modules=modules, mammoet=mammoet, keten=keten, rig=rig, slurf=slurf, gang=gang, leven=leven, realtime=realtime, bestanden=bestanden); IN_BLENDER = ("modules", "mammoet", "rig")
 
 
 def main():
