@@ -17,7 +17,7 @@ class Wereld(Vlak):
         h = .16 * math.sin(x * .21 + .8) * math.cos(y * .17) + .10 * math.sin(y * .33 + x * .11 + 2.) + .02 * math.sin(x * 1.1 + math.sin(y * .7)) * math.sin(y * 1.3 + .4)
         d = math.hypot(x - s.HEUVEL[0], y - s.HEUVEL[1]) / s.HEUVEL[2]
         if d < 1: h += s.HEUVEL[3] * (1 - glad(d, 0., 1.))
-        r = max(abs(x), abs(y))
+        r = (x ** 6 + y ** 6) ** (1 / 6)          # ruim afgeronde hoeken
         if r > RAND: h += .09 * (r - RAND) ** 1.5          # de rand loopt op, zodat het veld in een kom ligt
         return h - s.NUL
     NUL = 0.

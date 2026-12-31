@@ -4,19 +4,21 @@ Leefbeest = Dier uit loop_spel.py + Leefdier uit tools/rig/leefdier.py. Elk beel
 Schaal: de rig rekent altijd in de maat van het referentiedier. Een kleiner of groter dier krijgt een geschaalde actor, en alles wat naar de rig gaat wordt daarvoor teruggerekend.
 Wereld = voer, bewegend object en geluid, gedeeld door alle dieren.
 """
-import importlib, json, math
+import importlib, json, math, time
 import unreal
 import loop_spel as L, slurf_spel as S
 from loop_spel import B, GR, O, UIT, SKC, RG, V, vs, fs, rij, wereld
-import leefdier, individu, route, slurf_doen
+import leefdier, individu, route, slurf_doen, wind
 GE = importlib.import_module(O.get("geest", "mammoet_geest")); T, PG = L.T, L.PG; KROM = ["adem_borst", "adem_buik", "kauw", "knipper_half_L", "knipper_half_R", "knipper_dicht_L", "knipper_dicht_R"]; LOS = ["kaak", "oog_L", "lid_boven_L", "lid_onder_L", "oog_R", "lid_boven_R", "lid_onder_R"]; NUL = (0., 0., 0.)
 
 
 class Wereld:
-    def __init__(s): s.t = 0.; s.kaart = route.Kaart(T); s.voer = [B.met(f"voer_{i}") for i in range(len(T.VOER))]; s.bol = B.met("beweger"); s.dieren = []; s.rol = 0.; s.oud = None; s.eigen = []; s.geluid = None
+    def __init__(s): s.t = 0.; s.kaart = route.Kaart(T); s.voer = [B.met(f"voer_{i}") for i in range(len(T.VOER))]; s.bol = B.met("beweger"); s.dieren = []; s.rol = 0.; s.oud = None; s.eigen = []; s.geluid = None; s.wind = 0.; s.beeld = 0; s.was = None
     def prikkels(s, dt):
         """Bewegend object en geluid van dit moment. s.eigen: geluiden die de speler maakt."""
-        s.t += dt; P = []; b = T.bewegend(s.t)
+        s.t += dt; P = []; b = T.bewegend(s.t); s.beeld += 1
+        if s.beeld % 2 == 0 and (s.wind or s.was):          # alleen het voorste dier heeft bewegend haar
+            s.was = s.wind; s.dieren and L.waai(s.dieren[0].a.get_component_by_class(unreal.GroomComponent), wind.wind(s.t, s.wind), wind.STERKTE.get(s.wind, s.wind) if isinstance(s.wind, str) else s.wind)
         if b[3]:
             x, y = b[0], b[1]
             for d in s.dieren:          # de struik rolt om een dier heen
@@ -63,7 +65,7 @@ class Leefbeest(L.Dier):
             s.vast[i] = t
 
 
-CAMS = {**L.CAM, "gezicht": ((-4.6, -2.5, 2.35), (-2.0, -.1, 2.15), 62), "oog": ((-3.3, -2.1, 2.55), (-1.75, -.3, 2.45), 95), "slurf": ((-5.4, -3.6, 1.3), (-2.4, -.1, .75), 45), "mond": ((-4.3, -2.7, 1.9), (-2.2, 0, 1.6), 55), "flank": ((-.2, -6.4, 1.7), (0, 0, 1.6), 45), "wijd": ((-11., -9., 3.6), (-.5, 0, 1.3), 34), "front": ((-9., .8, 1.8), (-1., 0, 1.6), 50), "bovenop": ((2., -7., 9.), (0, 0, .8), 32)}; L.CAM = CAMS
+CAMS = {**L.CAM, "gezicht": ((-4.6, -2.5, 2.35), (-2.0, -.1, 2.15), 62), "oog": ((-3.3, -2.1, 2.55), (-1.75, -.3, 2.45), 95), "slurf": ((-5.4, -3.6, 1.3), (-2.4, -.1, .75), 45), "mond": ((-6.2, -.9, 1.35), (-2.1, 0, 1.55), 52), "flank": ((-.2, -6.4, 1.7), (0, 0, 1.6), 45), "wijd": ((-11., -9., 3.6), (-.5, 0, 1.3), 34), "front": ((-9., .8, 1.8), (-1., 0, 1.6), 50), "bovenop": ((2., -7., 9.), (0, 0, .8), 32)}; L.CAM = CAMS
 
 
 def film():
@@ -72,17 +74,18 @@ def film():
     def tik(_):
         i = Z["i"]; Z["i"] += 1
         if i == -85: Z["a"] = L.klaar(B.GS.get_player_controller(B.wereld(), 0), O.get("vacht")); [x.set_actor_hidden_in_game(False) for x in B.GS.get_all_actors_with_tag(B.wereld(), "paal")]
-        if i < -40: return True
+        if i < -40: Z["echt"] = time.time(); return True
+        if Z["n"] == 0 and Z["st"] is None and O.get("vacht") and time.time() - Z["echt"] < 9: return True          # het haar laadt op de achtergrond; te vroeg beginnen geeft een kaal dier
         q = Q[Z["n"]] if Z["n"] < len(Q) else None
         if q is None: (UIT / "film.json").write_text(json.dumps(Z["log"])); (UIT / "gedrag.json").write_text(json.dumps(Z.get("ged", []))); B.cmd("quit"); return False
         if Z["st"] is None:
-            W = Z["W"] = Wereld(); W.t = q.get("klok", 0.); A = [Z["a"]]
+            W = Z["W"] = Wereld(); W.t = q.get("klok", 0.); W.wind = q.get("wind", 0.); A = [Z["a"]]
             if q.get("dieren", 1) > 1 or Z.get("meer"): import loop_meet_hulp as MH; A = MH.dieren(q.get("dieren", 1)); Z["meer"] = True
             P = q.get("plekken") or [q.get("start", (0., 0., 0.))]; Z["D"] = []
             for j, a in enumerate(A):
                 g = a.get_component_by_class(unreal.GroomComponent); v = q.get("vacht", O.get("vacht")); v and B.haar(g, v if j == 0 or not q.get("vacht_ver") else q["vacht_ver"]); g.set_visibility(bool(v)); L.haarveer(g, aan=v == "400000", **q.get("haar", {})); d = Leefbeest(a, W, q.get("zaad", 0) + j, *P[j % len(P)], samen=Z["D"][0].d if j else None); d.d.brein.nood.update(q.get("nood", {})); d.d.brein.plan = list(q.get("plan", [])) if j == 0 else []; Z["D"].append(d)
             Z["v"] = L.Volg(Z["D"][0]); Z["st"] = 0; return True
-        f = Z["st"]; Z["st"] += 1; t = f * dt; P = Z["W"].prikkels(dt) if not q.get("stil") else []
+        f = Z["st"]; Z["st"] += 1; t = f * dt; P = Z["W"].prikkels(dt); P = [] if q.get("stil") else P
         if "hand" in q: Z["D"][0].hand = next((dict(wens={**dict(v=0., draai=0., zij=0., nood=False), **w.get("wens", {})}, blik=tuple(w["blik"]) if w.get("blik") else None, alert=w.get("alert", 0.), kauwt=w.get("kauwt", 0.), moe=w.get("moe", 0.), slurf=(w["slurf"], w.get("waarden", {})) if w.get("slurf") and abs(t - t0) < dt / 2 else None) for t0, w in reversed(q["hand"]) if t >= t0 - 1e-6), None)
         for d in Z["D"]: d.leef(dt, P); d.spul()
         if q.get("meet") and f % 15 == 0:

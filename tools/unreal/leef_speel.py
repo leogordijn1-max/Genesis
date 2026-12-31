@@ -2,7 +2,7 @@
 
 Drie standen: ZELFSTANDIG (het dier kiest zelf, standaard), HANDMATIG en DEMONSTRATIE.
 B zelfstandig of handmatig   F demonstratie aan of uit   WASD lopen   Shift sneller   Ctrl langzaam   spatie stoppen   Q/E opzij   muis camera   scroll afstand   C camera   G vacht   V debug   T vertraagd   H tekst uit of aan   R herstellen
-Extra: N geluid maken op de plek van de camera   1-8 een gedrag voorstellen (eten, onderzoeken, tasten, ruiken, drinken, rusten, oprollen, wandelen)   M nog een mammoet erbij
+Extra: K wind (stil, licht, matig, stevig)   N geluid maken op de plek van de camera   1-8 een gedrag voorstellen (eten, onderzoeken, tasten, ruiken, drinken, rusten, oprollen, wandelen)   M nog een mammoet erbij
 Met WASD in de zelfstandige stand neemt u het over; B geeft het dier zijn eigen wil terug. De tekst helemaal weg: H.
 """
 import json, math, time
@@ -31,8 +31,11 @@ def hand(pc):
 
 def zicht(van, naar):
     """Schuift de camera naar voren als er een rots of heuvel tussen zit."""
-    r = unreal.SystemLibrary.line_trace_single(B.wereld(), naar, van, L.VIS, False, [], L.ZN, True)
-    return van if r is None else naar + (r.to_tuple()[4] - naar) * .92
+    f = 1.          # drie stralen: rug, buik en poten moeten alle drie vrij in beeld zijn
+    for h in (60, -30, -95):
+        a = naar + V(0, 0, h); r = unreal.SystemLibrary.line_trace_single(B.wereld(), a, van, L.VIS, False, [], L.ZN, True)
+        if r is not None: f = min(f, max((r.to_tuple()[4] - a).length() / max((van - a).length(), 1.) * .92, .3))
+    ST["dicht"] = f if f < ST.get("dicht", 1.) else ST.get("dicht", 1.) + (f - ST.get("dicht", 1.)) * .03; return naar + (van - naar) * ST["dicht"]
 
 
 def camera(pc, dt):
@@ -44,7 +47,7 @@ def camera(pc, dt):
     if n == "vrij": return
     if n != "volgen": ST["v"].zet(n, dt); return
     m = pc.get_input_mouse_delta(); mx, my = (m if isinstance(m, tuple) else (m.x, m.y)); ST["yaw"] += mx * 2.2; ST["pitch"] = min(max(ST["pitch"] - my * 2.2, -6.), 70.); ST["af"] = min(max(ST["af"] * (.9 if tel(pc, "MouseScrollUp") else 1.) * (1.1 if tel(pc, "MouseScrollDown") else 1.), 3.2), 45.); k = d.k; f = 1 - math.exp(-dt / .35)
-    ST["cx"] += (k.x - .4 * math.cos(k.koers) - ST["cx"]) * f; ST["cy"] += (k.y - .4 * math.sin(k.koers) - ST["cy"]) * f; ST["z"] += (d.z - ST["z"]) * (1 - math.exp(-dt / .5)); y, p = math.radians(ST["yaw"]), math.radians(ST["pitch"]); mid = V(ST["cx"] * 100, -ST["cy"] * 100, ST["z"] * 100 + 150); r = V(math.cos(p) * math.cos(y), math.cos(p) * math.sin(y), math.sin(p)); plek = zicht(mid + r * (ST["af"] * 100), mid + V(0, 0, 60)); g = L.grond(plek.x / 100, -plek.y / 100, ST["z"]) * 100 + 35; plek.z = max(plek.z, g); c = B.met("meetcamera"); c.camera_component.set_field_of_view(55.); c.set_actor_location_and_rotation(plek, unreal.MathLibrary.find_look_at_rotation(plek, mid), False, True)
+    ST["cx"] += (k.x - .4 * math.cos(k.koers) - ST["cx"]) * f; ST["cy"] += (k.y - .4 * math.sin(k.koers) - ST["cy"]) * f; ST["z"] += (d.z - ST["z"]) * (1 - math.exp(-dt / .5)); y, p = math.radians(ST["yaw"]), math.radians(ST["pitch"]); mid = V(ST["cx"] * 100, -ST["cy"] * 100, ST["z"] * 100 + 150); r = V(math.cos(p) * math.cos(y), math.cos(p) * math.sin(y), math.sin(p)); plek = zicht(mid + r * (ST["af"] * 100), mid); g = L.grond(plek.x / 100, -plek.y / 100, ST["z"]) * 100 + 35; plek.z = max(plek.z, g); c = B.met("meetcamera"); c.camera_component.set_field_of_view(55.); c.set_actor_location_and_rotation(plek, unreal.MathLibrary.find_look_at_rotation(plek, mid), False, True)
 
 
 # ---- debugbeeld: bollen en staven die overal doorheen te zien zijn
@@ -74,8 +77,8 @@ def tekst(extra):
     W = B.wereld(); r = lambda t, i, c=(1, 1, 1): unreal.SystemLibrary.print_string(W, t, True, False, unreal.LinearColor(*c, 1), .5, f"leef{i}"); d = ST["D"][0]; k, br = d.k, d.d.brein; extra and r(extra, 3, (1, .85, .5))
     if not ST["tekst"]: return
     doel = "" if br.doel is None or ST["stand"] == "HANDMATIG" else f"   doel op {math.hypot(br.doel[0] - k.x, br.doel[1] - k.y):.0f} m"; lo, hi = br.nood["honger"], br.nood["energie"]
-    r("B zelfstandig  F demonstratie  WASD QE Shift Ctrl spatie  |  muis, scroll en C camera  |  G vacht  V debug  T vertraagd  H tekst weg  R herstel  N geluid  M mammoet erbij  |  1 eten 2 onderzoeken 3 tasten 4 ruiken 5 sneeuw 6 rusten 7 oprollen 8 wandelen", 0, (.7, .8, .9))
-    r(f"{ST['stand']}   {d.u['gedrag'] if ST['stand'] != 'HANDMATIG' else 'u stuurt'}   {abs(k.v):.1f} m/s{doel}   gang C   honger {lo * 100:.0f}%   energie {100 - hi * 100:.0f}%   alert {br.alert * 100:.0f}%   {ST['fps']:.0f} fps   slurf {ST['trap']}" + ("   vertraagd" if ST["traag"] else "") + (f"   {len(ST['D'])} dieren" if len(ST["D"]) > 1 else ""), 1)
+    r("B zelfstandig  F demonstratie  WASD QE Shift Ctrl spatie  |  muis, scroll en C camera  |  G vacht  V debug  T vertraagd  H tekst weg  R herstel  K wind  N geluid  M mammoet erbij  |  1 eten 2 onderzoeken 3 tasten 4 ruiken 5 sneeuw 6 rusten 7 oprollen 8 wandelen", 0, (.7, .8, .9))
+    r(f"{ST['stand']}   {d.u['gedrag'] if ST['stand'] != 'HANDMATIG' else 'u stuurt'}   {abs(k.v):.1f} m/s{doel}   gang C   honger {lo * 100:.0f}%   energie {100 - hi * 100:.0f}%   alert {br.alert * 100:.0f}%   {ST['fps']:.0f} fps   slurf {ST['trap']}   wind {ST['W'].wind}" + ("   vertraagd" if ST["traag"] else "") + (f"   {len(ST['D'])} dieren" if len(ST["D"]) > 1 else ""), 1)
 
 
 PLEK = ((0., 0., 0.), (8., 12., 2.2), (-14., 12., -.6), (14., -12., 2.6), (-12., -26., .8), (24., 20., -2.), (-30., 12., .4), (6., -32., 1.6))
@@ -95,7 +98,7 @@ def stand(naam):
 def tik(dt):
     n = ST["n"]; ST["n"] += 1; pc = B.GS.get_player_controller(B.wereld(), 0)
     if n == -80: ST["a"] = L.klaar(pc, O["vacht"])
-    if n == -50: ST["W"] = LS.Wereld(); bouw(1); ST["v"] = L.Volg(ST["D"][0])
+    if n == -50: ST["W"] = LS.Wereld(); ST["W"].wind = "licht"; bouw(1); ST["v"] = L.Volg(ST["D"][0])
     if n < 0: return True
     ST["fps"] += (1 / max(dt, 1e-4) - ST["fps"]) * .05; d = ST["D"][0]; dt = min(max(dt, .001), .034) * (.25 if ST["traag"] else 1.)
     if druk(pc, "C"): ST["cam"] = (ST["cam"] + 1) % len(CAMS); w = pc.get_controlled_pawn(); vr = CAMS[ST["cam"]] == "vrij"; w.set_actor_tick_enabled(vr); w.enable_input(pc) if vr else w.disable_input(pc); pc.set_view_target_with_blend(w if vr else B.met("meetcamera"), .3)
@@ -105,6 +108,7 @@ def tik(dt):
     if druk(pc, "B"): stand("HANDMATIG" if ST["stand"] == "ZELFSTANDIG" else "ZELFSTANDIG")
     if druk(pc, "F"): stand("ZELFSTANDIG" if ST["stand"] == "DEMONSTRATIE" else "DEMONSTRATIE")
     if druk(pc, "R"): d.naar(0, 0, 0); d.d.brein.bezig = None; d.d.regie = None; d.d.doen.stop(); stand("ZELFSTANDIG")
+    if druk(pc, "K"): W = ST["W"]; r = list(LS.wind.STERKTE); W.wind = r[(r.index(W.wind) + 1) % len(r)]
     if druk(pc, "N"): p = B.GS.get_player_camera_manager(B.wereld(), 0).get_camera_location(); ST["W"].eigen.append((p.x / 100, -p.y / 100)); [q.d.brein.gewend.pop("geluid", None) for q in ST["D"]]
     if druk(pc, "M"): bouw(len(ST["D"]) % 8 + 1 if len(ST["D"]) < 2 else (4 if len(ST["D"]) == 2 else 8 if len(ST["D"]) == 4 else 1))
     for t, g in VOORSTEL.items():
