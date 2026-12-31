@@ -10,4 +10,5 @@
 - [x] Speelbare wereld met drie standen, wind, 1 tot 8 dieren.
 - [x] Prestaties, duurproef van 150 minuten, toets `leven`.
 - [x] Blenderversie v004.
-- [ ] Vijftien films op 1080p; 01 tot en met 08 klaar en bekeken.
+- [x] Vijftien films op 1080p, van elk losse beelden bekeken.
+- [x] Speelstand en de oude speelstand van 8B getest met nagebootste invoer.

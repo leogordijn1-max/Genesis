@@ -149,7 +149,7 @@ Voor een dier dat zelf kiest wat het doet. Zie [fase 8C](../fase8c/RESULTATEN.md
 3. `leef_sim.py` met acht zaden van vijf minuten. Elke fout heeft een zaad, tijd en plek en is te herhalen.
 4. Pas daarna Unreal: rig bouwen, `looplab.py film`, bekijken, meten.
 
-**Kosten:** Python 0,7 ms per beeld voor een dier, 2,9 ms voor acht.
+**Kosten:** Python 0,7 ms per beeld voor een dier, 2,8 ms voor acht.
 
 **Per dier opnieuw onderzoeken:** wat het eet en hoe, hoe breed het is met horens of slagtanden, waar het van schrikt, hoe het rust.
 

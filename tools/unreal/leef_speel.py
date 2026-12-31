@@ -29,13 +29,28 @@ def hand(pc):
     r = lambda a, b: float(toets(pc, a)) - float(toets(pc, b)); s, c = toets(pc, "LeftShift") or toets(pc, "RightShift"), toets(pc, "LeftControl") or toets(pc, "RightControl"); v = r("W", "S"); v = v * (SN["snel"] if s else SN["zeer"] if c else SN["normaal"]) if v > 0 else v * PG.ACHTERUIT * (.5 if c else 1.); return dict(v=v, draai=r("A", "D") * .3, zij=r("E", "Q") * PG.OPZIJ, nood=toets(pc, "SpaceBar"))
 
 
-def zicht(van, naar):
-    """Schuift de camera naar voren als er een rots of heuvel tussen zit."""
-    f = 1.          # drie stralen: rug, buik en poten moeten alle drie vrij in beeld zijn
-    for h in (60, -30, -95):
-        a = naar + V(0, 0, h); r = unreal.SystemLibrary.line_trace_single(B.wereld(), a, van, L.VIS, False, [], L.ZN, True)
-        if r is not None: f = min(f, max((r.to_tuple()[4] - a).length() / max((van - a).length(), 1.) * .92, .3))
-    ST["dicht"] = f if f < ST.get("dicht", 1.) else ST.get("dicht", 1.) + (f - ST.get("dicht", 1.)) * .03; return naar + (van - naar) * ST["dicht"]
+def dicht(van, naar):
+    """Hoeveel van drie stralen (kop, romp, achterhand) er tussen camera en dier door een rots of heuvel wordt gestopt."""
+    k = ST["D"][0].k; c, s = math.cos(k.koers) * 230, -math.sin(k.koers) * 230; n = 0
+    for u in (-1., 0., .7): n += unreal.SystemLibrary.line_trace_single(B.wereld(), naar + V(c * u, s * u, -75), van, L.VIS, False, [], L.ZN, True) is not None
+    return n
+
+
+STANDEN = [(a, b) for b in (0, 12, 24, 36) for a in (0, 25, -25, 50, -50)]          # graden opzij en omhoog
+
+
+def zicht(mid, dt):
+    """Plek van de volgcamera. Staat er iets in de weg, dan draait hij rustig om het dier heen of omhoog in plaats van in de vacht te duiken."""
+    def plek(a, b): y, q = math.radians(ST["yaw"] + a), math.radians(min(ST["pitch"] + b, 80.)); p = mid + V(math.cos(q) * math.cos(y), math.cos(q) * math.sin(y), math.sin(q)) * (ST["af"] * 100); p.z = max(p.z, L.grond(p.x / 100, -p.y / 100, ST["z"]) * 100 + 35); return p
+    ST["kijk"] = ST.get("kijk", 0) - 1
+    if ST["kijk"] < 0:          # zes keer per seconde is genoeg
+        ST["kijk"] = 10; nu = ST.get("om", (0, 0)); best = None
+        for q in STANDEN:
+            e = dicht(plek(*q), mid) * 100 + abs(q[0]) * .5 + q[1] * .7 + math.dist(q, nu) * .35
+            if best is None or e < best[0]: best = (e, q)
+            if e < 1: break
+        ST["om"] = best[1]
+    f = 1 - math.exp(-dt / .55); a, b = ST.get("omz", (0., 0.)); o = ST["om"]; ST["omz"] = (a + (o[0] - a) * f, b + (o[1] - b) * f); return plek(*ST["omz"])
 
 
 def camera(pc, dt):
@@ -43,11 +58,13 @@ def camera(pc, dt):
     if ST["stand"] == "DEMONSTRATIE":          # rustige wisselingen, passend bij wat hij doet
         ST["scene"] -= dt; g = d.d.brein.stapnaam
         if ST["scene"] < 0 and (BEELD.get(g, "x") != ST.get("beeld") or ST["scene"] < -9): ST["show"] += 1; nieuw = BEELD.get(g) or ROND[ST["show"] % len(ROND)]; ST["beeld"] = nieuw if nieuw != ST.get("beeld") else ROND[ST["show"] % len(ROND)]; ST["scene"] = 7.; ST["v"].zet(ST["beeld"], dt, True)
-        ST["v"].zet(ST.get("beeld", "wijd"), dt); return
+        ST["v"].zet(ST.get("beeld", "wijd"), dt); k = d.k; mid = V(k.x * 100, -k.y * 100, d.z * 100 + 150); ST["blind"] = ST.get("blind", 0.) + dt if dicht(B.met("meetcamera").get_actor_location(), mid) else 0.
+        if ST["blind"] > .8 and ST["scene"] > 0: ST["scene"] = -10.; ST["blind"] = 0.          # rots voor de lens: ander beeld
+        return
     if n == "vrij": return
     if n != "volgen": ST["v"].zet(n, dt); return
     m = pc.get_input_mouse_delta(); mx, my = (m if isinstance(m, tuple) else (m.x, m.y)); ST["yaw"] += mx * 2.2; ST["pitch"] = min(max(ST["pitch"] - my * 2.2, -6.), 70.); ST["af"] = min(max(ST["af"] * (.9 if tel(pc, "MouseScrollUp") else 1.) * (1.1 if tel(pc, "MouseScrollDown") else 1.), 3.2), 45.); k = d.k; f = 1 - math.exp(-dt / .35)
-    ST["cx"] += (k.x - .4 * math.cos(k.koers) - ST["cx"]) * f; ST["cy"] += (k.y - .4 * math.sin(k.koers) - ST["cy"]) * f; ST["z"] += (d.z - ST["z"]) * (1 - math.exp(-dt / .5)); y, p = math.radians(ST["yaw"]), math.radians(ST["pitch"]); mid = V(ST["cx"] * 100, -ST["cy"] * 100, ST["z"] * 100 + 150); r = V(math.cos(p) * math.cos(y), math.cos(p) * math.sin(y), math.sin(p)); plek = zicht(mid + r * (ST["af"] * 100), mid); g = L.grond(plek.x / 100, -plek.y / 100, ST["z"]) * 100 + 35; plek.z = max(plek.z, g); c = B.met("meetcamera"); c.camera_component.set_field_of_view(55.); c.set_actor_location_and_rotation(plek, unreal.MathLibrary.find_look_at_rotation(plek, mid), False, True)
+    ST["cx"] += (k.x - .4 * math.cos(k.koers) - ST["cx"]) * f; ST["cy"] += (k.y - .4 * math.sin(k.koers) - ST["cy"]) * f; ST["z"] += (d.z - ST["z"]) * (1 - math.exp(-dt / .5)); mid = V(ST["cx"] * 100, -ST["cy"] * 100, ST["z"] * 100 + 150); plek = zicht(mid, dt); c = B.met("meetcamera"); c.camera_component.set_field_of_view(55.); c.set_actor_location_and_rotation(plek, unreal.MathLibrary.find_look_at_rotation(plek, mid), False, True)
 
 
 # ---- debugbeeld: bollen en staven die overal doorheen te zien zijn
@@ -134,7 +151,7 @@ def proefspel(n):
     if n == 1900: stand("ZELFSTANDIG"); ST["W"].eigen.append((10., 10.))
     if n == 2100: bouw(2)
     if n == 2300: ST["tekst"] = False
-    if n in (450, 700, 1200, 1700, 2000, 2280, 2500): B.cmd(f'Shot showui filename="{(UIT / f"speel{n}.png").as_posix()}"')
+    if n in (450, 700, 1100, 1200, 1500, 1700, 1850, 2000, 2280, 2500): B.cmd(f'Shot showui filename="{(UIT / f"speel{n}.png").as_posix()}"')
     if n > 2530: (UIT / "log.json").write_text(json.dumps(ST["D"][0].d.brein.log)); B.cmd("quit")
 
 

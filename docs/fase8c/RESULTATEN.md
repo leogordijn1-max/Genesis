@@ -100,14 +100,14 @@ RTX 4070 SUPER, Ryzen 5 7600X, 1920×1080, 400.000 haren op het eerste dier, zel
 
 | | fps | 1% laagste | Videogeheugen | Werkgeheugen |
 |---|---|---|---|---|
-| 1 mammoet | 116 | 84 | 3,0 GB | 6,5 GB |
-| 1, van dichtbij | 93 | 80 | 3,4 GB | 6,9 GB |
-| 1, alleen de kop in beeld | 79 | 68 | 3,8 GB | 7,4 GB |
-| 2 mammoeten | 93 | 64 | 3,4 GB | 6,9 GB |
-| 4 mammoeten | 73 | **18** | 3,6 GB | 7,1 GB |
-| 8 mammoeten | **57** | 48 | 4,3 GB | 7,8 GB |
+| 1 mammoet | 117 | 89 | 3,1 GB | 6,6 GB |
+| 1, van dichtbij | 102 | 86 | 3,7 GB | 7,1 GB |
+| 1, alleen de kop in beeld | 87 | 74 | 3,9 GB | 7,5 GB |
+| 2 mammoeten | 95 | 83 | 3,4 GB | 6,9 GB |
+| 4 mammoeten | 80 | 70 | 3,7 GB | 7,2 GB |
+| 8 mammoeten | **59** | 51 | 4,4 GB | 7,9 GB |
 
-Fase 8B haalde met een dier 107 fps. Het gedrag kost 0,7 ms per beeld, met acht dieren 2,9 ms. Bij vier en acht hebben de verdere dieren 200.000 haren; dat is met opzet en niet stil gedaan. Vier dieren had in deze meting drie haperingen. Een eerdere meting met vier gaf 80 fps en 70 laagste zonder die haperingen. Acht dieren haalt de grens van 60 niet. Een meting duurt 8 seconden. Cijfers: [prestatie.json](prestatie.json).
+Een meting duurt 12 seconden en had geen haperingen. Een kortere meting eerder die nacht was 2 tot 10% trager en had er drie, bij vier dieren. Acht dieren haalt de grens van 60 net niet. Fase 8B haalde met een dier 107 fps. Het gedrag kost 0,7 ms per beeld, met acht dieren 2,8 ms. In de metingen met vier en acht hebben de verdere dieren 200.000 haren in plaats van 400.000. Cijfers: [prestatie.json](prestatie.json).
 
 30, 60 en 120 beelden per seconde geven vrijwel dezelfde weg: het bekken verschilt 1 tot 2 cm, bij een noodstop op 30 beelden 6 cm.
 
@@ -120,5 +120,9 @@ Fase 8B haalde met een dier 107 fps. Het gedrag kost 0,7 ms per beeld, met acht 
 | Alleen de snelheid van de slurfpunt begrenzen | de punt bleef in de vloer steken als hij twee dingen tegelijk raakte. Een bestaande toets ving dat |
 | Slurf die in Unreal naast het takje greep | twee rekenkernen gebruikten dezelfde naam voor een variabele. Nu bewaakt voor het bouwen |
 | Takje loslaten zodra een vinger even geen contact heeft | viel vlak voor de mond; vasthouden zolang een van de twee klemt |
+
+## Films
+
+Vijftien films op 1920×1080 staan lokaal in `renders/fase8c`: 01 de drie gangvarianten naast elkaar, 02 tot en met 05 lopen, draaien en voetcontact, 06 spieren zonder vacht, 07 slurf, 08 gezicht, 09 adem, 10 zelfstandig, 11 eten, 12 obstakels, 13 vacht en wind, 14 vier mammoeten, 15 presentatie. Van elke film zijn 10 tot 30 losse beelden bekeken, niet elk beeld.
 
 Wat open blijft staat in [OPEN_PUNTEN.md](OPEN_PUNTEN.md).
