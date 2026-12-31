@@ -1,0 +1,3 @@
+# Open punten en geprobeerde wegen
+
+- **Huidrek bij knie en elleboog (afgeraden aanpak).** De binnenkant van een knie hangt voor een deel aan de andere knie. Kruisgewichten weghalen en de correctievormen laten ontspannen gaf minder gerekte randen (snel lopen: 1126 naar 1095 boven 1,5; 282 naar 215 boven 2), maar zichtbaar slechter beeld: kreukels in de buik en kartels bij de pols ([links oud, rechts nieuw](beelden/afgeraden-huid-ontspannen.jpg)). De huid van 8B is dus gebleven. Volgende poging: het vlies tussen de poten als apart, meerekkend deel modelleren, of een echte weefselsimulatie bakken.

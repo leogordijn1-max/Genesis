@@ -13,7 +13,7 @@ def x_hoek(A, B, A0, B0): R = (np.linalg.inv(np.linalg.inv(A0) @ B0) @ np.linalg
 
 
 def een(a):
-    gang, slurf, uit, mod, prof, n, o = a; PM, G = importlib.import_module(mod), importlib.import_module(prof); P = importlib.import_module(prof.replace("_gang", "")); p = PM.P[n]; fps = int(o.get("fps", 60)); dt = 1 / fps; keer = max(fps // 60, 1); w = TR.Wereld(); g = GS.Gang(gang, w); sl = SS.Slurf(slurf) if o.get("slurf", "1") == "1" else None; k = GR.Koers(G, *p["start"]); tl = GR.Tijdlijn(p); t0 = -p.get("aanloop", 0.) - 1.
+    gang, slurf, uit, mod, prof, n, o = a; PM, G = importlib.import_module(mod), importlib.import_module(prof); P = importlib.import_module(getattr(G, "LIJF", prof.replace("_gang", ""))); p = PM.P[n]; fps = int(o.get("fps", 60)); dt = 1 / fps; keer = max(fps // 60, 1); w = TR.Wereld(); g = GS.Gang(gang, w); sl = SS.Slurf(slurf) if o.get("slurf", "1") == "1" else None; k = GR.Koers(G, *p["start"]); tl = GR.Tijdlijn(p); t0 = -p.get("aanloop", 0.) - 1.
     if p.get("aanloop"): k.x += 0.          # het begin ligt vast; de aanloop loopt ervoor
     B = list(g.R0); C = [(c, bot, as_, hoek, z) for c, (bot, as_, hoek, *_) in P.CORRECTIES.items() for z in "LR"]; ou = {b: q[0] for b, q in P.BOTTEN.items()}; u = {q: [] for q in ("T", "K", "S", "VP", "VN", "VY", "los", "last", "hk", "koers", "rek", "rol", "P", "dp", "druk", "lijf", "hoogte")}; F0 = int(round(t0 * fps)); tijd = time.time(); r2 = {}
     if t0 < -1.:          # terugrekenen waar het dier moet beginnen om op t=0 bij `start` te zijn
