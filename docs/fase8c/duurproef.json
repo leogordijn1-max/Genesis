@@ -1,0 +1,462 @@
+[
+ {
+  "zaad": 10,
+  "meting": {
+   "poot_cm": 18.29,
+   "slurf_grond_mm": -91.65,
+   "tand_cm": 13.87,
+   "rek": 1.01,
+   "slurf_ms": 3.7,
+   "acc_lijf": 5.98,
+   "duw_m": 0.0,
+   "voet_onder_mm": 0.08,
+   "gepakt": 9,
+   "verloren": 2,
+   "bek": [
+    0.221,
+    0.049,
+    0.181,
+    0.167,
+    0.042,
+    0.219,
+    0.109,
+    0.129,
+    0.109
+   ],
+   "greep": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "vast": 0,
+   "ms": 7.9
+  },
+  "fouten": [
+   {
+    "t": 38.55,
+    "wat": "slurf zwiept",
+    "hoeveel": 3.416,
+    "x": -1.4,
+    "y": -1.7,
+    "gedrag": "elders",
+    "zaad": 10
+   },
+   {
+    "t": 468.08,
+    "wat": "slurf in grond",
+    "hoeveel": -0.045,
+    "x": -12.0,
+    "y": 17.1,
+    "gedrag": "naar_voer",
+    "zaad": 10
+   },
+   {
+    "t": 1004.9,
+    "wat": "slurf zwiept",
+    "hoeveel": 3.701,
+    "x": -3.6,
+    "y": 15.3,
+    "gedrag": "luisteren",
+    "zaad": 10
+   }
+  ]
+ },
+ {
+  "zaad": 11,
+  "meting": {
+   "poot_cm": 18.44,
+   "slurf_grond_mm": -22.25,
+   "tand_cm": -8.94,
+   "rek": 1.0,
+   "slurf_ms": 4.81,
+   "acc_lijf": 5.73,
+   "duw_m": 0.01,
+   "voet_onder_mm": 0.08,
+   "gepakt": 9,
+   "verloren": 1,
+   "bek": [
+    0.061,
+    0.096,
+    0.158,
+    0.186,
+    0.16,
+    0.211,
+    0.158,
+    0.172,
+    0.084
+   ],
+   "greep": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "vast": 0,
+   "ms": 7.7
+  },
+  "fouten": [
+   {
+    "t": 29.2,
+    "wat": "slurf zwiept",
+    "hoeveel": 3.562,
+    "x": -1.4,
+    "y": -1.7,
+    "gedrag": "elders",
+    "zaad": 11
+   },
+   {
+    "t": 82.22,
+    "wat": "slagtand in voorwerp",
+    "hoeveel": -0.026,
+    "x": -5.6,
+    "y": -5.5,
+    "gedrag": "luisteren",
+    "zaad": 11
+   },
+   {
+    "t": 245.55,
+    "wat": "slurf zwiept",
+    "hoeveel": 4.813,
+    "x": 7.4,
+    "y": 7.8,
+    "gedrag": "volgen",
+    "zaad": 11
+   },
+   {
+    "t": 1006.62,
+    "wat": "slurf zwiept",
+    "hoeveel": 3.562,
+    "x": 9.9,
+    "y": 22.3,
+    "gedrag": "drinken",
+    "zaad": 11
+   },
+   {
+    "t": 1254.5,
+    "wat": "slurf zwiept",
+    "hoeveel": 4.461,
+    "x": 10.6,
+    "y": 25.8,
+    "gedrag": "naar_voer",
+    "zaad": 11
+   }
+  ]
+ },
+ {
+  "zaad": 12,
+  "meting": {
+   "poot_cm": 18.86,
+   "slurf_grond_mm": -33.76,
+   "tand_cm": 20.91,
+   "rek": 1.0,
+   "slurf_ms": 3.86,
+   "acc_lijf": 4.78,
+   "duw_m": 0.0,
+   "voet_onder_mm": 0.08,
+   "gepakt": 9,
+   "verloren": 0,
+   "bek": [
+    0.141,
+    0.088,
+    0.204,
+    0.132,
+    0.128,
+    0.091,
+    0.16,
+    0.173
+   ],
+   "greep": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "vast": 0,
+   "ms": 7.7
+  },
+  "fouten": [
+   {
+    "t": 156.83,
+    "wat": "slurf zwiept",
+    "hoeveel": 3.86,
+    "x": -4.7,
+    "y": 9.6,
+    "gedrag": "volgen",
+    "zaad": 12
+   }
+  ]
+ },
+ {
+  "zaad": 13,
+  "meting": {
+   "poot_cm": 18.53,
+   "slurf_grond_mm": -83.58,
+   "tand_cm": 9.57,
+   "rek": 1.01,
+   "slurf_ms": 4.49,
+   "acc_lijf": 4.66,
+   "duw_m": 0.0,
+   "voet_onder_mm": 0.08,
+   "gepakt": 10,
+   "verloren": 0,
+   "bek": [
+    0.078,
+    0.126,
+    0.1,
+    0.128,
+    0.092,
+    0.12,
+    0.225,
+    0.143,
+    0.094,
+    0.111
+   ],
+   "greep": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "vast": 4,
+   "ms": 8.0
+  },
+  "fouten": [
+   {
+    "t": 311.02,
+    "wat": "slurf in grond",
+    "hoeveel": -0.059,
+    "x": 3.6,
+    "y": -3.7,
+    "gedrag": "wandelen",
+    "zaad": 13
+   },
+   {
+    "t": 720.12,
+    "wat": "slurf zwiept",
+    "hoeveel": 4.487,
+    "x": 13.3,
+    "y": 0.6,
+    "gedrag": "pakken",
+    "zaad": 13
+   }
+  ]
+ },
+ {
+  "zaad": 14,
+  "meting": {
+   "poot_cm": 17.77,
+   "slurf_grond_mm": -50.61,
+   "tand_cm": -5.39,
+   "rek": 1.03,
+   "slurf_ms": 4.04,
+   "acc_lijf": 4.58,
+   "duw_m": 0.0,
+   "voet_onder_mm": 7.58,
+   "gepakt": 9,
+   "verloren": 2,
+   "bek": [
+    0.159,
+    0.121,
+    0.065,
+    0.105,
+    0.075,
+    0.035,
+    0.046,
+    0.169
+   ],
+   "greep": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "vast": 1,
+   "ms": 8.2
+  },
+  "fouten": [
+   {
+    "t": 148.32,
+    "wat": "slurf zwiept",
+    "hoeveel": 4.036,
+    "x": -9.2,
+    "y": -4.3,
+    "gedrag": "onderzoeken",
+    "zaad": 14
+   },
+   {
+    "t": 310.82,
+    "wat": "slurf in grond",
+    "hoeveel": -0.039,
+    "x": -15.2,
+    "y": -9.3,
+    "gedrag": "naar_voer",
+    "zaad": 14
+   },
+   {
+    "t": 324.15,
+    "wat": "slurf in grond",
+    "hoeveel": -0.036,
+    "x": -17.5,
+    "y": -10.3,
+    "gedrag": "naar_voer",
+    "zaad": 14
+   },
+   {
+    "t": 360.42,
+    "wat": "slurf in grond",
+    "hoeveel": -0.037,
+    "x": -16.8,
+    "y": -11.8,
+    "gedrag": "naar_voer",
+    "zaad": 14
+   },
+   {
+    "t": 999.42,
+    "wat": "slurf in grond",
+    "hoeveel": -0.037,
+    "x": -16.8,
+    "y": -8.6,
+    "gedrag": "naar_voer",
+    "zaad": 14
+   },
+   {
+    "t": 1099.28,
+    "wat": "slagtand in voorwerp",
+    "hoeveel": -0.033,
+    "x": -4.3,
+    "y": -14.9,
+    "gedrag": "elders",
+    "zaad": 14
+   }
+  ]
+ },
+ {
+  "zaad": 15,
+  "meting": {
+   "poot_cm": 18.2,
+   "slurf_grond_mm": -46.58,
+   "tand_cm": 10.75,
+   "rek": 1.01,
+   "slurf_ms": 4.13,
+   "acc_lijf": 6.11,
+   "duw_m": 0.0,
+   "voet_onder_mm": 0.08,
+   "gepakt": 8,
+   "verloren": 0,
+   "bek": [
+    0.1,
+    0.179,
+    0.147,
+    0.148,
+    0.277,
+    0.143,
+    0.121,
+    0.154
+   ],
+   "greep": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "vast": 1,
+   "ms": 8.1
+  },
+  "fouten": [
+   {
+    "t": 74.22,
+    "wat": "slurf in grond",
+    "hoeveel": -0.043,
+    "x": -11.0,
+    "y": 5.2,
+    "gedrag": "elders",
+    "zaad": 15
+   },
+   {
+    "t": 77.35,
+    "wat": "slurf in grond",
+    "hoeveel": -0.036,
+    "x": -11.3,
+    "y": 5.1,
+    "gedrag": "onderzoeken",
+    "zaad": 15
+   },
+   {
+    "t": 106.62,
+    "wat": "slurf in grond",
+    "hoeveel": -0.037,
+    "x": -11.3,
+    "y": 5.1,
+    "gedrag": "zoeken",
+    "zaad": 15
+   },
+   {
+    "t": 107.2,
+    "wat": "slurf zwiept",
+    "hoeveel": 3.404,
+    "x": -11.3,
+    "y": 5.1,
+    "gedrag": "naar_voer",
+    "zaad": 15
+   },
+   {
+    "t": 347.78,
+    "wat": "slurf zwiept",
+    "hoeveel": 3.589,
+    "x": 16.4,
+    "y": -2.9,
+    "gedrag": "volgen",
+    "zaad": 15
+   },
+   {
+    "t": 350.95,
+    "wat": "slurf zwiept",
+    "hoeveel": 3.885,
+    "x": 16.4,
+    "y": -2.9,
+    "gedrag": "alert",
+    "zaad": 15
+   },
+   {
+    "t": 1227.88,
+    "wat": "slurf zwiept",
+    "hoeveel": 3.517,
+    "x": 13.9,
+    "y": -22.2,
+    "gedrag": "elders",
+    "zaad": 15
+   }
+  ]
+ }
+]

@@ -84,7 +84,7 @@ def tekst(extra):
 PLEK = ((0., 0., 0.), (8., 12., 2.2), (-14., 12., -.6), (14., -12., 2.6), (-12., -26., .8), (24., 20., -2.), (-30., 12., .4), (6., -32., 1.6))
 def bouw(n):
     """Zet n dieren neer; het eerste blijft waar het is."""
-    oud = ST.get("D"); W = ST["W"]; W.dieren = W.dieren[:1]; A = MH.dieren(n); ver = "200000" if n < 4 else None; D = [oud[0] if oud else LS.Leefbeest(A[0], W, 0, *PLEK[0])]
+    oud = ST.get("D"); W = ST["W"]; W.dieren = W.dieren[:1]; A = MH.dieren(n); ver = "200000"; D = [oud[0] if oud else LS.Leefbeest(A[0], W, 0, *PLEK[0])]
     for j, a in enumerate(A[1:], 1): g = a.get_component_by_class(unreal.GroomComponent); ver and B.haar(g, ver); g.set_visibility(bool(ver) and ST["vacht"]); L.haarveer(g, aan=False); a.get_component_by_class(LS.SKC).set_forced_lod(2); D.append(LS.Leefbeest(a, W, j, *PLEK[j % len(PLEK)], samen=D[0].d))
     ST["D"] = D
 
