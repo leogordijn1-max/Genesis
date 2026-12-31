@@ -176,6 +176,8 @@ def stap(N, dt, kop_p, kop_q, krul, krul_punt, zwaai, draai_, rek, golf_x, golf_
         if m > 5.1 * dt: v = v * (5.1 * dt / m); P[i] = S[i] + v          # een slurfpunt haalt ongeveer 5 m/s; sneller is altijd een terugslag van contact
         if DR[i] > 0.: n = PL[i]; g = dot(v, n); t = v - n * g; m = lengte(t); t = t * (1. - min(1., wrijving * (DR[i] + .002) / max(m, 1e-6))); P[i] = kies(i > 0, S[i] + n * g + t, P[i]); v = t + n * max(g, 0.) * .2
         W[i] = v * (1. / dt)
+    for i in range(N):          # een stuk wordt nooit korter dan 88% of langer dan 114%, ook niet als contact en snelheidsgrens elkaar tegenwerken
+        w = P[i + 1] - P[i]; m = max(lengte(w), 1e-6); g = klem(m, L0[i] * .88, L0[i] * 1.14) / m; P[i + 1] = kies(abs(g - 1.) > 1e-5, P[i] + w * g, P[i + 1])
     for i in range(N):
         w = P[i + 1] - P[i]; m = lengte(w) / L0[i]; dik = klem(1. / sqrt(max(m, .2)), .85, 1.18); b = B[i] + A[i] + TOE[i]; pers = klem((DR[i] + DR[i + 1]) * 1.5, 0., .07); n = draai(inv(QS[i]), PL[i + 1]); g = klem(abs(n.x), 0., 1.); bocht = klem(lengte(V(b.x, 0., b.z)) / MAXB[i], 0., 1.) * .06; h = klem(abs(b.x) / max(abs(b.x) + abs(b.z), 1e-6), 0., 1.)
         SCH[i] = V(dik * (1. + bocht * (h - .5) * 2. * .7 + pers * (1. - 2. * g) * .6), m, dik * (1. - bocht * (h - .5) * 2. - pers * (1. - 2. * g)))
@@ -200,17 +202,19 @@ def grond(N, gr_p, gr_n, gr2_p, gr2_n, RAAK, R, P, QS, GP_, GN, GQ_, GM):
 def grijp(N, dt, vinger, duim, vinger_zij, duim_zij, gr_p, gr_n, n_ding, GP_, GN, FM, FR0, FL, FD, FG, FZ, FS, FA, DIA, DIB, DIR, DIV, P, QS, SCH, HOEK, RAAK, FP, FQ):
     """Vinger (botten 0-2) en duim (3-4) gaan naar hun gewenste stand en stoppen zodra hun huid een voorwerp, de vloer of elkaar raakt."""
     rest = -1.; a0 = GP_[N - 2]; n0 = GN[N - 2]; plat = dot(draai(QS[N - 2], V(0., 1., 0.)), n0); plat = (1. - plat * plat) * (1. - plat * plat)          # niet N - 1: dat vlak is opgehoogd voor het handvlak
+    klemt = 0.          # wie iets vasthoudt, houdt zijn handvlak op dikte: anders verschuiven vinger en duim ten opzichte van het ding
+    for t in range(n_ding): klemt = max(klemt, DIV[t])
     for k in range(2):
         wens = kies(k == 0, vinger, duim); zij = kies(k == 0, vinger_zij, duim_zij); arm = kies(k == 0, .17, .10); HOEK[k] = HOEK[k] + (wens - HOEK[k]) * (1. - exp(-dt / .07)); RAAK[k] = 0.
         for h in range(4):          # een vinger op de grond schuift naar binnen, tegen een voorwerp stopt hij
-            p = P[N - 2]; q = QS[N - 2]; sc = SCH[N - 2]; diep = 0.; bodem = -1.
+            p = P[N - 2]; q = QS[N - 2]; sc = SCH[N - 2]; sc = V(sc.x + (1. - sc.x) * klemt, sc.y, sc.z + (1. - sc.z) * klemt); diep = 0.; bodem = -1.
             for j in range(5):
                 if (k == 0 and j < 3) or (k == 1 and j > 2):
                     m = FM[j]; p = p + draai(q, V(m.x * sc.x, m.y * sc.y, m.z * sc.z)); q = q * FR0[j] * as_hoek(V(FS[j] * HOEK[k] * FA[j], 0., zij * FA[j])); FP[j] = p; FQ[j] = q
                     for g in range(3):
                         c = p + draai(q, V(0., FL[j] * (.4 + .3 * g), FZ[j])); d = dot(n0, c - a0) - FD[j] - FG[j] * plat; bodem = max(bodem, -d)
                         for t in range(n_ding):
-                            a = kies(DIV[t] > .5, P[N - 2] + draai(QS[N - 2], DIA[t]), DIA[t]); ab = kies(DIV[t] > .5, draai(QS[N - 2], DIB[t] - DIA[t]), DIB[t] - DIA[t]); u = klem(dot(c - a, ab) / max(dot(ab, ab), 1e-8), 0., 1.); d = lengte(c - a - ab * u) - FD[j] - DIR[t]; diep = max(diep, -d)
+                            da = DIA[t]; db = DIB[t]; a = kies(DIV[t] > .5, P[N - 2] + draai(QS[N - 2], V(da.x, da.y * sc.y, da.z)), da); ab = kies(DIV[t] > .5, draai(QS[N - 2], V(db.x - da.x, (db.y - da.y) * sc.y, db.z - da.z)), db - da); u = klem(dot(c - a, ab) / max(dot(ab, ab), 1e-8), 0., 1.); d = lengte(c - a - ab * u) - FD[j] - DIR[t]; diep = max(diep, -d)
                         if k == 1:          # de duim stopt tegen de vinger
                             for t in range(2):
                                 a = FP[t + 1]; ab = draai(FQ[t + 1], V(0., FL[t + 1], 0.)); u = klem(dot(c - a, ab) / max(dot(ab, ab), 1e-8), 0., 1.); d = lengte(c - a - ab * u) - FD[j] - FD[t + 1]; diep = max(diep, -d)

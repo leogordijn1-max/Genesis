@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import gang_kern as K, slurf_sim as SS
 from slurf_kern import V, Q
-RUST = dict(gVar=1., gKopX=0., gKopZ=0., gSpier=1., gVeer=1., gHoog=0.)
+RUST = dict(gVar=1., gKopX=0., gKopZ=0., gSpier=1., gVeer=1., gHoog=0., gAdem=0., gLeef=0., gOorL=0., gOorR=0., gStaart=0.)
 
 
 class Gang:

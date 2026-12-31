@@ -17,7 +17,7 @@ def maak(lijf, P, G):
         J["poten"].append(dict(naam=f"{w}_{k}", botten=[f"{q['blad']}_{k}" if q["blad"] else None] + [f"{q[n]}_{k}" for n in ("boven", "onder", "voet", "tenen", "kussen")], half=[[n + "_" + k, (bo + ("" if bo in M else "_" + k)), on + "_" + k] for n, (bo, on) in P.HALF.items() if on + "_" + k in [f"{q[z]}_{k}" for z in ("boven", "onder", "voet")]]))
     J.update(r); Z = G.VEREN; V = list(Z); J["veren"] = V; pt = {f"staart_{i + 1:02d}": P.STAART["punten"][i + 1] for i in range(6)}
     J["gZP"] = [h(b) for b in V]; J["gZT"] = [list(pt[b]) if b in pt else (np.array(h(b)) + M[b][:3, 1] * np.linalg.norm(np.subtract(P.BOTTEN[b[:-1] + "R" if b[-1] in "LR" else b][2], P.BOTTEN[b[:-1] + "R" if b[-1] in "LR" else b][1]))).tolist() for b in V]
-    J["gZO"] = [ROMP.index(Z[b][0]) if Z[b][0] in ROMP else 100 + V.index(Z[b][0]) for b in V]; J["gZF"] = [Z[b][1] * 2 * np.pi for b in V]; J["gZD"] = [Z[b][2] for b in V]; J["gZM"] = [Z[b][3] for b in V]; J["gZG"] = [Z[b][4] if len(Z[b]) > 4 else 0. for b in V]
+    J["gZO"] = [ROMP.index(Z[b][0]) if Z[b][0] in ROMP else 100 + V.index(Z[b][0]) for b in V]; J["gZF"] = [Z[b][1] * 2 * np.pi for b in V]; J["gZD"] = [Z[b][2] for b in V]; J["gZM"] = [Z[b][3] for b in V]; J["gZG"] = [Z[b][4] if len(Z[b]) > 4 else 0. for b in V]; J["gZK"] = [{"oor_1_L": 1, "oor_1_R": 2, "staart_01": 3}.get(b, 0) for b in V]
     J["romp"] = ROMP; J["rust"] = {b: dict(p=h(b), q=list(SS.quat(M[b][:3, :3])), M=M[b].tolist()) for b in B}; J["ouder"] = {}
     return J
 

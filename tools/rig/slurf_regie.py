@@ -29,7 +29,7 @@ class Regie:
         s.p, s.N, s.std = proef, N, standaard; s.spoor = {}
         for t, w in proef["sleutels"]:
             for k, v in w.items(): s.spoor.setdefault(k, []).append((t, v))
-        s.d = {n: dict(d, staat="ligt", v=0., teller=0, a0=d["a"], b0=d["b"]) for n, d in proef.get("dingen", {}).items()}; s.log = []; s.houd, s.plek = 0., 1.
+        s.d = {n: dict(d, staat="ligt", v=0., teller=0, a0=d["a"], b0=d["b"]) for n, d in proef.get("dingen", {}).items()}; s.log = []; s.vloer = lambda x, y: 0.; s.houd, s.plek = 0., 1.; s.L = None          # L: rustlengte van het handvlak. Dan rekt en krimpt een vastgepakt ding met het handvlak mee, net als vinger en duim in slurf_kern.py
     def waarde(s, k, t):
         r = s.spoor[k]; los = lambda v: V3(tuple((x + y) / 2 for x, y in zip(s.d[v[0]]["a0"], s.d[v[0]]["b0"])), v[1:]) if isinstance(v, tuple) and isinstance(v[0], str) else v
         if t <= r[0][0]: a = los(r[0][1]); return a if k in VEC or r[0][0] <= 0 else s.std[k] + (a - s.std[k]) * vloei(t / r[0][0])
@@ -48,6 +48,7 @@ class Regie:
     def na(s, t, dt, P, QS, R, raak):
         """Na een stap van de kern: dingen laten hechten, meenemen, vallen."""
         N = s.N
+        m1 = math.dist(P[N - 1], P[N - 2]) / s.L if s.L else 1.; maat = lambda v, f, d: (v[0], v[1] * f, v[2]) if d.get("grijp") else v
         for n, d in s.d.items():
             if d.get("vast"): continue
             i = N - 2 if d.get("grijp") else max(d.get("knoop", N - 4), 0)
@@ -56,11 +57,11 @@ class Regie:
             hart = P[i] if d.get("grijp") else tuple(sum(P[k][x] for k in range(i - 2, i + 3)) / 5 for x in range(3))          # een omwikkeld ding hangt aan vijf knopen samen, anders duwt het zijn eigen houvast weg
             d["teller"] = min(d["teller"] + 1, 16) if greep else max(d["teller"] - 1, 0)
             if d["staat"] != "vast" and d["teller"] >= 4:          # daarna mag het contact een kwart seconde haperen: wrijving houdt een geklemd ding vast
-                d["staat"] = "vast"; d["teller"] = 16; d["i"] = i; d["eerste"] = max(min(m) - 1, 1) if d.get("wikkel") else 0; d["la"], d["lb"] = (qdraai(qinv(QS[i]), V3(d[k], hart, -1)) for k in "ab"); s.log.append((round(t, 3), n, "gepakt"))
+                d["staat"] = "vast"; d["teller"] = 16; d["i"] = i; d["eerste"] = max(min(m) - 1, 1) if d.get("wikkel") else 0; d["la"], d["lb"] = (maat(qdraai(qinv(QS[i]), V3(d[k], hart, -1)), 1. / m1, d) for k in "ab"); s.log.append((round(t, 3), n, "gepakt"))
             elif d["staat"] == "vast" and d["teller"] == 0: d["staat"] = "valt"; d["v"] = 0.; s.log.append((round(t, 3), n, "losgelaten"))
-            if d["staat"] == "vast": d["a"], d["b"] = (V3(hart, qdraai(QS[d["i"]], d[k])) for k in ("la", "lb"))
+            if d["staat"] == "vast": d["a"], d["b"] = (V3(hart, qdraai(QS[d["i"]], maat(d[k], m1, d))) for k in ("la", "lb"))
             elif d["staat"] == "valt":
-                d["v"] -= 9.81 * dt; bodem = d["r"]; z = [d[k][2] + d["v"] * dt for k in "ab"]; d["a"], d["b"] = ((*d[k][:2], max(q, bodem)) for k, q in zip("ab", z)); (max(z) <= bodem) and d.update(staat="ligt")
+                d["v"] -= 9.81 * dt; z = [(d[k][2] + d["v"] * dt, d["r"] + s.vloer(*d[k][:2])) for k in "ab"]; d["a"], d["b"] = ((*d[k][:2], max(q)) for k, q in zip("ab", z)); all(p <= q for p, q in z) and d.update(staat="ligt")
     @staticmethod
     def omvat(P, m, d):
         """Hoe ver de slurf om het ding heen ligt, in graden."""

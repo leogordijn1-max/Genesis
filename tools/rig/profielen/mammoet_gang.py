@@ -32,7 +32,7 @@ GANG = dict(h=HEUP,
     rug_rol=.028, rug_koers=.055,      # bekken en borst rollen en draaien een paar graden [K]
     teen=.42,                          # eerst rolt de voet 24 graden over de bal, daarna over de teen [T]
     bekken_x=1.18, borst_x=-.84, mid_v=-.050, mid_a=.080, los_a=.155, los_b=.634, zool=.0055,
-    vorm=0., op_v=.35, neer_v=.45, op_a=.35, neer_a=.45, duur=0., af_t=.5, af_p=1.8, zr_a=.34, zr_b=.38, zr_c=.96, vrij_a=0., vrij_v=0., vrij_l=0., Px=0.)
+    vorm=0., op_v=.35, neer_v=.45, op_a=.35, neer_a=.45, duur=0., af_t=.5, af_p=1.8, zr_a=.34, zr_b=.38, zr_c=.96, vrij_a=0., vrij_v=0., vrij_l=0., Px=0., voorlast=0., wacht=0.)
 VERTICAAL = "0,03 m op en neer bij 0,4-1,3 m/s, 0,01 m bij 5 m/s; hoogste punt op 40 en 90% van de pas, bij snel lopen verschoven [O] G10"
 
 # naam: snelheid m/s. Froude = v^2 / (g h)

@@ -37,20 +37,20 @@ def grof(n, k): return sin(n * 12.9898 + k * 4.1414 + sin(n * 7.233 + k))       
 def hoekrest(h): return h - kies(h > 3.14159, 6.28319, 0.) + kies(h < -3.14159, 6.28319, 0.)
 
 GINVOER = dict(gDt="f", gPlek="V", gKoers="f", gVoor="f", gZij="f", gDraai="f", gWensV="f", gWensZ="f", gWensD="f", gRem="f",          # plek op de grond, koers, snelheid vooruit en opzij, draaisnelheid; waar het naartoe gaat en hoe hard het mag remmen
-    gVar="f", gKopX="f", gKopZ="f", gSpier="f", gVeer="f", gHoog="f", gNZ="i")          # variatie per stap, eigen kopstand, spieren aan, naveren aan, extra stahoogte
-GVAST = dict(gMaat="f[]", gHeup="V[]", gKnie="V[]", gEnkel="V[]", gBal="V[]", gTeen="V[]", gHiel="V[]", gTop="V[]", gLa="f[]", gLb="f[]", gThuis="V[]", gPool="V[]", gKus="V[]", gWer="V[]", gAand="f[]", gZP="V[]", gZT="V[]", gZO="i[]", gZF="f[]", gZD="f[]", gZM="f[]", gZG="f[]")
-GGEHEUGEN = dict(gKlaar="f", gFase="f", gLoop="f", gSnel="f", gKant="f", gTijd="f",
+    gVar="f", gKopX="f", gKopZ="f", gSpier="f", gVeer="f", gHoog="f", gAdem="f", gLeef="f", gOorL="f", gOorR="f", gStaart="f", gNZ="i")          # variatie per stap, eigen kopstand, spieren aan, naveren aan, extra stahoogte; adem (0 uit, 1 in) als gLeef 1 is; oren naar voren in radialen
+GVAST = dict(gMaat="f[]", gHeup="V[]", gKnie="V[]", gEnkel="V[]", gBal="V[]", gTeen="V[]", gHiel="V[]", gTop="V[]", gLa="f[]", gLb="f[]", gThuis="V[]", gPool="V[]", gKus="V[]", gWer="V[]", gAand="f[]", gZP="V[]", gZT="V[]", gZO="i[]", gZF="f[]", gZD="f[]", gZM="f[]", gZG="f[]", gZK="i[]")
+GGEHEUGEN = dict(gKlaar="f", gFase="f", gLoop="f", gSnel="f", gKant="f", gTijd="f", gAan="f",
     gLos="i[]", gS="f[]", gT="f[]", gTel="i[]", gVP="V[]", gVN="V[]", gVY="f[]", gAP="V[]", gAN="V[]", gAY="f[]", gDP="V[]", gDN="V[]", gDY="f[]", gHo="f[]", gRol="f[]", gRl="f[]", gLast="f[]", gDruk="f[]", gRek="f[]", gUit="f[]", gDF="V[]", gDV="V[]",
     gLijf="V", gLijfV="V", gHel="V", gHelV="V", gBek="V", gBor="V", gZak="f", gKop="V", gKopV="V", gVz="f",
     gRP="V[]", gRQ="Q[]", gPP="V[]", gPQ="Q[]", gSC="V[]", gZX="V[]", gZV="V[]", gZR="Q[]", gZB="V[]", gHk="f[]", gAct="f[]")
 # maten in gMaat, op volgorde
 MAAT = ("h", "Lf", "Ff", "Fe", "Bf", "Bl", "Bdiff", "Pf", "Pl", "span", "hoog_v", "hoog_a", "rol_af", "rol_top_v", "rol_top_a", "rol_neer", "zak0", "zak1", "sway", "voor", "smal", "wijk", "blad_k", "blad_max", "rug_rol", "rug_koers", "teen", "bekken_x", "borst_x", "mid_v", "mid_a", "los_a", "los_b", "zool",
-        "vorm", "op_v", "neer_v", "op_a", "neer_a", "duur", "af_t", "af_p", "zr_a", "zr_b", "zr_c", "vrij_a", "vrij_v", "vrij_l", "Px")          # vorm 0 = zwaai van fase 8B; 1 = afrollen en zwaaien als een doorgaande beweging; vrij_*: kleinste afstand tussen twee voeten, hart op hart (achter, voor, zelfde kant), 0 = uit
+        "vorm", "op_v", "neer_v", "op_a", "neer_a", "duur", "af_t", "af_p", "zr_a", "zr_b", "zr_c", "vrij_a", "vrij_v", "vrij_l", "Px", "voorlast", "wacht")          # vorm 0 = zwaai van fase 8B; 1 = afrollen en zwaaien als een doorgaande beweging; vrij_*: kleinste afstand tussen twee voeten, hart op hart (achter, voor, zelfde kant), 0 = uit
 
 
-def gang(gDt, gPlek, gKoers, gVoor, gZij, gDraai, gWensV, gWensZ, gWensD, gRem, gVar, gKopX, gKopZ, gSpier, gVeer, gHoog, gNZ,
-         gMaat, gHeup, gKnie, gEnkel, gBal, gTeen, gHiel, gTop, gLa, gLb, gThuis, gPool, gKus, gWer, gAand, gZP, gZT, gZO, gZF, gZD, gZM, gZG,
-         gKlaar, gFase, gLoop, gSnel, gKant, gTijd, gLos, gS, gT, gTel, gVP, gVN, gVY, gAP, gAN, gAY, gDP, gDN, gDY, gHo, gRol, gRl, gLast, gDruk, gRek, gUit, gDF, gDV, gLijf, gLijfV, gHel, gHelV, gBek, gBor, gZak, gKop, gKopV, gVz, gRP, gRQ, gPP, gPQ, gSC, gZX, gZV, gZR, gZB, gHk, gAct):
+def gang(gDt, gPlek, gKoers, gVoor, gZij, gDraai, gWensV, gWensZ, gWensD, gRem, gVar, gKopX, gKopZ, gSpier, gVeer, gHoog, gAdem, gLeef, gOorL, gOorR, gStaart, gNZ,
+         gMaat, gHeup, gKnie, gEnkel, gBal, gTeen, gHiel, gTop, gLa, gLb, gThuis, gPool, gKus, gWer, gAand, gZP, gZT, gZO, gZF, gZD, gZM, gZG, gZK,
+         gKlaar, gFase, gLoop, gSnel, gKant, gTijd, gAan, gLos, gS, gT, gTel, gVP, gVN, gVY, gAP, gAN, gAY, gDP, gDN, gDY, gHo, gRol, gRl, gLast, gDruk, gRek, gUit, gDF, gDV, gLijf, gLijfV, gHel, gHelV, gBek, gBor, gZak, gKop, gKopV, gVz, gRP, gRQ, gPP, gPQ, gSC, gZX, gZV, gZR, gZB, gHk, gAct):
     kq = om_z(gKoers); vw = draai(kq, V(-gVoor, gZij, 0.)); gTijd = gTijd + gDt
     if gKlaar < .5:          # eerste beeld: elke voet onder zijn eigen heup
         for i in range(4):
@@ -64,17 +64,20 @@ def gang(gDt, gPlek, gKoers, gVoor, gZij, gDraai, gWensV, gWensZ, gWensD, gRem, 
     beweegt = kies(max(u, abs(gWensV) + abs(gWensZ) + abs(gWensD)) > .04, 1., 0.); gLoop = kies(beweegt > .5 or fout > .07, 1., 0.); uh = klem(max(gSnel, min(abs(gWensV) * .6, 1.)) / wt, .15, 1.1)
     fr = gMaat[2] * macht(uh, gMaat[3]) / sqrt(ho / 9.81) * (1. + 1.5 * min(abs(gHel.x), .35)); lg = (macht(uh, .001) - 1.) * 434.294          # stappen per seconde per poot; lg = log10 zonder logaritmeblok
     be = klem(gMaat[4] - gMaat[5] * lg - gMaat[39] * zacht(uh, .15, .22) * (1. - zacht(uh, .45, .8)), .50, .84); fa = gMaat[7] + gMaat[8] * uh + gMaat[48] * (1. - zacht(max(gSnel, abs(gWensV) * .6) / wt, .13, .18)); gKant = gKant + (kies(gVoor < -.03, -1., 1.) - gKant) * (1. - exp(-gDt / .3)); tz = 1. / fr
-    inlucht = 0
+    inlucht = 0; sv = 0.
     for i in range(4): inlucht = inlucht + gLos[i]
-    gFase = rond(gFase + gDt * fr * gLoop)
+    if gMaat[50] > .001:          # wegstappen: eerst het gewicht naar de andere kant, dan pas een poot los
+        if gLoop > .5 and gAan < .01 and inlucht < 1: p = draai(inv(kq), gVP[0] - gVP[2]); gFase = rond(be - gMaat[6] - .021 + kies(p.x * gKant + hoekrest(gKoers - gVY[0]) * .2 > 0., .5, 0.))          # de achterpoot die het verst achterblijft gaat eerst
+        gAan = kies(gLoop > .5, min(gAan + gDt / gMaat[50] * kies(fout > .30, 4., 1.), 1.), max(gAan - gDt * 1.5, 0.)); gFase = rond(gFase + gDt * fr * gLoop * kies(gAan < 1. and inlucht < 1, 0., 1.))
+    else: gAan = 1.; gFase = rond(gFase + gDt * fr * gLoop)
     # ---- 2 voeten
     for i in range(4):
         voor = i % 2; an = 1.; b = be + kies(voor > 0, gMaat[6], -gMaat[6]); tl = (1. - b) * tz; ts = b * tz
-        ph = rond(rond(gFase + kies(i > 1, 0., .5)) - kies(voor > 0, rond(fa * gKant), 0.))
+        ph = rond(rond(gFase + kies(i > 1, 0., .5)) - kies(voor > 0, rond(fa * gKant), 0.)); sv = sv + kies(i > 1, 0. - 1., 1.) * kies(gLos[i] > 0, 1. - gS[i], kies(ph < b, zacht(ph, b - .20, b - .02), 0.) * gLoop)          # vlak voor een poot loskomt leunt het dier al naar de andere kant
         if gLos[i] < 1:
             gT[i] = kies(gLoop > .5, min(gT[i] + gDt / ts, 1.), gT[i] + klem(.5 - gT[i], -gDt, gDt)); maat_ = i + 2; ander = gLos[maat_ % 4]; buur = gLos[(i + 1) % 4] + gLos[(i + 3) % 4]
             p = gPlek + draai(kq, gThuis[i]) - gVP[i]; d = sqrt(p.x * p.x + p.y * p.y) + abs(hoekrest(gKoers - gVY[i])) * .4
-            if gLoop > .5 and ((ph > b and ph < b + (1. - b) * .6) or (d > lin(gMaat[9] * 1.22, min(gMaat[9] * 1.22, u * ts * .5 + .30), gMaat[34]) and buur < 1) or (gMaat[34] > .5 and d > u * ts * .5 + .38)) and (ander < 1 or be < .53) and (buur < 1 or (max(uh, gSnel / wt * 1.3 * gMaat[34]) > .16 and buur < 2) or (gMaat[34] > .5 and buur < 2 and d > u * ts * .5 + .38)) and (beweegt > .5 or d > .035) and (gT[i] > .35 or d > .30):
+            if gLoop > .5 and gAan > .999 and ((ph > b and ph < b + (1. - b) * .6) or (d > lin(gMaat[9] * 1.22, min(gMaat[9] * 1.22, u * ts * .5 + .30), gMaat[34]) and buur < 1) or (gMaat[34] > .5 and d > u * ts * .5 + .38)) and (ander < 1 or be < .53) and (buur < 1 or (max(uh, gSnel / wt * 1.3 * gMaat[34]) > .16 and buur < 2) or (gMaat[34] > .5 and buur < 2 and d > u * ts * .5 + .38)) and (beweegt > .5 or d > .035) and (gT[i] > .35 or d > .30):
                 gLos[i] = 1; gS[i] = 0.; gUit[i] = 0.; gAP[i] = gVP[i]; gAN[i] = gVN[i]; gAY[i] = gVY[i]; gRl[i] = gRol[i]; gTel[i] = gTel[i] + 1; gHo[i] = 0.
         if gLos[i] > 0:
             q = draai(kq, V(-1., 0., 0.)); d = dot(gVP[i + 1 - voor * 2] - gVP[i], q) * gKant * kies(voor > 0, 0. - 1., 1.); g = kies(gKant * kies(voor > 0, 0. - 1., 1.) > 0. and d > -.05 and d < .66 and gLos[i + 1 - voor * 2] < 1 and gS[i] > .25, .25, 1.)
@@ -115,8 +118,8 @@ def gang(gDt, gPlek, gKoers, gVoor, gZij, gDraai, gWensV, gWensZ, gWensD, gRem, 
     so = 0.; sx = 0.; ik = inv(kq)
     for i in range(4): q = draai(ik, gVP[i] - gPlek); so = so + gLast[i] * q.y; sx = sx + gLast[i] * (q.x - gThuis[i].x)
     lo = zacht(gSnel, .04, .5); hel = (hv - ha) / (gMaat[27] - gMaat[28]); scheef = (hr - hl) / .84; am = lin(.016, .005, zacht(uh, .15, .75)) * lo; as_ = .011 * zacht(uh, .55, .95); r4 = gFase * 12.5664
-    adem = sin(gTijd * 1.15); rs = sin(gTijd * .31) * .6 + sin(gTijd * .173 + 1.) * .4; rx = sin(gTijd * .22 + 2.) * .5 + sin(gTijd * .127) * .5; stil = 1. - lo
-    doel = V(-gMaat[19] * uh * lo - hel * .10 + .018 * rx * stil + sin(r4 - 5.027) * .014 * lo * kies(gVoor < 0., -1., 1.), so * gMaat[18] * lin(1., .45, zacht(uh, .2, .8)) + .032 * rs * stil, (hv + ha) * .5 + am * cos(r4 - 5.027) + as_ * cos(r4 - 7.54) - lin(gMaat[16], gMaat[17], zacht(uh, .05, .75)) * lo - gZak - abs(gHel.x) * .22 + gHoog)
+    adem = kies(gLeef > .5, gAdem * 2. - 1., sin(gTijd * 1.15)); rs = sin(gTijd * .31) * .6 + sin(gTijd * .173 + 1.) * .4; rx = sin(gTijd * .22 + 2.) * .5 + sin(gTijd * .127) * .5; stil = 1. - lo
+    doel = V(-gMaat[19] * uh * lo - hel * .10 + .018 * rx * stil + sin(r4 - 5.027) * .014 * lo * kies(gVoor < 0., -1., 1.), so * gMaat[18] * lin(1., .45, zacht(uh, .2, .8)) + sv * gMaat[49] * (1. - zacht(uh, .25, .60)) + .032 * rs * stil, (hv + ha) * .5 + am * cos(r4 - 5.027) + as_ * cos(r4 - 7.54) - lin(gMaat[16], gMaat[17], zacht(uh, .05, .75)) * lo - gZak - abs(gHel.x) * .22 + gHoog)
     if gKlaar < .5: gLijf = doel; gHel = V(hel, scheef, 0.); gKlaar = 1.
     w2 = kies(gSnel > .5, 110., 60.); a = (doel - gLijf) * w2; f = 1. / (1. + 2. * .95 * sqrt(w2) * gDt + w2 * gDt * gDt); ov = gLijfV; gLijfV = (gLijfV + a * gDt) * f; gLijf = gLijf + gLijfV * gDt; gVz = gVz + ((gLijfV.z - ov.z) / gDt - gVz) * (1. - exp(-gDt / .05))
     a = (V(hel, scheef, 0.) - gHel) * 40.; f = 1. / (1. + 2. * 1. * 6.32 * gDt + 40. * gDt * gDt); gHelV = (gHelV + a * gDt) * f; gHel = gHel + gHelV * gDt; ph_ = atan_(gHel.x)
@@ -160,13 +163,15 @@ def gang(gDt, gPlek, gKoers, gVoor, gZij, gDraai, gWensV, gWensZ, gWensD, gRem, 
         k = gZO[j]; pp = kies(k < 100, gRP[min(k, 8)], gZX[min(max(k - 100, 0), j)]); pq = kies(k < 100, gRQ[min(k, 8)], gZR[min(max(k - 100, 0), j)])
         if k < 100: basis = pp + draai(pq, gZP[j] - gWer[min(k, 8)])
         else: basis = gZX[k - 100]
+        if gZK[j] > 2: pq = pq * om_x(gStaart)
+        elif gZK[j] > 0: pq = pq * om_z(kies(gZK[j] > 1, gOorR, 0. - gOorL))          # oren draaien uit zichzelf naar voren of achteren
         le = lengte(gZT[j] - gZP[j]); r0 = draai(pq, gZT[j] - gZP[j]); rust = basis + eenheid(meng(r0, V(0., 0., -le), gZG[j])) * le; x = gZX[j]; v = gZV[j]; k2 = gZF[j] * gZF[j]          # gZG: hoe sterk de zwaartekracht het deel recht omlaag trekt, los van zijn ouder
         if lengte(x - rust) > .8 or gVeer < .5: x = rust; v = V(0., 0., 0.); gZB[j] = rust
         a = (rust - x) * k2; f = 1. / (1. + 2. * gZD[j] * gZF[j] * gDt + k2 * gDt * gDt); v = (v + a * gDt + (rust - gZB[j]) * (2. * gZD[j] * gZF[j])) * f; gZB[j] = rust; x = x + v * gDt; w = x - rust;          # demping ten opzichte van het lijf, traagheid ten opzichte van de wereld
         m = lengte(w); x = rust + w * kies(m > gZM[j] * le, gZM[j] * le / max(m, 1e-6), 1.); d = lengte(x - basis)
         if j > 0: x = basis + (x - basis) * (le / max(d, 1e-6))          # oren en staart houden hun lengte, de buik mag rekken
         gZX[j] = x; gZV[j] = v; gZR[j] = tussen_vec(eenheid(r0), eenheid(x - basis)) * pq
-    return gKlaar, gFase, gLoop, gSnel, gKant, gTijd, gLijf, gLijfV, gHel, gHelV, gBek, gBor, gZak, gKop, gKopV, gVz
+    return gKlaar, gFase, gLoop, gSnel, gKant, gTijd, gAan, gLijf, gLijfV, gHel, gHelV, gBek, gBor, gZak, gKop, gKopV, gVz
 
 
 def atan_(x): return x * (1. - x * x * .30)          # voor hellingen tot 30 graden, fout onder 0,3 graad
