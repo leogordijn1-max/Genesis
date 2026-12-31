@@ -179,6 +179,9 @@ def stap(N, dt, kop_p, kop_q, krul, krul_punt, zwaai, draai_, rek, golf_x, golf_
         P[i] = S[i] + v
         if DR[i] > 0.: n = PL[i]; g = dot(v, n); t = v - n * g; m = lengte(t); t = t * (1. - min(1., wrijving * (DR[i] + .002) / max(m, 1e-6))); P[i] = kies(i > 0, S[i] + n * g + t, P[i]); v = t + n * max(g, 0.) * .2
         W[i] = v * (1. / dt)
+        for h in range(3):          # wie twee dingen tegelijk raakt, onthoudt er maar een; de duw van het andere verdween dan in grens en wrijving en het punt bleef in de vloer steken. De grond telt het laatst en wint
+            n = kies(h == 0, N2[i], kies(h == 1, N1[i], GN[i])); d1 = kies(h == 0, O2[i], kies(h == 1, O1[i], dot(GN[i], GP_[i]) + R[i])) - dot(n, P[i])
+            if i > 0 and d1 > 0.: P[i] = P[i] + n * min(d1, .03)
     for i in range(N):          # een stuk wordt nooit korter dan 88% of langer dan 114%, ook niet als contact en snelheidsgrens elkaar tegenwerken
         w = P[i + 1] - P[i]; m = max(lengte(w), 1e-6); g = klem(m, L0[i] * .88, L0[i] * 1.14) / m; P[i + 1] = kies(abs(g - 1.) > 1e-5, P[i] + w * g, P[i + 1])
     for i in range(N):

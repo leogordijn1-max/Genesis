@@ -7,9 +7,18 @@ from slurf_kern import V, Q
 RUST = dict(gVar=1., gKopX=0., gKopZ=0., gSpier=1., gVeer=1., gHoog=0., gAdem=0., gLeef=0., gOorL=0., gOorR=0., gStaart=0.)
 
 
+# maten die na fase 8B zijn bijgekomen, met de waarde waarbij de kern precies doet wat hij toen deed
+LATER = dict(vorm=0., op_v=.35, neer_v=.45, op_a=.35, neer_a=.45, duur=0., af_t=.5, af_p=1.8, zr_a=.34, zr_b=.38, zr_c=.96, vrij_a=0., vrij_v=0., vrij_l=0., Px=0., voorlast=0., wacht=0.)
+
+
+def aanvullen(J):
+    """Een gegevensbestand van een oudere kern bruikbaar houden."""
+    J["gMaat"] = list(J["gMaat"]) + [LATER[k] for k in K.MAAT[len(J["gMaat"]):]]; J.setdefault("gZK", [0] * len(J["gZO"])); return J
+
+
 class Gang:
     def __init__(s, gegevens, terrein, maat=None):
-        s.J = J = json.loads(Path(gegevens).read_text(encoding="utf8")); s.t = terrein; s.vast = {k: ([V(*q) for q in J[k]] if t[0] == "V" else list(J[k])) for k, t in K.GVAST.items()}; s.nz = len(J["gZO"])
+        s.J = J = aanvullen(json.loads(Path(gegevens).read_text(encoding="utf8"))); s.t = terrein; s.vast = {k: ([V(*q) for q in J[k]] if t[0] == "V" else list(J[k])) for k, t in K.GVAST.items()}; s.nz = len(J["gZO"])
         for k, v in (maat or {}).items(): s.vast["gMaat"][K.MAAT.index(k)] = v
         o = lambda n: [V(0., 0., 0.) for _ in range(n)]; e = lambda n: [Q(0., 0., 0., 1.)] * n; nz = s.nz
         s.g = dict(gLos=[0] * 4, gS=[0.] * 4, gT=[.5] * 4, gTel=[0] * 4, gVP=o(4), gVN=o(4), gVY=[0.] * 4, gAP=o(4), gAN=o(4), gAY=[0.] * 4, gDP=o(4), gDN=o(4), gDY=[0.] * 4, gHo=[0.] * 4, gRol=[0.] * 4, gRl=[0.] * 4, gLast=[0.] * 4, gDruk=[1.] * 4, gRek=[0.] * 4, gUit=[0.] * 4, gDF=o(4), gDV=o(4), gRP=o(9), gRQ=e(9), gPP=o(24), gPQ=e(24), gSC=o(4), gZX=o(nz), gZV=o(nz), gZR=e(nz), gZB=o(nz), gHk=[0.] * 16, gAct=[0.] * 16)

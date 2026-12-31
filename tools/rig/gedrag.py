@@ -119,6 +119,8 @@ class Brein:
         """Draait de kop niet verder dan de slagtanden toelaten. De kop neemt 85% van de blik voor zijn rekening (leven.py); hij kijkt dan dus minder ver opzij."""
         z = s.z; ruim = lambda f: s.tandruimte(z["x"], z["y"], z["koers"], klem(f * .85, -.9, .9))
         if ruim(0.) > 2.5: return blik
+        b = s.tussen()
+        if b and b[2] < .4: return (klem(blik[0], -.08, .08), *blik[1:]) if blik else (0., -.05)          # een paal tussen de tanden: kop recht tot hij erachter weg is, ook tijdens het achteruit lopen
         if not blik: return None if min(ruim(.4), ruim(-.4)) > .12 else (0., -.05)          # ook zonder doel dwaalt de kop wat
         goed = 0.
         for u in (.1, .2, .3, .4, .55, .7, .85, 1.):          # de hele zwaai telt, niet alleen waar hij uitkomt
