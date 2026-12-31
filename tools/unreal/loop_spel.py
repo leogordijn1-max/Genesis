@@ -131,7 +131,7 @@ def reeks():
         verder = p.stap(); film = O["soort"] == "film"
         if film:
             Z["v"].zet(q.get("beeld", "zij"), dt, p.t < q.get("van", 0.) - .5)
-            if q.get("van", 0.) - 1e-6 <= p.t < q.get("tot", 99.) - 1e-6 and f0 % om == 0: n = f"b{len(Z['log']):05d}"; Z["log"].append([n, Z["n"], round(p.t, 3)]); B.cmd(f'Shot filename="{(UIT / (n + ".png")).as_posix()}"')
+            if q.get("van", 0.) - 1e-6 <= p.t < q.get("tot", 99.) - 1e-6 and f0 % max(om // q.get("traag", 1), 1) == 0: n = f"b{len(Z['log']):05d}"; Z["log"].append([n, Z["n"], round(p.t, 3)]); B.cmd(f'Shot filename="{(UIT / (n + ".png")).as_posix()}"')
         if not verder or p.t >= q.get("tot", 99.): Z["uit"][q["proef"]] = Z["rec"]; Z["p"] = None; Z["n"] += 1
         return True
     S.bewaak(tik)

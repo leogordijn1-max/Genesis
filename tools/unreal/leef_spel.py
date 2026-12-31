@@ -92,7 +92,7 @@ def film():
             d = Z["D"][0]; r = d.d.regie; k = d.k; lok = lambda p: [round(v, 3) for v in (*d.d.brein.lokaal(p[0], p[1]), p[2] - d.z)]; Z.setdefault("ged", []).append(dict(t=round(t, 2), wat=d.d.brein.stapnaam, doen=d.d.doen.wat, k=[round(v, 2) for v in (k.x, k.y, k.koers, d.z)], voer=d.d.i, **(dict(a=lok(r.d["voer"]["a"]), b=lok(r.d["voer"]["b"]), staat=r.d["voer"]["staat"], punt=lok([v * d.m for v in d.l.rijen("P", 3)[-1]]), raak=[round(v, 3) for v in d.l.getal("RAAK")], hoek=[round(v, 2) for v in d.l.getal("HOEK")], doel=lok(d.u["slurf"]["doel"]), n=d.l.rig().get_variable_as_string("n_ding"), dia=d.l.rig().get_variable_as_string("DIA")[:60]) if r else {})))
         if q["van"] - .7 <= t:
             n = next((c for t0, c in reversed(q.get("beelden", [])) if t >= t0), q.get("beeld", "schuin")); wis = n != Z.get("cam") or f == int((q["van"] - .7) / dt) + 1; Z["cam"] = n; Z["v"].zet(tuple(n) if isinstance(n, list) else n, dt, wis)
-            if q["van"] - 1e-6 <= t < q["tot"] - 1e-6 and f % om == 0: b = f"b{len(Z['log']):05d}"; Z["log"].append([b, Z["n"], round(t, 3)]); B.cmd(f'Shot filename="{(UIT / (b + ".png")).as_posix()}"')
+            if q["van"] - 1e-6 <= t < q["tot"] - 1e-6 and f % max(om // q.get("traag", 1), 1) == 0: b = f"b{len(Z['log']):05d}"; Z["log"].append([b, Z["n"], round(t, 3)]); B.cmd(f'Shot filename="{(UIT / (b + ".png")).as_posix()}"')
         if t >= q["tot"]: Z.setdefault("ged", []).append([d.d.brein.log for d in Z["D"]]); [d.vast.clear() for d in Z["D"]]; [x.detach_from_actor(unreal.DetachmentRule.KEEP_WORLD, unreal.DetachmentRule.KEEP_WORLD, unreal.DetachmentRule.KEEP_WORLD) for x in Z["W"].voer]; Z["st"] = None; Z["n"] += 1
         return True
     S.bewaak(tik)

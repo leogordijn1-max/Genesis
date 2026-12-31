@@ -38,8 +38,8 @@ class Leefdier:
         if "greep" in s.merk: s.log.append((round(s.t, 2), "greep", s.greep))
         if "mond" in s.merk and s.greep: s.log.append((round(s.t, 2), "mond", round(s.bek_af(), 3)))
         l = s.leven.stap(dt, v=v, last=last, alert=u["alert"], moe=u["moe"], blik=u["blik"], kop=None if kopx is None else (None if kopx > -.05 else .0, kopx), kauwt=u["kauwt"], mond=mond, geluid=u["blik"][0] if u["blik"] and u["alert"] > .4 else None)
-        obst = [((bx, by, z), (bx, by, z + max(h - r * .8, .2)), r * .93, 3) for bx, by, r, h in s.W.BLOK if math.hypot(bx - x, by - y) < r + 4.2][:4]
-        obst += [((q.x + q.l * q.s, q.y - q.l * q.c, z + q.r * .85), (q.x - q.l * q.s, q.y + q.l * q.c, z + q.r * .85), q.r, 3) for q in s.W.STAMMEN if math.hypot(q.x - x, q.y - y) < 6.5]
+        g_ = s.brein.k.w.grond; obst = [((bx, by, g_(bx, by)), (bx, by, g_(bx, by) + max(h - r * .8, .2)), r * .93, 3) for bx, by, r, h in s.W.BLOK if math.hypot(bx - x, by - y) < r + 4.2][:4]
+        obst += [((q.x + q.l * q.s, q.y - q.l * q.c, g_(q.x + q.l * q.s, q.y - q.l * q.c) + q.r * .85), (q.x - q.l * q.s, q.y + q.l * q.c, g_(q.x - q.l * q.s, q.y + q.l * q.c) + q.r * .85), q.r, 3) for q in s.W.STAMMEN if math.hypot(q.x - x, q.y - y) < 6.5]
         d = s.regie.d["voer"] if s.regie else None; g = [] if d is None or d["staat"] == "bek" else [(d["la"], d["lb"], d["r"], 1.) if d["staat"] == "vast" else (d["a"], d["b"], d["r"], 0.)]
         return dict(u, gang=l["gang"], krom=l["krom"], hoek=l["hoek"], adem=l["adem"], inspanning=l["inspanning"], leef=u, slurf={k: q for k, q in w.items()}, obstakels=obst, grijp=g)
     def in_bek(s, diep):

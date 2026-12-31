@@ -1,6 +1,6 @@
 """Zoekt een begaanbare weg voor een groot dier: A* over een raster, daarna strakgetrokken en aangeboden als punten. Gewoon Python zonder pakketten.
 
-K = Kaart(wereldmodule, breed=1.25, helling=.32)      breed: halve ruimte die het lijf met slagtanden nodig heeft
+K = Kaart(wereldmodule, breed=1.55, helling=.32)      breed: halve ruimte die het lijf met slagtanden nodig heeft; de slagtanden zijn hier breder (1,36 m) dan de buik
 z = K.zoek((x0, y0), (x1, y1)); for _ in z: ...; z.weg      z is een zoektocht in kleine stukjes, zodat het spel geen beeld overslaat. z.weg = [(x, y), ...] of None als er niets past
 Een opening smaller dan 2 x breed is dus dicht. Hellingen, sneeuw, stenen en stammen kosten extra; te steil is verboden.
 """
@@ -9,7 +9,7 @@ import heapq, math
 
 class Kaart:
     STAP = .75
-    def __init__(s, W, breed=1.25, helling=.32, rand=None):
+    def __init__(s, W, breed=1.55, helling=.32, rand=None):
         s.W, s.breed, s.w = W, breed, W.Wereld(); s.r = rand or W.RAND; s.n = int(2 * s.r / s.STAP) + 1; n = s.n; s.kost = [0.] * (n * n); H = [[s.w.grond(*s.plek(i, j)) for j in range(n)] for i in range(n)]
         for i in range(n):
             for j in range(n):

@@ -52,7 +52,7 @@ class Regie:
         for n, d in s.d.items():
             if d.get("vast"): continue
             i = N - 2 if d.get("grijp") else max(d.get("knoop", N - 4), 0)
-            if d.get("grijp"): h, q = af(P[N], d["a"], d["b"]); greep = min(raak[0], raak[1]) > 0. and h < .072 + d["r"] * .5
+            if d.get("grijp"): h, q = af(P[N], d["a"], d["b"]); greep = (max if d["staat"] == "vast" else min)(raak[0], raak[1]) > 0. and h < .072 + d["r"] * .5          # pakken vraagt vinger en duim; daarna houdt een van beide het vast, want de lip duwt de duim soms een paar mm los
             else: m = [k for k in range(N + 1) if af(P[k], d["a"], d["b"])[0] < R[k] + d["r"] + d.get("marge", 0.) + .018]; greep = len(m) >= 4 and s.omvat(P, m, d) > d.get("omvat", 150)
             hart = P[i] if d.get("grijp") else tuple(sum(P[k][x] for k in range(i - 2, i + 3)) / 5 for x in range(3))          # een omwikkeld ding hangt aan vijf knopen samen, anders duwt het zijn eigen houvast weg
             d["teller"] = min(d["teller"] + 1, 16) if greep else max(d["teller"] - 1, 0)

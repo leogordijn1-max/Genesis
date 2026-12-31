@@ -33,8 +33,17 @@ def af(a, b, c, d):
 POOT = {("achter", "boven"): .24, ("achter", "onder"): .20, ("voor", "boven"): .20, ("voor", "onder"): .17}          # straal van de huid, iets krap, m
 
 
+def tanden(W_, M, V_):
+    """Kleinste ruimte (m) tussen de slagtanden en het harde spul (rotsen en palen, geen struiken). Min = erin. V_: punten (n, 4) in de ruimte van het kopbot, met straal."""
+    K = M["kop"]; Q = V_[:, :3] @ K[:3, :3].T + K[:3, 3]; d = 9.
+    for bx, by, r, h in W.ROTSEN + W.PALEN:
+        if math.hypot(Q[0, 0] - bx, Q[0, 1] - by) > r + 5: continue
+        z0 = W_.w.grond(bx, by); a = np.clip((Q[:, 2] - z0) / h, 0, 1.2); vorm = np.where(a < 1, 1. if r < .4 else np.sqrt(np.maximum(1 - a ** 3.2, 0)) * (1 - .18 * a), -9.); d = min(d, float((np.hypot(Q[:, 0] - bx, Q[:, 1] - by) - r * vorm - V_[:, 3]).min()))
+    return d
+
+
 def een(a):
-    gang, slurf, zaad, o = a; W_ = Wereldproef(gang, slurf, zaad, start=tuple(map(float, o["start"].split(","))) if "start" in o else None); g, d = W_.g, W_.d; dt = 1 / 60; F = []; laatst = {}; t0 = time.time(); m = collections.defaultdict(float); m["poot_cm"] = m["slurf_grond_mm"] = 99.; vorig = None; T = []; R = W_.sl.vast["R"]; W_.d.brein.nood.update({q: float(v) for q, v in (r.split(":") for r in o.get("nood", "").split(",") if r)}); rec = collections.defaultdict(list)
+    gang, slurf, zaad, o = a; W_ = Wereldproef(gang, slurf, zaad, start=tuple(map(float, o["start"].split(","))) if "start" in o else None); g, d = W_.g, W_.d; dt = 1 / 60; F = []; laatst = {}; t0 = time.time(); m = collections.defaultdict(float); m["poot_cm"] = m["slurf_grond_mm"] = 99.; vorig = None; T = []; R = W_.sl.vast["R"]; TAND = np.array([[*(np.array(c["a"]) * (1 - u) + np.array(c["b"]) * u), c["r"]] for c in W_.sl.J["caps"] if c["bot"] == "kop" for u in (0., .33, .67, 1.)]); m["tand_cm"] = 99.; W_.d.brein.nood.update({q: float(v) for q, v in (r.split(":") for r in o.get("nood", "").split(",") if r)}); rec = collections.defaultdict(list)
     def fout(wat, hoeveel):
         if W_.t - laatst.get(wat, -9) > 3: F.append(dict(t=round(W_.t, 2), wat=wat, hoeveel=round(float(hoeveel), 3), x=round(W_.k.x, 1), y=round(W_.k.y, 1), gedrag=d.brein.stapnaam, zaad=zaad))
         laatst[wat] = W_.t
@@ -43,6 +52,7 @@ def een(a):
         if f > 60:
             los = g.g["gLos"]; r = max(q for q, l in zip(g.g["gRek"], los) if not l); m["rek"] = max(m["rek"], r); r > 1.06 and fout("poot te kort", r); G_ = np.array([tuple(q) for q in g.g["gPP"]]).reshape(4, 6, 3)
             if f % 4 == 0:
+                e = tanden(W_, M, TAND); m["tand_cm"] = min(m["tand_cm"], e * 100); e < -.02 and fout("slagtand in voorwerp", e)
                 for i, j, w in ((0, 2, "achter"), (1, 3, "voor")):
                     e = min(af(G_[i, 2], G_[i, 3], G_[j, 2], G_[j, 3]) - 2 * POOT[w, "onder"], af(G_[i, 3], G_[i, 5], G_[j, 3], G_[j, 5]) - 2 * POOT[w, "onder"] - .04); m["poot_cm"] = min(m["poot_cm"], e * 100); e < -.03 and fout("poten raken", e)
                 for i, q in enumerate(g.g["gVP"]): z = W_.w.hoogte(q.x, q.y) - q.z; m["voet_onder_mm"] = max(m["voet_onder_mm"], z * 1e3); z > .03 and fout("voet onder grond", z)

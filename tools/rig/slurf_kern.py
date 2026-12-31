@@ -172,8 +172,11 @@ def stap(N, dt, kop_p, kop_q, krul, krul_punt, zwaai, draai_, rek, golf_x, golf_
         P[N] = p
     # ---- 6 snelheid met wrijving, en de schaal per stuk
     for i in range(N + 1):
-        v = P[i] - S[i]; m = lengte(v)
-        if m > 5.1 * dt: v = v * (5.1 * dt / m); P[i] = S[i] + v          # een slurfpunt haalt ongeveer 5 m/s; sneller is altijd een terugslag van contact
+        v = P[i] - S[i]; n = PL[i]; g = kies(DR[i] > 0., max(dot(v, n), 0.), 0.); t = v - n * g; m = lengte(t); d1 = min(lengte(W[i]) + 45. * dt, 3.) * dt          # optrekken met hooguit 45 m/s2 tot 3 m/s: klapt de vorm om, dan zwaait de punt in plaats van te springen. Wegduwen door contact blijft vrij
+        if m > d1: t = t * (d1 / m)
+        v = t + n * g; m = lengte(v)
+        if m > 5.1 * dt: v = v * (5.1 * dt / m)
+        P[i] = S[i] + v
         if DR[i] > 0.: n = PL[i]; g = dot(v, n); t = v - n * g; m = lengte(t); t = t * (1. - min(1., wrijving * (DR[i] + .002) / max(m, 1e-6))); P[i] = kies(i > 0, S[i] + n * g + t, P[i]); v = t + n * max(g, 0.) * .2
         W[i] = v * (1. / dt)
     for i in range(N):          # een stuk wordt nooit korter dan 88% of langer dan 114%, ook niet als contact en snelheidsgrens elkaar tegenwerken

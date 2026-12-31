@@ -16,7 +16,7 @@ NAMEN = {"staan": "rustig stilstaan", "kijken": "omgeving bekijken", "wandelen":
 class Brein:
     def __init__(s, geest, W, kaart, zaad=0, eigen=None):
         s.g, s.W, s.k = geest, W, kaart; s.r = random.Random(zaad * 13 + 1); s.e = dict(tempo=1., nieuws=1., schrik=1., eetlust=1.) | (eigen or {}); r = s.r
-        s.nood = dict(honger=r.uniform(.3, .6), dorst=r.uniform(0, .3), rust=r.uniform(0, .3), nieuws=r.uniform(.3, .7), energie=0.); s.t = 0.; s.alert = 0.; s.gedrag, s.sinds, s.stapnaam = "staan", 0., "staan"; s.gedaan = {}; s.gezien = {}; s.mislukt = {}; s.voer = {}; s.log = []; s.wens = dict(v=0., draai=0., zij=0., nood=False); s.blik = None; s.kauwt = 0.; s.moe = 0.; s.slurf = None; s.doel = None; s.weg = []; s.bezig = None; s.kans = 0.; s.punt = None; s.stil_op = (0., 0., 0.); s.prikkel = None; s.gewend = {}; s.vast = 0; s.route_n = 0; s.recent = []; s.opzij = None; s.hervat = None; s.plan = []; s.wie = zaad          # plan: gedragingen die eerst aan de beurt komen (demonstratie, proeven)
+        s.nood = dict(honger=r.uniform(.3, .6), dorst=r.uniform(0, .3), rust=r.uniform(0, .3), nieuws=r.uniform(.3, .7), energie=0.); s.t = 0.; s.alert = 0.; s.uitwijk = None; s.gedrag, s.sinds, s.stapnaam = "staan", 0., "staan"; s.gedaan = {}; s.gezien = {}; s.mislukt = {}; s.voer = {}; s.log = []; s.wens = dict(v=0., draai=0., zij=0., nood=False); s.blik = None; s.kauwt = 0.; s.moe = 0.; s.slurf = None; s.doel = None; s.weg = []; s.bezig = None; s.kans = 0.; s.punt = None; s.stil_op = (0., 0., 0.); s.prikkel = None; s.gewend = {}; s.vast = 0; s.route_n = 0; s.recent = []; s.opzij = None; s.hervat = None; s.plan = []; s.wie = zaad          # plan: gedragingen die eerst aan de beurt komen (demonstratie, proeven)
         for i, q in enumerate(W.VOER): s.voer[i] = dict(x=q[0], y=q[1], koers=q[2], wat=q[3], op=False)
     # ---- hulpjes
     def meld(s, naam, **k):
@@ -36,8 +36,20 @@ class Brein:
             if "klaar" in M: return M
             yield
     # ---- lopen
+    def tussen(s):
+        """Iets hards dat binnen de zwaai van de slagtanden voor hem staat, of None."""
+        return next((b for b in getattr(s.W, "HARD", ()) if math.hypot(b[0] - s.z["x"], b[1] - s.z["y"]) < b[2] + 4.2 and abs(s.richting(b[0], b[1])) < 1.1), None) if getattr(s.g, "TANDEN", ()) else None
+    def vrijmaken(s):
+        """Staat er iets hards binnen de zwaai van de slagtanden, dan eerst achteruit, met dat ding midden tussen de tanden. Meteen draaien zou er een tand doorheen halen."""
+        e = s.t + 9.
+        while (b := s.tussen()) and s.t < e:
+            c, n = math.cos(s.z["koers"]), math.sin(s.z["koers"]); f = s.richting(b[0], b[1])
+            if not s.k.vrij(s.z["x"] + 1.3 * c, s.z["y"] + 1.3 * n): break
+            s.wens = dict(v=-.45 if abs(f) < .16 else -.12, draai=klem(f * .9, -.2, .2), zij=0., nood=False); yield
+        s.stop()
     def draai_naar(s, h, marge=.12, tot=14.):
         """Draai op de plaats tot de koers klopt."""
+        if abs(hoek(h - s.z["koers"])) > max(marge, .3): yield from s.vrijmaken()
         e = s.t + tot
         while abs(hoek(h - s.z["koers"])) > marge and s.t < e: f = hoek(h - s.z["koers"]); s.wens = dict(v=0., draai=klem(f * 1.1, -.26, .26), zij=0., nood=False); s.blik = (klem(f, -.9, .9), -.05); yield
         s.stop()
@@ -46,7 +58,7 @@ class Brein:
         zt = s.k.zoek((s.z["x"], s.z["y"]), doel); s.route_n += 1
         for _ in zt: s.stop(); yield
         if not zt.weg: return False
-        s.weg = list(zt.weg)
+        s.weg = list(zt.weg); yield from s.vrijmaken()
         if eind is not None: s.weg = s.weg[:-1] + ([p] if (p := (doel[0] + 3.2 * math.cos(eind), doel[1] + 3.2 * math.sin(eind))) and s.k.vrij(*p) and math.dist((s.z["x"], s.z["y"]), doel) > 4.5 else []) + [doel]          # ervoor een aanlooppunt, zodat hij al goed staat
         t0 = s.t; vast = (s.t, s.z["x"], s.z["y"], s.z["koers"]); drift = s.r.uniform(.94, 1.06) * s.e["tempo"]; pogingen = 0
         while s.weg:
@@ -85,14 +97,44 @@ class Brein:
                 continue
             goed = 0.; h = -math.atan2(ey, -plek[0]) if abs(ey) > .16 else 0.; s.wens = dict(v=klem(ex * .9, -.30, .42) if abs(ex) > .06 else 0., draai=klem(h * 1.5, -.16, .16), zij=klem(ey * 1.2, -.16, .16) if abs(ey) > .05 and abs(ey) <= .30 else 0., nood=False); s.kijk(x, y, .1); yield
         s.stop(); return abs(ex) < g.SPELING[0] * 1.6 and abs(ey) < g.SPELING[1] * 1.6
+    def tandruimte(s, x, y, koers, kop=0.):
+        """Kleinste afstand (m) tussen de slagtanden en iets hards als het dier zo zou staan en zijn kop zo ver draait (rad, links +). Zonder TANDEN in het profiel: altijd ruimte."""
+        T = getattr(s.g, "TANDEN", ()); c, n = math.cos(koers), math.sin(koers); d = 9.; ck, nk = math.cos(kop), math.sin(kop); X = -1.45          # nek
+        for bx, by, r, h in getattr(s.W, "HARD", ()):
+            dx, dy = bx - x, by - y
+            if dx * dx + dy * dy > (r + 5.) ** 2: continue
+            a, b = dx * c + dy * n, -dx * n + dy * c; a, b = X + (a - X) * ck + b * nk, abs(-(a - X) * nk + b * ck); d = min(d, min(math.hypot(a - p, b - q) for p, q, _ in T) - r - T[0][2]) if T else d
+        return d
+    def tandwacht(s, dt):
+        """Kijkt een seconde vooruit. Zou een slagtand iets raken, dan kiest hij voor even een andere beweging: rechtdoor, stilstaan of achteruit."""
+        w, z = s.wens, s.z; h = z["koers"]
+        if s.uitwijk and s.t < s.uitwijk[1]: s.wens = dict(s.uitwijk[0]); return
+        s.uitwijk = None
+        if not (w["v"] or w["draai"] or w["zij"]): return
+        def na(v, d, zij=0.): k = h + d * .6; return s.tandruimte(z["x"] - (v * math.cos(k) + zij * math.sin(k)) * 1.2, z["y"] - (v * math.sin(k) - zij * math.cos(k)) * 1.2, h + d * 1.2)
+        nu, straks = s.tandruimte(z["x"], z["y"], h), na(w["v"], w["draai"], w["zij"])
+        if straks > .15 or straks >= nu: return
+        d = w["draai"]; K = [(0., d), (0., d * .5), (-.4, 0.), (-.4, d * .7), (0., -d), (-.4, -d), (w["v"], 0.), (min(w["v"], .4), -d)]; q = max(K, key=lambda q: min(na(*q), .3) - (.12 if q[0] > 0 else 0.)); s.uitwijk = (dict(v=q[0], draai=q[1], zij=0., nood=False), s.t + .7); s.wens = dict(s.uitwijk[0])
+    def kopwacht(s, blik):
+        """Draait de kop niet verder dan de slagtanden toelaten. De kop neemt 85% van de blik voor zijn rekening (leven.py); hij kijkt dan dus minder ver opzij."""
+        z = s.z; ruim = lambda f: s.tandruimte(z["x"], z["y"], z["koers"], klem(f * .85, -.9, .9))
+        if ruim(0.) > 2.5: return blik
+        if not blik: return None if min(ruim(.4), ruim(-.4)) > .12 else (0., -.05)          # ook zonder doel dwaalt de kop wat
+        goed = 0.
+        for u in (.1, .2, .3, .4, .55, .7, .85, 1.):          # de hele zwaai telt, niet alleen waar hij uitkomt
+            if ruim(blik[0] * u) < .16: break
+            goed = u
+        return (blik[0] * goed, *blik[1:])
     def standplaats(s, x, y, koersen, af=None):
         """Waar moet het lijf staan om bij (x, y) te kunnen? Kiest uit de koersen de beste vrije plek, of geeft None: dan kan het niet."""
         px, py = s.g.REIK if af is None else (-af, -.05); K = []
         for h in koersen:
             c, n = math.cos(h), math.sin(h); a, b = x - (px * c - py * n), y - (px * n + py * c)
             if max(abs(a), abs(b)) > s.W.RAND - 1 or not s.k.vrij(a, b): continue
-            if s.k.ruimte(a - 1.9 * c, b - 1.9 * n) < (-.55 if af is None else -2.2) or s.k.ruimte(a + .9 * c, b + .9 * n) < -.2: continue          # kop met slagtanden en achterhand moeten er ook passen
-            K.append((math.hypot(a - s.z["x"], b - s.z["y"]) + 2.2 * abs(hoek(h - math.atan2(s.z["y"] - y, s.z["x"] - x))), a, b, h))
+            if s.k.ruimte(a - 1.9 * c, b - 1.9 * n) < (-.85 if af is None else -2.5) or s.k.ruimte(a + .9 * c, b + .9 * n) < -.5 or s.tandruimte(a, b, h) < .06: continue          # kop met slagtanden en achterhand moeten er ook passen
+            hoog = abs(s.k.w.grond(x, y) - s.k.w.grond(a, b))
+            if af is None and hoog > getattr(s.g, "HOOGTE", 9.): continue          # te hoog of te laag voor de slurf
+            K.append((hoog * 12 + math.hypot(a - s.z["x"], b - s.z["y"]) + 2.2 * abs(hoek(h - math.atan2(s.z["y"] - y, s.z["x"] - x))), a, b, h))
         return min(K)[1:] if K else None
     # ---- gedragingen
     def _staan(s): s.meld("staan"); yield from s.sta_stil(); yield from s.wacht(s.r.uniform(4, 11))
@@ -122,16 +164,20 @@ class Brein:
     def _onderzoeken(s):
         K = [(q, i) for i, q in enumerate(s.W.BEKIJK) if s.t - s.gezien.get(i, -999) > 260 and s.t - s.mislukt.get(("b", i), -999) > 400]
         if not K: yield from s._kijken(); return
-        q, i = min(K, key=lambda k: math.hypot(k[0][0] - s.z["x"], k[0][1] - s.z["y"]) + s.r.uniform(0, 10)); straal = next((b[2] for b in s.W.BLOK if math.dist(b[:2], q[:2]) < .1), .2); af = straal + 2.85 if straal > .3 else 2.85; s.doel = q[:2]
+        q, i = min(K, key=lambda k: math.hypot(k[0][0] - s.z["x"], k[0][1] - s.z["y"]) + s.r.uniform(0, 10)); straal = next((b[2] for b in s.W.BLOK if math.dist(b[:2], q[:2]) < .1), .2); rots = q[3] == "rots"; af = straal + 4.15 if rots else straal + 2.85 if straal > .3 else 2.85; s.doel = q[:2]
         e = s.t + s.r.uniform(.8, 1.8); s.meld("kiezen", doel=q[3])
         while s.t < e: s.kijk(*q[:3]); yield
         p = s.standplaats(q[0], q[1], [k * math.pi / 8 for k in range(16)], af)
         if p is None: s.mislukt["b", i] = s.t; s.meld("ontwijken", doel=q[3], reden="geen plek om te staan"); return
-        s.meld("elders"); ok = yield from s.loop(p[:2], s.g.SNELHEID["wandel"], .7, p[2])
+        s.meld("elders"); paal = any(math.dist(b[:2], q[:2]) < .1 for b in getattr(s.W, "HARD", ())) and not rots; p1 = (p[0] + 2.6 * math.cos(p[2]), p[1] + 2.6 * math.sin(p[2])) if paal else p[:2]          # tussen de slagtanden past iets smals alleen als hij er recht op af loopt
+        ok = yield from s.loop(p1, s.g.SNELHEID["wandel"], .7, p[2])
         if not ok: s.mislukt["b", i] = s.t; return
-        yield from s.draai_naar(math.atan2(s.z["y"] - q[1], s.z["x"] - q[0]), .10); yield from s.schuif(q[0], q[1], (-af, -.05), 14.); yield from s.sta_stil(); s.meld("onderzoeken", doel=q[3]); s.gezien[i] = s.t; x, y = s.lokaal(q[0], q[1]); e = s.t + s.r.uniform(.8, 2.)
+        yield from s.draai_naar(math.atan2(s.z["y"] - q[1], s.z["x"] - q[0]), .10); yield from s.schuif(q[0], q[1], (-af, -.05), 22. if paal else 14.); yield from s.sta_stil(); s.meld("onderzoeken", doel=q[3]); s.gezien[i] = s.t; x, y = s.lokaal(q[0], q[1]); e = s.t + s.r.uniform(.8, 2.)
         while s.t < e: s.kijk(*q[:3]); yield
-        s.punt = q[:3]; h = klem(q[2], .25, 1.25); yield from s.slurf_af("aanraken", punt=(max(x + straal, -3.15), klem(y, -.4, .3), h)); s.punt = None
+        s.punt = q[:3]; h = klem(q[2], .25, 1.25)
+        if rots: yield from s.slurf_af("ruiken", hoog=h + .25, opzij=klem(y, -.4, .3))          # de slagtanden steken verder uit dan de slurf reikt: een rots ruikt hij van een afstand
+        else: yield from s.slurf_af("aanraken", punt=(max(x + straal, -3.15), klem(y, -.4, .3), h))
+        s.punt = None
         s.meld("ontspannen"); s.nood["nieuws"] *= .25; yield from s.wacht(s.r.uniform(1, 3))
         if s.r.random() < .5: s.meld("tasten"); yield from s.slurf_af("tasten", n=s.r.randint(3, 5))
     def _tasten(s): yield from s.sta_stil(); s.meld("tasten"); s.blik = (0., -.5); yield from s.slurf_af("tasten", n=s.r.randint(3, 6)); s.nood["nieuws"] *= .6; s.meld("ontspannen"); yield from s.wacht(1.5)
@@ -185,7 +231,7 @@ class Brein:
         x, y = s.prikkel[1:3]; s.stop(); s.meld("luisteren"); s.alert = max(s.alert, .75 * s.e["schrik"]); yield from s.wacht(s.r.uniform(.15, .4)); e = s.t + s.r.uniform(3, 5.5); f = s.richting(x, y)
         while s.t < e:
             s.blik = (klem(s.richting(x, y), -1.3, 1.3), 0.)
-            if abs(f) > 1.1 and abs(s.richting(x, y)) > .5 and s.t > e - 4: s.wens = dict(v=0., draai=klem(s.richting(x, y), -.2, .2), zij=0., nood=False)
+            if abs(f) > 1.1 and abs(s.richting(x, y)) > .5 and s.t > e - 4 and not s.tussen(): s.wens = dict(v=0., draai=klem(s.richting(x, y), -.2, .2), zij=0., nood=False)
             else: s.stop()
             yield
         yield from s._herstellen()
@@ -194,7 +240,7 @@ class Brein:
         while s.prikkel and s.prikkel[0] == "beweging":
             x, y = s.prikkel[1:3]; f, d = s.richting(x, y), math.hypot(x - s.z["x"], y - s.z["y"]); s.blik = (klem(f, -1.2, 1.2), -.12)
             if d < 7 and eerst and s.nood["honger"] < 2: eerst = False; s.meld("alert"); s.alert = 1.
-            s.wens = dict(v=-.4 if d < 5 and abs(f) < 1. else 0., draai=klem(f * .5, -.22, .22) if abs(f) > .55 else 0., zij=0., nood=False); yield
+            s.wens = dict(v=-.4 if d < 5 and abs(f) < 1. else 0., draai=klem(f * .5, -.22, .22) if abs(f) > .55 and not s.tussen() else 0., zij=0., nood=False); yield
         yield from s._herstellen()
     def _herstellen(s):
         s.stop(); s.meld("herstellen"); e = s.t + s.r.uniform(2.5, 5)
@@ -245,6 +291,6 @@ class Brein:
             s.wissel(s.plan.pop(0) if s.plan else max(S, key=S.get)); s.keuze = S
             try: next(s.bezig)
             except StopIteration: pass
-        s.wijk(dt)
+        s.wijk(dt); s.tandwacht(dt)
         if s.opzij: s.opzij = s.opzij if s.t < s.opzij[2] else None
-        return dict(wens=s.wens, blik=(klem(s.richting(*s.opzij[:2]), -1.2, 1.2), 0.) if s.opzij else s.blik, alert=s.alert, moe=s.moe, kauwt=s.kauwt, slurf=s.slurf, gedrag=NAMEN[s.stapnaam])
+        return dict(wens=s.wens, blik=s.kopwacht((klem(s.richting(*s.opzij[:2]), -1.2, 1.2), 0.) if s.opzij else s.blik), alert=s.alert, moe=s.moe, kauwt=s.kauwt, slurf=s.slurf, gedrag=NAMEN[s.stapnaam])

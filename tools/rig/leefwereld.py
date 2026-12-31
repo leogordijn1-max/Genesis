@@ -31,9 +31,10 @@ ROTSEN = ((-7., -9., 1.3, 2.2), (-3.8, -11.6, 1.1, 1.7), (17., 5., 1.5, 2.6), (1
           (-33.6, -4., 1.0, 1.6), (-36.6, -2.6, 1.1, 1.8), (-37., -5.8, 1.0, 1.5), (-34.3, -7.2, 1.1, 1.7))          # de laatste vier staan zo dicht bij elkaar dat er niets breeds tussendoor kan
 STRUIKEN = ((-2., 12., .75, 1.3), (4.6, 13.4, .60, 1.0), (20., -4., .85, 1.4), (-18., 9., .70, 1.2), (12.5, 27., .65, 1.1), (-27., 28.5, .80, 1.3), (33., 14., .75, 1.2), (3., -27., .70, 1.2), (-6.5, -29., .85, 1.4))
 PALEN = ((-12., -3.5, .16, 2.6), (10., 9., .14, 2.3), (-22., 21., .17, 2.8), (21., -25., .15, 2.4))
+HARD = ROTSEN + PALEN          # hier mag geen slagtand in; door struiken mag het
 DOORGANG, SLALOM = ROTSEN + STRUIKEN, PALEN; BLOK = DOORGANG + SLALOM
 # takjes en vruchten: (x, y, koers van de lengte, wat). Bij de laatste twee kan het dier niet: tussen rotsen en vlak tegen een rots
-VOER = ((-6., 1.5, .3, "takje"), (3.5, 5.4, 1.7, "takje"), (12.5, -2., 2.4, "takje"), (-14.5, -14., .9, "takje"), (15.5, 15.8, 2.9, "takje"), (-20., 14.5, 1.1, "takje"), (0.5, -18.5, 2.1, "takje"), (26., 1.5, .5, "takje"), (-8., 21., 2.7, "takje"), (9., 32., 1.4, "takje"), (-30., -28., .2, "takje"), (18., -31., 1.9, "takje"), (-35.3, -4.8, .8, "takje"), (28.95, -16.15, 2.2, "takje"))
+VOER = ((-6., 1.5, .3, "takje"), (3.5, 5.4, 1.7, "takje"), (12.5, -2., 2.4, "takje"), (-14.5, -14., .64, "takje"), (15.5, 15.8, 2.9, "takje"), (-20., 14.5, 1.1, "takje"), (0.5, -18.5, 2.1, "takje"), (26., 1.5, .5, "takje"), (-8., 21., 2.7, "takje"), (9., 32., 1.4, "takje"), (-30., -28., .2, "takje"), (18., -31., 1.9, "takje"), (-35.3, -4.8, .8, "takje"), (28.95, -16.15, 2.2, "takje"))
 # plekken die de moeite waard zijn om te bekijken: (x, y, hoogte, wat)
 BEKIJK = ((-7., -9., .9, "rots"), (17., 5., 1.0, "rots"), (28., -14., 1.1, "rots"), (-2., 12., .8, "struik"), (20., -4., .8, "struik"), (-18., 9., .7, "struik"), (12., -20., .35, "stam"), (-14., 4., .35, "stam"), (-27., 28.5, .8, "struik"), (3., -27., .7, "struik"), (6., 20., .7, "rots"), (-12., -3.5, 1.2, "boompje"), (10., 9., 1.1, "boompje"), (-6.5, -29., .8, "struik"))
 WATER = ((-1., 29.5),)          # sneeuw als drinken: happen uit de strook

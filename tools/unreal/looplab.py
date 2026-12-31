@@ -44,10 +44,24 @@ def speel_genesis(*k):
     with gpuwacht.Wacht(): spel("leef_speel", uit, ["-FPS=60", "-BENCHMARK"] if toets else [], 200 if toets else 6 * 3600, 1920, vacht="400000", toets=toets, wereld="leef")
 
 
+def vakken(uit, L, log):
+    """Scenes met hetzelfde kenmerk `vak` (steeds drie: A, B, C) samen in een beeld: linksboven A, rechtsboven B, linksonder C, rechtsonder de poten van C op ware grootte."""
+    import OpenImageIO as oi, numpy as np
+    halve = lambda a: a.reshape(a.shape[0] // 2, 2, a.shape[1] // 2, 2, 3).mean((1, 3)); pad = lambda n: next(uit.glob(n + "*.png")); lees = lambda n: oi.ImageBuf(str(pad(n))).get_pixels(oi.UINT8)[:, :, :3].astype(np.float32); per = [[r for r in log if r[1] == i] for i in range(len(L))]; nieuw, Q, i = [], [], 0
+    while i < len(L):
+        if not L[i].get("vak"): nieuw += [[r[0], len(Q), r[2]] for r in per[i]]; Q.append(L[i]); i += 1; continue
+        for a, b, c in zip(*per[i:i + 3]):
+            A, B_, C_ = (lees(r[0]) for r in (a, b, c)); h, w = A.shape[:2]; y = int(h * .46); x = w // 4; u = np.concatenate([np.concatenate([halve(A), halve(B_)], 1), np.concatenate([halve(C_), C_[y:y + h // 2, x:x + w // 2]], 1)], 0); u[h // 2 - 1:h // 2 + 1] = 235; u[:, w // 2 - 1:w // 2 + 1] = 235
+            f = oi.ImageBuf(oi.ImageSpec(w, h, 3, oi.UINT8)); f.set_pixels(oi.ROI(0, w, 0, h, 0, 1, 0, 3), np.clip(u + .5, 0, 255).astype(np.uint8)); f.write(str(pad(a[0]))); [pad(r[0]).unlink() for r in (b, c)]; nieuw.append([a[0], len(Q), a[2]])
+        [p.unlink() for k in range(3) for r in per[i + k] for p in uit.glob(r[0] + "*.png") if r[0] not in {z[0] for z in nieuw}]; Q.append(L[i]); i += 3
+    return Q, nieuw
+
+
 def film(mp4, lijst, *k):
-    k = dict(q.split("=", 1) for q in k); fps = int(k.get("fps", 30)); L = json.loads(Path(lijst).read_text(encoding="utf8")); L = [dict(dict(tekst=PM.P[q["proef"]]["tekst"], van=0, tot=PM.P[q["proef"]]["duur"]) if "proef" in q else dict(tekst="", van=0), **q) for q in L]; n = sum(int(round((q["tot"] - q["van"]) * fps)) for q in L); uit = U.UIT / ("loop_film_" + Path(mp4).stem); t = time.time()
+    k = dict(q.split("=", 1) for q in k); fps = int(k.get("fps", 30)); L = json.loads(Path(lijst).read_text(encoding="utf8")); L = [dict(dict(tekst=PM.P[q["proef"]]["tekst"], van=0, tot=PM.P[q["proef"]]["duur"]) if "proef" in q else dict(tekst="", van=0), **q) for q in L]; n = sum(int(round((q["tot"] - q["van"]) * fps * q.get("traag", 1))) for q in L); uit = U.UIT / ("loop_film_" + Path(mp4).stem); t = time.time()
     with gpuwacht.Wacht(): spel("film", uit, ["-BENCHMARK", "-FPS=60"], 180 + n * 1.2 + 20 * len(L), int(k.get("breed", 1280)), fps=fps, vacht=k.get("vacht", "400000") if k.get("vacht") != "geen" else None, lijst=L, wereld=k.get("wereld", "loop"), soort_film=k.get("soort", ""), extra=[q for q in k.get("extra", "").split(";") if q])
     er = len(list(uit.glob("b*.png"))); print(f"{er}/{n} beelden in {time.time() - t:.0f}s"); log = json.loads((uit / "film.json").read_text())
+    if any(q.get("vak") for q in L): L, log = vakken(uit, L, log)
     for i, q in enumerate(L): q["van"], q["tot"] = 0, sum(1 for r in log if r[1] == i) / fps
     L2 = uit / "lijst.json"; L2.write_text(json.dumps(L), encoding="utf8"); Path(mp4).parent.mkdir(parents=True, exist_ok=True); Path(mp4).unlink(missing_ok=True); blender = os.environ.get("BLENDER") or str(sorted(Path("C:/Program Files/Blender Foundation").glob("*/blender.exe"))[-1]); r = subprocess.run([blender, "-b", "--factory-startup", "--python-exit-code", "1", "-P", str(H / "rig_film.py"), "--", str(mp4), str(uit), str(L2), str(fps)], capture_output=True, text=True, errors="replace"); print(mp4, Path(mp4).stat().st_size // 1024 if Path(mp4).is_file() else r.stdout[-900:] + r.stderr[-900:], "kB")
 
