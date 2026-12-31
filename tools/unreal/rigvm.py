@@ -1,10 +1,10 @@
 """Vertaalt een beperkte Python-functie naar rekenblokken van een Control Rig (RigVM). Draait binnen Unreal; er is geen C++-compiler nodig.
 
 vertaal(bp, bron, functie, vast={"N": 20}, leden={"P": "V[]", ...}) hangt de functie achter Forwards Solve. Meer dan een functie achter elkaar mag: roep vertaler.functie(...) opnieuw aan.
-Taal: f, i, b, V (vector), Q (draaiing) en arrays daarvan; + - * / vergelijken, and, min max abs sqrt sin cos exp en de vectorfuncties uit tools/rig/slurf_kern.py; for i in range(n); if/else; toekennen.
+Taal: f, i, b, V (vector), Q (draaiing) en arrays daarvan; + - * / vergelijken, and, min max abs sqrt sin cos exp en de vectorfuncties uit tools/rig/slurf_kern.py; for i in range(n); if/else; toekennen. Een eigen functie met alleen een return-regel wordt op de plek zelf uitgewerkt.
 Elke uitdrukking krijgt eigen blokken vlak voor de toekenning, dus de volgorde is precies die van Python. Een naam die van soort wisselt krijgt per soort een eigen variabele. Arrays van getallen zijn dubbel precies: schrijven naar een array van floats gaat in 5.9 zonder melding verloren.
 """
-import ast
+import ast, time
 import unreal
 
 PAD = {"f": "float", "i": "int32", "b": "bool", "V": "/Script/CoreUObject.Vector", "Q": "/Script/CoreUObject.Quat", "T": "/Script/CoreUObject.Transform", "K": "/Script/ControlRig.RigElementKey"}
@@ -12,7 +12,7 @@ CPP = {"f": ("float", None), "i": ("int32", None), "b": ("bool", None), "V": ("F
 M = "/Script/RigVM.RigVMFunction_Math"; X = "/Script/RigVM.RigVMFunction_"
 # naam: (blok, invoerpinnen, soorten, uitvoersoort, uitvoerpin)
 FN = dict(dot=("VectorDot", "A B", "VV", "f"), cross=("VectorCross", "A B", "VV", "V"), lengte=("VectorLength", "Value", "V", "f"), eenheid=("VectorUnit", "Value", "V", "V"), meng=("VectorLerp", "A B T", "VVf", "V"), inv=("QuaternionInverse", "Value", "Q", "Q"), draai=("QuaternionRotateVector", "Transform Vector", "QV", "V"), norm=("QuaternionUnit", "Value", "Q", "Q"),
-          tussen_vec=("QuaternionFromTwoVectors", "A B", "VV", "Q"), klem=("FloatClamp", "Value Minimum Maximum", "fff", "f"), sqrt=("FloatSqrt", "Value", "f", "f"), sin=("FloatSin", "Value", "f", "f"), cos=("FloatCos", "Value", "f", "f"), exp=("FloatExponential", "Value", "f", "f"), acos=("FloatAcos", "Value", "f", "f"), V=("VectorMake", "X Y Z", "fff", "V"), Q=("QuaternionMake", "X Y Z W", "ffff", "Q"))
+          tussen_vec=("QuaternionFromTwoVectors", "A B", "VV", "Q"), klem=("FloatClamp", "Value Minimum Maximum", "fff", "f"), sqrt=("FloatSqrt", "Value", "f", "f"), sin=("FloatSin", "Value", "f", "f"), cos=("FloatCos", "Value", "f", "f"), exp=("FloatExponential", "Value", "f", "f"), acos=("FloatAcos", "Value", "f", "f"), macht=("FloatPow", "A B", "ff", "f"), V=("VectorMake", "X Y Z", "fff", "V"), Q=("QuaternionMake", "X Y Z W", "ffff", "Q"))
 
 
 def getal(x, s): return str(int(x)) if s == "i" else (("True" if x else "False") if s == "b" else f"{x:.9f}")
@@ -20,8 +20,17 @@ def getal(x, s): return str(int(x)) if s == "i" else (("True" if x else "False")
 
 class Vertaler:
     def __init__(s, bp, vast=None, leden=None, grafiek=None):
-        s.bp, s.vast, s.leden, s.var = bp, dict(vast or {}), {}, set(); s.c = bp.get_controller_by_name("RigVMModel") or bp.get_controller(); s.n = s.x = 0; s.uit = None; s.lus = {}
+        s.bp, s.vast, s.leden, s.var = bp, dict(vast or {}), {}, set(); s.c = bp.get_controller_by_name("RigVMModel") or bp.get_controller(); s.n = s.x = 0; s.uit = None; s.lus = {}; s.hulp = {}; s.lokaal = []; s.klok = {}
+        if not isinstance(bp, Droog): s.c = Klokker(s.c, s.klok)
         for k, v in (leden or {}).items(): s.lid(k, v)
+        s.kosten, s.prijs, s.delen, s.fn = {}, {}, 0, ""
+    # ---- delen: elke verbinding laat Unreal de hele graaf op kringen nalopen, dus een graaf van 3000 blokken kost tien minuten en vijftien van 200 een halve
+    LIM = 220
+    def deel(s, B):
+        """Zet opdrachten in een eigen graaf met een eigen gebeurtenis en roept die hier aan."""
+        s.delen += 1; naam = f"deel_{s.delen}"; i = s.c.add_invoke_entry_node(naam, s.plek(), "", False).get_node_path(); e = s.uitvoer(i); s.keten(i, e, e); oud = s.c, s.uit, s.x; s.c = Klokker(s.bp.get_controller(s.bp.add_model(naam, False, False)), s.klok); s.x = 0; n = s.blok(X + "UserDefinedEvent"); assert s.c.set_pin_default_value(n + ".EventName", naam, True, False); s.uit = n + ".ExecutePin"; s.rij(B); s.c, s.uit, s.x = oud
+    def uitvoer(s, n): return "ExecuteContext" if isinstance(getattr(s.c, "_c", s.c), Droog) else next(p.get_name() for p in s.c.get_graph().find_node_by_name(n).get_pins() if "ExecuteContext" in p.get_cpp_type() or "ExecutePin" in p.get_cpp_type())
+    def prijs_van(s, B): return sum(s.prijs.get((s.fn, r.lineno, r.col_offset), 0) for r in B)
     # ---- variabelen
     def lid(s, naam, soort, waarde="", publiek=True):
         if naam in s.leden: return
@@ -52,9 +61,10 @@ class Vertaler:
         if w[0] == "i" and so == "f": return ("f", float(w[1])) if not isinstance(w[1], str) else ("f", s.reken(M + "IntToFloat", ["Value"], [w]))
         raise TypeError(f"{w} is geen {so}, regel {s.regel}")
     def lees(s, naam):
+        if s.lokaal and naam in s.lokaal[-1]: return s.lokaal[-1][naam]
         if naam in s.vast: v = s.vast[naam]; return ("i" if isinstance(v, int) else "f", v)
-        if naam in s.lus: return ("i", s.lus[naam])
-        v = s.nu.get(naam, naam); k = ("lees", v)
+        if naam in s.lus and not s.lus[naam].startswith("lus_"): return ("i", s.lus[naam])
+        v = s.lus.get(naam) or s.nu.get(naam, naam); k = ("lees", v)
         if v not in s.leden: raise NameError(f"{naam}, regel {s.regel}")
         if k not in s.cache: s.cache[k] = s.variabele(v, True) + ".Value"
         return (s.leden[v], s.cache[k])
@@ -65,7 +75,12 @@ class Vertaler:
             a = s.u(e.operand)
             if not isinstance(a[1], str): return (a[0], -a[1])
             return (a[0], s.reken(M + "FloatNegate", ["Value"], [a])) if a[0] == "f" else (a[0], s.reken(M + "VectorNegate", ["Value"], [a]))
-        if isinstance(e, ast.Attribute): a = s.u(e.value); return ("f", f"{a[1]}.{e.attr.upper()}")
+        if isinstance(e, ast.Attribute):
+            a = s.u(e.value)
+            if a[0] != "Q": return ("f", f"{a[1]}.{e.attr.upper()}")
+            k = ("deel", a, e.attr)          # een draaiing heeft geen losse pinnen; het inproduct met een eenheidsdraaiing geeft hetzelfde getal
+            if k not in s.cache: n = s.blok(M + "QuaternionDot"); s.leg(a, n + ".A"); assert s.c.set_pin_default_value(n + ".B", "(X=%d,Y=%d,Z=%d,W=%d)" % tuple(int(e.attr == q) for q in "xyzw"), True, False); s.cache[k] = n + ".Result"
+            return ("f", s.cache[k])
         if isinstance(e, ast.Subscript):
             a, i = s.u(e.value), s.u(e.slice); k = ("[]", a, i)
             if k not in s.cache: n = s.sjabloon("DISPATCH_RigVMDispatch_ArrayGetAtIndex(in Array,in Index,out Element)"); s.leg(a, n + ".Array"); s.leg(i, n + ".Index"); s.cache[k] = n + ".Element"
@@ -91,11 +106,23 @@ class Vertaler:
         if f == "kies":
             so = "V" if a[1][0] == "V" else ("Q" if a[1][0] == "Q" else "f"); c, o = CPP[so]; n = s.c.add_if_node(c, o or "", s.plek(), "", False).get_node_path(); s.n += 1; s.leg(a[0], n + ".Condition"); s.leg(s.naar(a[1], so), n + ".True"); s.leg(s.naar(a[2], so), n + ".False"); return (so, n + ".Result")
         if f in s.eigen: return s.eigen[f](s, a)
+        if f in s.hulp:          # functie van een regel: uitwerken op de plek zelf, met de argumenten als namen
+            h = s.hulp[f]; s.lokaal.append(dict(zip((q.arg for q in h.args.args), a)))
+            try: return s.u(h.body[0].value)
+            finally: s.lokaal.pop()
         b, p, so, uit = FN[f]; return (uit, s.reken(M + b, p.split(), [s.naar(q, w) for q, w in zip(a, so)]))
     eigen = {}
     # ---- opdrachten
     def blokken(s, B):
-        for r in B: s.regel, s.cache = r.lineno, {}; s.opdracht(r)
+        if s.prijs_van(B) <= s.LIM: return s.rij(B)
+        groep = []
+        for r in [*B, None]:
+            p = s.prijs_van([r]) if r else 0
+            if groep and (r is None or s.prijs_van(groep) + p > s.LIM): s.deel(groep); groep = []
+            if r and p > s.LIM and isinstance(r, (ast.For, ast.If)): s.rij([r])
+            elif r: groep.append(r)
+    def rij(s, B):
+        for r in B: s.regel, s.cache = r.lineno, {}; n = s.n; s.opdracht(r); s.kosten[(s.fn, r.lineno, r.col_offset)] = s.n - n
     def opdracht(s, r):
         if isinstance(r, ast.Assign):
             w = s.u(r.value); d = r.targets[0]
@@ -106,7 +133,9 @@ class Vertaler:
                 v = f"l_{naam}_{w[0]}"; s.lid(v, w[0], publiek=False); s.nu[naam] = v; naam = v
             n = s.variabele(naam, False); s.leg(s.naar(w, s.leden[naam]), n + ".Value"); s.keten(n)
         elif isinstance(r, ast.For):
-            a = s.u(r.iter.args[0]); a = ("i", max(a[1], 0)) if not isinstance(a[1], str) else ("i", s.reken(M + "IntMax", ["A", "B"], [a, ("i", 0)])); n = s.blok(X + "ForLoopCount"); s.leg(a, n + ".Count"); s.keten(n, "ExecutePin", "ExecutePin"); oud = s.lus.get(r.target.id); s.lus[r.target.id] = n + ".Index"; s.blokken(r.body); s.uit = n + ".Completed"
+            a = s.u(r.iter.args[0]); a = ("i", max(a[1], 0)) if not isinstance(a[1], str) else ("i", s.reken(M + "IntMax", ["A", "B"], [a, ("i", 0)])); n = s.blok(X + "ForLoopCount"); s.leg(a, n + ".Count"); s.keten(n, "ExecutePin", "ExecutePin"); oud = s.lus.get(r.target.id); s.lus[r.target.id] = n + ".Index"
+            if s.prijs_van(r.body) > s.LIM: v = "lus_" + r.target.id; s.lid(v, "i", publiek=False); w = s.variabele(v, False); s.leg(("i", n + ".Index"), w + ".Value"); s.keten(w); s.lus[r.target.id] = v          # de teller moet ook in de andere grafen te lezen zijn
+            s.blokken(r.body); s.uit = n + ".Completed"
             if oud: s.lus[r.target.id] = oud
             else: del s.lus[r.target.id]
         elif isinstance(r, ast.If):
@@ -117,5 +146,27 @@ class Vertaler:
         elif isinstance(r, (ast.Return, ast.Pass, ast.Expr)): pass
         else: raise SyntaxError(f"regel {r.lineno}: {type(r).__name__}")
     def functie(s, bron, naam):
-        f = next(q for q in ast.parse(bron).body if isinstance(q, ast.FunctionDef) and q.name == naam); s.nu = {}; s.blokken(f.body); return s.n
+        B = [q for q in ast.parse(bron).body if isinstance(q, ast.FunctionDef)]; s.hulp.update({q.name: q for q in B if len(q.body) == 1 and isinstance(q.body[0], ast.Return) and q.name not in FN}); f = next(q for q in B if q.name == naam); s.nu = {}; s.fn = naam; s.blokken(f.body); return s.n
     def begin(s): n = s.blok("/Script/ControlRig.RigUnit_BeginExecution"); s.uit = n + ".ExecuteContext"
+
+
+class Droog:
+    """Doet alsof hij een Control Rig is. Zo is een kern in een tel te controleren en zijn alle hulpvariabelen bekend voordat de echte graaf groeit (een variabele toevoegen aan een grote graaf duurt lang)."""
+    def __init__(s, bp=None): s.hierarchy = getattr(bp, "hierarchy", None); s.n = 0
+    def get_controller_by_name(s, n): return s
+    def add_member_variable(s, naam, *a): return naam
+    def _nieuw(s, *a): s.n += 1; k = s.n; return type("Knoop", (), dict(get_node_path=lambda q: f"K{k}"))()
+    def get_controller(s, g=None): return s
+    def add_model(s, *a): return s
+    add_invoke_entry_node = add_unit_node_from_struct_path = add_template_node = add_variable_node_from_object_path = add_if_node = _nieuw
+    def add_link(s, *a): return True
+    set_pin_default_value = add_link
+
+
+class Klokker:
+    """Geeft alles door aan de graaf en telt de seconden per soort bewerking."""
+    def __init__(s, c, klok): s._c, s._k = c, klok
+    def __getattr__(s, n):
+        f = getattr(s._c, n)
+        def g(*a): t = time.perf_counter(); r = f(*a); s._k[n] = s._k.get(n, 0) + time.perf_counter() - t; return r
+        return g

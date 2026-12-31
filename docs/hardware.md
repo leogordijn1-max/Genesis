@@ -77,3 +77,5 @@ Na fase 7.5D, zelfde pc en afstand: 60 fps met 1 miljoen haren, 83 fps met 400.0
 Dezelfde mammoet bewegend op een skelet (fase 8A), op 4 m: 53 fps met 1 miljoen haren, 77 fps met 400.000, 110 fps met 200.000 en TSR 67%. Zie [fase 8A](fase8a/README.md).
 
 Met de rekenende slurf (fase 8A.5) blijft de framerate met vacht gelijk: 106 fps voor het hele dier. De processor is per beeld 5 tot 8 ms kwijt in plaats van 1,5. Vier kale dieren tegelijk halen 128 fps, acht 81. Zie [fase 8A.5](fase8a5/README.md).
+
+Lopend met alles aan (fase 8B) haalt hij 106 fps, met een schouder van dichtbij 75. De processor rekent dan 8,7 ms per beeld. Zie [fase 8B](fase8b/README.md).

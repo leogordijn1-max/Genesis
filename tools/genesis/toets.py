@@ -7,6 +7,7 @@ python tools/genesis/toets.py [deel ...]       zonder deel: alles, met drie tege
   keten        proefvorm: vorm, vacht, bakken, sneeuw; daarna een kleine wereld met render
   rig          skelet, spiegeling, gewichten, slurfkromme en rafelharen op een zelfgemaakt proefskelet; een echt dier toetst tools/rig/toets_rig.py
   slurf        de rekenkern voor slurf, staart of tentakel op een verzonnen keten: rust, doel, lengte, oprollen, obstakel, vloer, grijpen en loslaten (geen Blender)
+  gang         de rekenkern voor lopen: stilstand, voeten vast in de wereld, tempo, bocht, helling, obstakel en stoppen, op de gegevens van de mammoet in docs/fase8b (geen Blender)
   realtime     proefvorm klaarzetten voor Unreal, maten en trappen; het Unreal-deel zelf toetst tools/unreal
   bestanden    lokale modellen: aanwezig, keuring van v014, contact met de grond
 Uitvoer komt in cache/toets. Ontbrekende lokale bestanden geven 'overgeslagen', geen goedkeuring.
@@ -183,7 +184,30 @@ def bestanden():
     c, t = draai(H / "keuring.py", UIT / "keur-v014.json", "--wezen", "mammoet", bestand=f); eis("keuring v014 in houding", c == 0, t[-300:] if c else "")
 
 
-DELEN = dict(gegevens=gegevens, modules=modules, mammoet=mammoet, keten=keten, rig=rig, slurf=slurf, realtime=realtime, bestanden=bestanden); IN_BLENDER = ("modules", "mammoet", "rig")
+def gang():
+    """De loopkern op vier soorten grond. Gebruikt opgeslagen gegevens, dus geen Blender en geen model nodig."""
+    import numpy as np; sys.path[:0] = [str(T / "rig"), str(T / "rig/profielen")]; import gang_sim as GS, gang_regie as GR, mammoet_gang as PG; geg = str(T.parent / "docs/fase8b/gang.json")
+    class Grond:
+        def __init__(s, k=0., bult=0.): s.k, s.b = k, bult
+        def grond(s, x, y): return -s.k * x
+        def hoogte(s, x, y): return s.grond(x, y) + (s.b if abs(x + 3.) < .12 else 0.)
+        def normaal(s, x, y): n = np.array([s.k, 0, 1.]); return tuple(n / np.linalg.norm(n))
+    def loop(w, duur, fps=60, **vast):
+        g = GS.Gang(geg, w); k = GR.Koers(PG, 0., 0., 0.); VP, los = [], []
+        for f in range(int(duur * fps)): k.stap(1 / fps, helling=w.k, **{q: (v(f / fps) if callable(v) else v) for q, v in vast.items()}); g.stap(1 / fps, k.x, k.y, w.grond(k.x, k.y), **k.invoer()); VP.append([tuple(q) for q in g.g["gVP"]]); los.append(list(g.g["gLos"]))
+        VP, L = np.array(VP), np.array(los) > 0; st = ~L[1:] & ~L[:-1]; return VP, L, k, float((np.linalg.norm(np.diff(VP, axis=0), axis=2) * st).max()) * 1e3
+    hoog = lambda w, VP, L: float(np.abs(np.where(L, 0, VP[..., 2] - np.vectorize(w.hoogte)(VP[..., 0], VP[..., 1])))[30:].max()) * 1e3; w = Grond()
+    VP, L, k, s = loop(w, 4.); eis("gang: stil blijft stil", not L[30:].any() and s < .01, f"{s:.2f} mm")
+    VP, L, k, s = loop(w, 14., v=1.3); td = np.flatnonzero(L[360:-1, 0] & ~L[361:, 0]); pas = np.diff(td).mean() / 60; duty = 1 - L[360:].mean(); eis("gang: normale stap past bij olifanten", 1.7 < pas < 2.3 and .64 < duty < .76, f"pas {pas:.2f} s, steun {duty:.2f}"); eis("gang: voeten schuiven niet", s < .01, f"{s:.3f} mm"); eis("gang: hooguit twee voeten los", L.sum(1).max() <= 2, int(L.sum(1).max())); eis("gang: nooit twee voorvoeten of achtervoeten tegelijk los", not (L[:, 0] & L[:, 2]).any() and not (L[:, 1] & L[:, 3]).any())
+    VP, L, k, s = loop(w, 10., v=3.4); eis("gang: ook snel altijd een voet aan de grond", L.sum(1).max() <= 3 and s < .01, f"{int(L.sum(1).max())} los, {k.v:.1f} m/s")
+    VP, L, k, s = loop(w, 10., v=1., draai=.2); eis("gang: bocht zonder schuiven", s < .01 and abs(k.koers) > 1., f"{np.degrees(k.koers):.0f} graden")
+    VP, L, k, s = loop(w, 14., v=lambda t: 1.3 if t < 6 else 0.); eis("gang: komt tot rust", not L[-60:].any() and s < .01)
+    h = Grond(k=.17); VP, L, k, s = loop(h, 9., v=1.2); e = hoog(h, VP, L); eis("gang: voeten op de helling", e < 12, f"{e:.1f} mm")
+    b = Grond(bult=.18); VP, L, k, s = loop(b, 10., v=.8); i = [np.flatnonzero(np.abs(VP[:, q, 0] + 3.) < .10) for q in range(4)]; r = min(float(VP[a, q, 2].min()) for q, a in enumerate(i) if len(a)); eis("gang: stapt over een balk van 18 cm", r > .17, f"{r * 100:.0f} cm")
+    A, B = loop(w, 8., 30, v=1.3)[2], loop(w, 8., 120, v=1.3)[2]; eis("gang: zelfde weg bij 30 en 120 beelden", abs(A.x - B.x) < .1, f"{abs(A.x - B.x) * 100:.1f} cm")
+
+
+DELEN = dict(gegevens=gegevens, modules=modules, mammoet=mammoet, keten=keten, rig=rig, slurf=slurf, gang=gang, realtime=realtime, bestanden=bestanden); IN_BLENDER = ("modules", "mammoet", "rig")
 
 
 def main():

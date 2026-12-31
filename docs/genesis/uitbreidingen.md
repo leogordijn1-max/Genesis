@@ -12,9 +12,9 @@ Deze systemen bestaan niet. De tabel zegt wat elk systeem nodig heeft en wat er 
 | Exoskelet | `veeg`, keratinestof, keuring op doorsteek | losse platen met harde randen, gewrichtsvliezen, dunne glans | een poot met drie segmenten |
 | Tentakels en staarten als grijper | rekenkern met contact, grijpen en gewicht ([fase 8A.5](../fase8a5/README.md)), `rig/slurf_keten.py` | zuignappen, huid die indeukt, een vertakte keten | een staart van twaalf punten die om een tak draait |
 | Fantasie-onderdelen: gloed, kristal, slijm | nodehulp `Net`, wervelveld | stoffen met eigen licht, brekende vormen in huid | een stof per keer op de proefvorm |
-| Beweging | volledige rig met besturing, proeven en overdracht ([fase 8A](../fase8a/README.md)) | idle, loopcyclus, gedrag, stuurlaag in Unreal zelf | twee stappen op de plaats met vaste voeten; begin met `/biomechanics` |
+| Beweging | volledige rig met besturing, proeven en overdracht ([fase 8A](../fase8a/README.md)) | draf en galop, twee of zes poten, gedrag, zwaarder lopen in sneeuw; lopen op vier poten staat er wel ([fase 8B](../fase8b/README.md)) | een wolf die stapt met de bestaande kern, daarna een draf met zweeffase |
 | Rig voor een andere bouw | skeletbouwer, ketens, gewichten met regels voor vier poten | vleugels, kieuwen, zes poten, vingers; de gewichtsregels gaan uit van een vierpotig dier | het profiel van een wolf: vier poten, geen slurf |
-| Realtime haar in beweging | groom vast aan bewegende huid, LOD, meting | wind, simulatie, sneeuw op realtime vacht, dichte ondervacht zonder plukjes van dichtbij | driepoot met wind, met en zonder simulatie gemeten |
+| Realtime haar in beweging | groom vast aan bewegende huid, LOD, meting | wind, botsing van haar met het lijf, sneeuw op realtime vacht; traagheid staat er ([fase 8B](../fase8b/README.md)), dichte ondervacht zonder plukjes van dichtbij | driepoot met wind, met en zonder simulatie gemeten |
 | Andere klimaten | terrein, stenen, bergen, licht | gras in blad, bomen, zand, modder, water in beweging, regen | dezelfde steppe in de zomer |
 | Spleetpupil en facetoog | oogbol, vocht, ooglidvorm | andere irisvorm | een oog in close-up |
 

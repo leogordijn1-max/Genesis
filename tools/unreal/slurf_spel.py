@@ -16,7 +16,7 @@ class Slurf:
     """Een slurf in de wereld. Hoeken gaan in graden naar binnen, plekken in meters in de ruimte van het dier (rechtshandig, neus naar -x)."""
     def __init__(s, dier): s.c = dier.get_component_by_class(SKC); s.r, s.oud = None, {}
     def rig(s):
-        if s.r is None or not unreal.SystemLibrary.is_valid(s.r): s.r = next((r for r in unreal.ObjectIterator(unreal.ControlRig) if r.get_class().get_name().startswith("CR_Slurf") and r.get_typed_outer(SKC) == s.c), None); s.oud = {}
+        if s.r is None or not unreal.SystemLibrary.is_valid(s.r): s.r = next((r for r in unreal.ObjectIterator(unreal.ControlRig) if r.get_class().get_name().startswith(("CR_Slurf", "CR_Loop")) and r.get_typed_outer(SKC) == s.c), None); s.oud = {}
         return s.r
     def zet(s, **w):
         r = s.rig()
@@ -108,5 +108,6 @@ def trap(slurf):
     d = B.GS.get_player_camera_manager(B.wereld(), 0).get_camera_location().distance(slurf.c.get_world_location()) / 100; n = next((k for k, m in AFSTAND.items() if d < m), "ver"); slurf.zet(**STANDEN[n]); return n
 
 
-if __name__ == "slurf_spel": reeks() if O["soort"] in ("film", "gelijk") else __import__("slurf_" + O["soort"])
+if __name__ == "slurf_spel" and O.get("spel") == "loop": pass          # loop_spel.py gebruikt alleen de onderdelen
+elif __name__ == "slurf_spel": reeks() if O["soort"] in ("film", "gelijk") else __import__("slurf_" + O["soort"])
 else: import slurf_spel          # Unreal draait dit bestand zonder eigen modulenaam; als module kunnen slurf_speel en slurf_meet eruit lezen

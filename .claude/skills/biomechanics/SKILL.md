@@ -8,7 +8,7 @@ Lees CLAUDE.md en gebruik de vraag of het bestandspad uit de invoer. Neem een ee
 
 ## Wat Genesis al heeft
 
-Een rig met voetdoelen, voetrol en zwaartepunt, plus zestien technische proefbewegingen in `tools/rig/proeven_mammoet.py`. Dat zijn geen loopcyclus en geen idle; die moeten nog gemaakt worden. `tools/rig/proef.py meet` meet voetdrift, rek en volume per beeld. Bronnen over gewrichtshoeken en gewichtsverdeling staan in [fase 8A](../../../docs/fase8a/README.md).
+Een rig met voetdoelen, voetrol en zwaartepunt, plus zestien technische proefbewegingen in `tools/rig/proeven_mammoet.py`. Dat zijn geen loopcycli. Lopen staat apart: de kern `tools/rig/gang_kern.py`, het profiel met bronnen `tools/rig/profielen/mammoet_gang.py` en het verslag `docs/fase8b/README.md`. Zie ook het kopje Lopen in `docs/genesis/README.md`. `tools/rig/proef.py meet` meet voetdrift, rek en volume per beeld. Bronnen over gewrichtshoeken en gewichtsverdeling staan in [fase 8A](../../../docs/fase8a/README.md).
 
 ## Voorbereiding
 

@@ -52,6 +52,7 @@ def tussen_vec(a, b):          # kleinste draaiing van eenheidsvector a naar b
 def klem(x, a, b): return min(max(x, a), b)
 def zacht(x, a, b): t = klem((x - a) / (b - a), 0., 1.); return t * t * (3. - 2. * t)
 def kies(c, a, b): return a if c else b
+def macht(a, b): return a ** b
 
 
 # invoer per beeld: naam -> soort. De host (Blender of Unreal) zet deze waarden.
@@ -84,8 +85,8 @@ def stap(N, dt, kop_p, kop_q, krul, krul_punt, zwaai, draai_, rek, golf_x, golf_
     # ---- 1 meenemen met de kop, snelheid en zwaartekracht
     dq = kop_q * inv(OUD_Q)
     for i in range(N + 1):
-        c = kop_p + draai(dq, P[i] - OUD_P); s0 = meng(c, P[i], traag * LOS[i]); S[i] = s0; v = W[i] * DEMP[i]; m = lengte(v) * dt
-        P[i] = s0 + v * (dt * kies(m > .06, .06 / max(m, 1e-6), 1.)) + V(0., 0., -9.81 * dt * dt * zwaar * (1. - .75 * tonus) * LOS[i])
+        c = kop_p + draai(dq, P[i] - OUD_P); s0 = meng(c, P[i], traag * LOS[i]); S[i] = s0; v = W[i] * macht(DEMP[i], dt * 60.); m = lengte(v)
+        P[i] = s0 + v * (dt * kies(m > 3.6, 3.6 / max(m, 1e-6), 1.)) + V(0., 0., -9.81 * dt * dt * zwaar * (1. - .75 * tonus) * LOS[i])
     P[0] = kop_p + draai(kop_q, P0); OUD_P = kop_p; OUD_Q = kop_q
     # ---- 2 gewenste buiging per stuk
     for i in range(N):
@@ -136,7 +137,7 @@ def stap(N, dt, kop_p, kop_q, krul, krul_punt, zwaai, draai_, rek, golf_x, golf_
                 if i >= CV[j]:
                     a = CA[j]; ab = CB[j] - a; t = klem(dot(p - a, ab) / max(dot(ab, ab), 1e-8), 0., 1.); q = a + ab * t; w = p - q; m = lengte(w); d = m - r0 - CR[j]
                     if d < min(d2, .08):
-                        n = w * (1. / max(m, 1e-6)); o = min(dot(n, q) + r0 + CR[j], dot(n, p) + .025)          # hooguit 1,5 m/s terugduwen, dan schiet er niets weg
+                        n = w * (1. / max(m, 1e-6)); o = min(dot(n, q) + r0 + CR[j], dot(n, p) + 1.5 * dt)          # hooguit 1,5 m/s terugduwen, dan schiet er niets weg
                         if d < d1: n2 = n1; o2 = o1; d2 = d1; n1 = n; o1 = o; d1 = d
                         else: n2 = n; o2 = o; d2 = d
             X1[i] = n1; Y1[i] = o1; X2[i] = n2; Y2[i] = o2          # voor de virtuele slurf: alleen de buitenwereld, niet zichzelf
@@ -172,7 +173,7 @@ def stap(N, dt, kop_p, kop_q, krul, krul_punt, zwaai, draai_, rek, golf_x, golf_
     # ---- 6 snelheid met wrijving, en de schaal per stuk
     for i in range(N + 1):
         v = P[i] - S[i]; m = lengte(v)
-        if m > .085: v = v * (.085 / m); P[i] = S[i] + v          # een slurfpunt haalt ongeveer 5 m/s; sneller is altijd een terugslag van contact
+        if m > 5.1 * dt: v = v * (5.1 * dt / m); P[i] = S[i] + v          # een slurfpunt haalt ongeveer 5 m/s; sneller is altijd een terugslag van contact
         if DR[i] > 0.: n = PL[i]; g = dot(v, n); t = v - n * g; m = lengte(t); t = t * (1. - min(1., wrijving * (DR[i] + .002) / max(m, 1e-6))); P[i] = kies(i > 0, S[i] + n * g + t, P[i]); v = t + n * max(g, 0.) * .2
         W[i] = v * (1. / dt)
     for i in range(N):

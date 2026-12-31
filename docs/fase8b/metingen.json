@@ -1,0 +1,2033 @@
+{
+ "uitleg": "rekenkern: 60 beelden/s, zie gang_reeks.py. huid: vervormde huid op echt terrein, elk tweede beeld; diep = 2% diepste zoolpunten onder de grond, zweef = laagste vier zoolpunten erboven, schuif = zoolpunten sinds neerzetten. simpel: voetafdrukken van een loopcyclus zonder terreinkennis op hetzelfde terrein",
+ "rekenkern": {
+  "02_gewicht": {
+   "ms": 7.56,
+   "schuif_mm": 0.0,
+   "los_max": 1,
+   "rek_max": 0.997,
+   "zak_max_cm": 1.8,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 1.93,
+   "acc_poot": 20.4,
+   "acc_waar": [
+    "onderarm_L",
+    2.17
+   ],
+   "hoek": {
+    "knie": [
+     -13,
+     -5
+    ],
+    "elleboog": [
+     1,
+     14
+    ],
+    "sprong": [
+     3,
+     8
+    ],
+    "pols": [
+     -8,
+     -1
+    ],
+    "heup": [
+     2,
+     5
+    ],
+    "schouder": [
+     -11,
+     0
+    ]
+   },
+   "pas": {
+    "n": 2,
+    "lengte": [
+     0.11,
+     0.001
+    ],
+    "tijd": [
+     4.22,
+     1.425
+    ],
+    "duty": 0.83
+   },
+   "voet_voet_cm": 155.8,
+   "slurf_m_s": 0.12
+  },
+  "01_stilstand": {
+   "ms": 9.93,
+   "schuif_mm": 0.0,
+   "los_max": 0,
+   "rek_max": 0.979,
+   "zak_max_cm": 0.0,
+   "zwaai_onder_mm": 0.0,
+   "acc_lijf": 0.01,
+   "acc_poot": 0.0,
+   "acc_waar": [
+    "bovenbeen_R",
+    3.15
+   ],
+   "hoek": {
+    "knie": [
+     -6,
+     -6
+    ],
+    "elleboog": [
+     5,
+     6
+    ],
+    "sprong": [
+     3,
+     4
+    ],
+    "pols": [
+     -3,
+     -3
+    ],
+    "heup": [
+     2,
+     3
+    ],
+    "schouder": [
+     -2,
+     -2
+    ]
+   },
+   "voet_voet_cm": 156.2,
+   "slurf_m_s": 0.02
+  },
+  "03_beginnen": {
+   "ms": 11.28,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 0.999,
+   "zak_max_cm": 2.8,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 2.08,
+   "acc_poot": 190.6,
+   "acc_waar": [
+    "onderbeen_L",
+    4.88
+   ],
+   "hoek": {
+    "knie": [
+     -31,
+     -1
+    ],
+    "elleboog": [
+     -2,
+     40
+    ],
+    "sprong": [
+     -41,
+     13
+    ],
+    "pols": [
+     -69,
+     5
+    ],
+    "heup": [
+     -25,
+     26
+    ],
+    "schouder": [
+     -20,
+     18
+    ]
+   },
+   "pas": {
+    "n": 8,
+    "lengte": [
+     2.59,
+     0.125
+    ],
+    "tijd": [
+     2.19,
+     0.243
+    ],
+    "duty": 0.72
+   },
+   "voet_voet_cm": 4.1,
+   "slurf_m_s": 1.58
+  },
+  "05_ontspannen": {
+   "ms": 7.1,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 0.987,
+   "zak_max_cm": 0.1,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 2.96,
+   "acc_poot": 195.6,
+   "acc_waar": [
+    "middenvoet_R",
+    7.28
+   ],
+   "hoek": {
+    "knie": [
+     -29,
+     -3
+    ],
+    "elleboog": [
+     1,
+     39
+    ],
+    "sprong": [
+     -25,
+     10
+    ],
+    "pols": [
+     -67,
+     3
+    ],
+    "heup": [
+     -23,
+     25
+    ],
+    "schouder": [
+     -19,
+     14
+    ]
+   },
+   "pas": {
+    "n": 10,
+    "lengte": [
+     2.26,
+     0.015
+    ],
+    "tijd": [
+     2.65,
+     0.007
+    ],
+    "duty": 0.76
+   },
+   "voet_voet_cm": 3.8,
+   "slurf_m_s": 1.05
+  },
+  "04_zeer_langzaam": {
+   "ms": 7.14,
+   "schuif_mm": 0.0,
+   "los_max": 1,
+   "rek_max": 0.986,
+   "zak_max_cm": 0.0,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 0.9,
+   "acc_poot": 176.7,
+   "acc_waar": [
+    "middenhand_R",
+    9.5
+   ],
+   "hoek": {
+    "knie": [
+     -28,
+     -4
+    ],
+    "elleboog": [
+     3,
+     37
+    ],
+    "sprong": [
+     -10,
+     19
+    ],
+    "pols": [
+     -65,
+     5
+    ],
+    "heup": [
+     -13,
+     20
+    ],
+    "schouder": [
+     -16,
+     4
+    ]
+   },
+   "pas": {
+    "n": 12,
+    "lengte": [
+     1.23,
+     0.016
+    ],
+    "tijd": [
+     3.07,
+     0.0
+    ],
+    "duty": 0.79
+   },
+   "voet_voet_cm": 57.2,
+   "slurf_m_s": 0.57
+  },
+  "07_stevig": {
+   "ms": 9.84,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 0.993,
+   "zak_max_cm": 4.0,
+   "zwaai_onder_mm": -0.1,
+   "acc_lijf": 3.07,
+   "acc_poot": 267.0,
+   "acc_waar": [
+    "onderbeen_L",
+    4.05
+   ],
+   "hoek": {
+    "knie": [
+     -37,
+     -1
+    ],
+    "elleboog": [
+     -2,
+     46
+    ],
+    "sprong": [
+     -44,
+     19
+    ],
+    "pols": [
+     -72,
+     4
+    ],
+    "heup": [
+     -27,
+     30
+    ],
+    "schouder": [
+     -25,
+     20
+    ]
+   },
+   "pas": {
+    "n": 18,
+    "lengte": [
+     3.06,
+     0.023
+    ],
+    "tijd": [
+     1.46,
+     0.008
+    ],
+    "duty": 0.63
+   },
+   "voet_voet_cm": 13.3,
+   "slurf_m_s": 2.42
+  },
+  "06_normaal": {
+   "ms": 10.17,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 0.988,
+   "zak_max_cm": 2.9,
+   "zwaai_onder_mm": -0.2,
+   "acc_lijf": 2.12,
+   "acc_poot": 170.5,
+   "acc_waar": [
+    "onderbeen_R",
+    1.85
+   ],
+   "hoek": {
+    "knie": [
+     -32,
+     -2
+    ],
+    "elleboog": [
+     -2,
+     41
+    ],
+    "sprong": [
+     -26,
+     14
+    ],
+    "pols": [
+     -69,
+     4
+    ],
+    "heup": [
+     -25,
+     27
+    ],
+    "schouder": [
+     -21,
+     18
+    ]
+   },
+   "pas": {
+    "n": 16,
+    "lengte": [
+     2.6,
+     0.02
+    ],
+    "tijd": [
+     2.0,
+     0.0
+    ],
+    "duty": 0.7
+   },
+   "voet_voet_cm": 10.2,
+   "slurf_m_s": 1.56
+  },
+  "10_afremmen": {
+   "ms": 7.93,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 0.999,
+   "zak_max_cm": 4.9,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 2.96,
+   "acc_poot": 265.2,
+   "acc_waar": [
+    "onderbeen_R",
+    1.38
+   ],
+   "hoek": {
+    "knie": [
+     -39,
+     0
+    ],
+    "elleboog": [
+     -2,
+     48
+    ],
+    "sprong": [
+     -47,
+     32
+    ],
+    "pols": [
+     -73,
+     6
+    ],
+    "heup": [
+     -28,
+     31
+    ],
+    "schouder": [
+     -26,
+     20
+    ]
+   },
+   "pas": {
+    "n": 11,
+    "lengte": [
+     1.69,
+     1.076
+    ],
+    "tijd": [
+     2.13,
+     0.676
+    ],
+    "duty": 0.69
+   },
+   "voet_voet_cm": 20.8,
+   "slurf_m_s": 2.39
+  },
+  "08_snel": {
+   "ms": 12.25,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 0.993,
+   "zak_max_cm": 4.9,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 4.72,
+   "acc_poot": 348.4,
+   "acc_waar": [
+    "onderbeen_R",
+    4.73
+   ],
+   "hoek": {
+    "knie": [
+     -42,
+     3
+    ],
+    "elleboog": [
+     -3,
+     50
+    ],
+    "sprong": [
+     -64,
+     21
+    ],
+    "pols": [
+     -74,
+     2
+    ],
+    "heup": [
+     -30,
+     33
+    ],
+    "schouder": [
+     -27,
+     21
+    ]
+   },
+   "pas": {
+    "n": 22,
+    "lengte": [
+     3.61,
+     0.027
+    ],
+    "tijd": [
+     1.06,
+     0.008
+    ],
+    "duty": 0.57
+   },
+   "voet_voet_cm": 11.8,
+   "slurf_m_s": 3.94
+  },
+  "11_snel_stoppen": {
+   "ms": 8.45,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 0.994,
+   "zak_max_cm": 5.2,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 4.36,
+   "acc_poot": 418.9,
+   "acc_waar": [
+    "onderbeen_R",
+    1.48
+   ],
+   "hoek": {
+    "knie": [
+     -42,
+     2
+    ],
+    "elleboog": [
+     0,
+     50
+    ],
+    "sprong": [
+     -61,
+     28
+    ],
+    "pols": [
+     -74,
+     11
+    ],
+    "heup": [
+     -29,
+     33
+    ],
+    "schouder": [
+     -28,
+     19
+    ]
+   },
+   "pas": {
+    "n": 14,
+    "lengte": [
+     2.24,
+     1.292
+    ],
+    "tijd": [
+     1.68,
+     0.789
+    ],
+    "duty": 0.63
+   },
+   "voet_voet_cm": 16.1,
+   "slurf_m_s": 4.02
+  },
+  "12_afbuigen": {
+   "ms": 8.36,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 0.987,
+   "zak_max_cm": 2.1,
+   "zwaai_onder_mm": -0.2,
+   "acc_lijf": 3.84,
+   "acc_poot": 233.3,
+   "acc_waar": [
+    "middenhand_R",
+    10.97
+   ],
+   "hoek": {
+    "knie": [
+     -33,
+     -2
+    ],
+    "elleboog": [
+     -2,
+     41
+    ],
+    "sprong": [
+     -26,
+     13
+    ],
+    "pols": [
+     -70,
+     4
+    ],
+    "heup": [
+     -25,
+     26
+    ],
+    "schouder": [
+     -21,
+     17
+    ]
+   },
+   "pas": {
+    "n": 27,
+    "lengte": [
+     2.34,
+     0.173
+    ],
+    "tijd": [
+     1.79,
+     0.076
+    ],
+    "duty": 0.68
+   },
+   "voet_voet_cm": 5.7,
+   "slurf_m_s": 1.74
+  },
+  "09_versnellen": {
+   "ms": 12.73,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 0.998,
+   "zak_max_cm": 4.4,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 4.48,
+   "acc_poot": 439.5,
+   "acc_waar": [
+    "onderbeen_L",
+    9.02
+   ],
+   "hoek": {
+    "knie": [
+     -41,
+     5
+    ],
+    "elleboog": [
+     -2,
+     48
+    ],
+    "sprong": [
+     -79,
+     20
+    ],
+    "pols": [
+     -73,
+     5
+    ],
+    "heup": [
+     -29,
+     33
+    ],
+    "schouder": [
+     -27,
+     20
+    ]
+   },
+   "pas": {
+    "n": 29,
+    "lengte": [
+     3.33,
+     0.401
+    ],
+    "tijd": [
+     1.37,
+     0.406
+    ],
+    "duty": 0.62
+   },
+   "voet_voet_cm": 10.8,
+   "slurf_m_s": 3.85
+  },
+  "15_achteruit": {
+   "ms": 10.23,
+   "schuif_mm": 0.0,
+   "los_max": 1,
+   "rek_max": 0.998,
+   "zak_max_cm": 3.4,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 4.1,
+   "acc_poot": 548.2,
+   "acc_waar": [
+    "middenhand_L",
+    8.47
+   ],
+   "hoek": {
+    "knie": [
+     -28,
+     0
+    ],
+    "elleboog": [
+     0,
+     40
+    ],
+    "sprong": [
+     -18,
+     21
+    ],
+    "pols": [
+     -44,
+     22
+    ],
+    "heup": [
+     -20,
+     24
+    ],
+    "schouder": [
+     -25,
+     17
+    ]
+   },
+   "pas": {
+    "n": 8,
+    "lengte": [
+     1.26,
+     0.442
+    ],
+    "tijd": [
+     3.07,
+     0.043
+    ],
+    "duty": 0.79
+   },
+   "voet_voet_cm": 26.7,
+   "slurf_m_s": 0.68
+  },
+  "14_op_de_plaats": {
+   "ms": 8.69,
+   "schuif_mm": 0.0,
+   "los_max": 1,
+   "rek_max": 0.992,
+   "zak_max_cm": 0.0,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 2.94,
+   "acc_poot": 188.3,
+   "acc_waar": [
+    "middenvoet_L",
+    11.97
+   ],
+   "hoek": {
+    "knie": [
+     -23,
+     -4
+    ],
+    "elleboog": [
+     2,
+     26
+    ],
+    "sprong": [
+     -1,
+     18
+    ],
+    "pols": [
+     -20,
+     0
+    ],
+    "heup": [
+     0,
+     10
+    ],
+    "schouder": [
+     -16,
+     0
+    ]
+   },
+   "pas": {
+    "n": 13,
+    "lengte": [
+     0.51,
+     0.177
+    ],
+    "tijd": [
+     3.06,
+     0.018
+    ],
+    "duty": 0.78
+   },
+   "voet_voet_cm": 134.0,
+   "slurf_m_s": 0.89
+  },
+  "16_opzij": {
+   "ms": 9.03,
+   "schuif_mm": 0.0,
+   "los_max": 1,
+   "rek_max": 0.992,
+   "zak_max_cm": 0.0,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 1.73,
+   "acc_poot": 375.0,
+   "acc_waar": [
+    "middenhand_R",
+    4.97
+   ],
+   "hoek": {
+    "knie": [
+     -20,
+     -3
+    ],
+    "elleboog": [
+     2,
+     24
+    ],
+    "sprong": [
+     0,
+     12
+    ],
+    "pols": [
+     -39,
+     5
+    ],
+    "heup": [
+     1,
+     7
+    ],
+    "schouder": [
+     -14,
+     -1
+    ]
+   },
+   "pas": {
+    "n": 10,
+    "lengte": [
+     0.48,
+     0.235
+    ],
+    "tijd": [
+     3.06,
+     0.02
+    ],
+    "duty": 0.78
+   },
+   "voet_voet_cm": 155.1,
+   "slurf_m_s": 0.46
+  },
+  "17_bergop": {
+   "ms": 9.05,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 0.995,
+   "zak_max_cm": 0.7,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 3.23,
+   "acc_poot": 145.7,
+   "acc_waar": [
+    "middenhand_R",
+    4.85
+   ],
+   "hoek": {
+    "knie": [
+     -49,
+     -1
+    ],
+    "elleboog": [
+     0,
+     58
+    ],
+    "sprong": [
+     -43,
+     41
+    ],
+    "pols": [
+     -73,
+     16
+    ],
+    "heup": [
+     -33,
+     27
+    ],
+    "schouder": [
+     -33,
+     16
+    ]
+   },
+   "pas": {
+    "n": 17,
+    "lengte": [
+     1.87,
+     0.217
+    ],
+    "tijd": [
+     2.12,
+     0.058
+    ],
+    "duty": 0.75
+   },
+   "voet_voet_cm": 19.4,
+   "slurf_m_s": 2.16
+  },
+  "13_bochten": {
+   "ms": 12.42,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 0.984,
+   "zak_max_cm": 0.0,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 3.29,
+   "acc_poot": 182.9,
+   "acc_waar": [
+    "onderarm_R",
+    12.37
+   ],
+   "hoek": {
+    "knie": [
+     -31,
+     -2
+    ],
+    "elleboog": [
+     4,
+     40
+    ],
+    "sprong": [
+     -33,
+     23
+    ],
+    "pols": [
+     -68,
+     4
+    ],
+    "heup": [
+     -24,
+     25
+    ],
+    "schouder": [
+     -20,
+     12
+    ]
+   },
+   "pas": {
+    "n": 26,
+    "lengte": [
+     1.81,
+     0.287
+    ],
+    "tijd": [
+     2.13,
+     0.136
+    ],
+    "duty": 0.71
+   },
+   "voet_voet_cm": 28.4,
+   "slurf_m_s": 1.49
+  },
+  "19b_stenen": {
+   "ms": 7.41,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 1.007,
+   "zak_max_cm": 4.5,
+   "zwaai_onder_mm": 2.0,
+   "acc_lijf": 3.04,
+   "acc_poot": 375.5,
+   "acc_waar": [
+    "middenhand_R",
+    8.05
+   ],
+   "hoek": {
+    "knie": [
+     -69,
+     0
+    ],
+    "elleboog": [
+     0,
+     63
+    ],
+    "sprong": [
+     -41,
+     27
+    ],
+    "pols": [
+     -83,
+     18
+    ],
+    "heup": [
+     -25,
+     39
+    ],
+    "schouder": [
+     -36,
+     14
+    ]
+   },
+   "pas": {
+    "n": 20,
+    "lengte": [
+     2.28,
+     0.081
+    ],
+    "tijd": [
+     2.52,
+     0.029
+    ],
+    "duty": 0.75
+   },
+   "voet_voet_cm": -1.2,
+   "slurf_m_s": 3.27
+  },
+  "18_bergaf": {
+   "ms": 11.21,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 1.011,
+   "zak_max_cm": 12.1,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 3.17,
+   "acc_poot": 221.5,
+   "acc_waar": [
+    "onderarm_R",
+    6.28
+   ],
+   "hoek": {
+    "knie": [
+     -54,
+     1
+    ],
+    "elleboog": [
+     -4,
+     46
+    ],
+    "sprong": [
+     -26,
+     26
+    ],
+    "pols": [
+     -78,
+     4
+    ],
+    "heup": [
+     -23,
+     36
+    ],
+    "schouder": [
+     -21,
+     20
+    ]
+   },
+   "pas": {
+    "n": 16,
+    "lengte": [
+     1.84,
+     0.204
+    ],
+    "tijd": [
+     2.19,
+     0.071
+    ],
+    "duty": 0.75
+   },
+   "voet_voet_cm": 7.4,
+   "slurf_m_s": 1.99
+  },
+  "20_boomstam": {
+   "ms": 8.01,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 1.002,
+   "zak_max_cm": 4.0,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 3.89,
+   "acc_poot": 277.4,
+   "acc_waar": [
+    "middenvoet_R",
+    13.92
+   ],
+   "hoek": {
+    "knie": [
+     -97,
+     -1
+    ],
+    "elleboog": [
+     -1,
+     89
+    ],
+    "sprong": [
+     -28,
+     63
+    ],
+    "pols": [
+     -122,
+     5
+    ],
+    "heup": [
+     -28,
+     49
+    ],
+    "schouder": [
+     -41,
+     20
+    ]
+   },
+   "pas": {
+    "n": 16,
+    "lengte": [
+     2.16,
+     0.115
+    ],
+    "tijd": [
+     2.7,
+     0.049
+    ],
+    "duty": 0.76
+   },
+   "voet_voet_cm": 2.7,
+   "slurf_m_s": 4.84
+  },
+  "17b_bergop_15": {
+   "ms": 11.02,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 0.996,
+   "zak_max_cm": 0.7,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 3.23,
+   "acc_poot": 183.0,
+   "acc_waar": [
+    "middenhand_L",
+    12.5
+   ],
+   "hoek": {
+    "knie": [
+     -71,
+     -1
+    ],
+    "elleboog": [
+     1,
+     81
+    ],
+    "sprong": [
+     -44,
+     58
+    ],
+    "pols": [
+     -86,
+     23
+    ],
+    "heup": [
+     -34,
+     26
+    ],
+    "schouder": [
+     -37,
+     16
+    ]
+   },
+   "pas": {
+    "n": 20,
+    "lengte": [
+     1.49,
+     0.346
+    ],
+    "tijd": [
+     2.14,
+     0.078
+    ],
+    "duty": 0.77
+   },
+   "voet_voet_cm": 19.4,
+   "slurf_m_s": 2.14
+  },
+  "19_oneffen": {
+   "ms": 9.1,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 1.008,
+   "zak_max_cm": 7.8,
+   "zwaai_onder_mm": 0.5,
+   "acc_lijf": 2.9,
+   "acc_poot": 218.5,
+   "acc_waar": [
+    "middenvoet_L",
+    13.9
+   ],
+   "hoek": {
+    "knie": [
+     -64,
+     1
+    ],
+    "elleboog": [
+     -4,
+     67
+    ],
+    "sprong": [
+     -37,
+     35
+    ],
+    "pols": [
+     -89,
+     11
+    ],
+    "heup": [
+     -28,
+     36
+    ],
+    "schouder": [
+     -31,
+     16
+    ]
+   },
+   "pas": {
+    "n": 18,
+    "lengte": [
+     2.27,
+     0.089
+    ],
+    "tijd": [
+     2.49,
+     0.039
+    ],
+    "duty": 0.75
+   },
+   "voet_voet_cm": 3.1,
+   "slurf_m_s": 1.32
+  },
+  "22_sneeuw": {
+   "ms": 8.72,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 0.992,
+   "zak_max_cm": 1.4,
+   "zwaai_onder_mm": -0.0,
+   "acc_lijf": 3.01,
+   "acc_poot": 175.2,
+   "acc_waar": [
+    "onderbeen_L",
+    1.12
+   ],
+   "hoek": {
+    "knie": [
+     -30,
+     -1
+    ],
+    "elleboog": [
+     -1,
+     39
+    ],
+    "sprong": [
+     -35,
+     11
+    ],
+    "pols": [
+     -68,
+     4
+    ],
+    "heup": [
+     -24,
+     26
+    ],
+    "schouder": [
+     -20,
+     17
+    ]
+   },
+   "pas": {
+    "n": 14,
+    "lengte": [
+     2.45,
+     0.024
+    ],
+    "tijd": [
+     2.23,
+     0.009
+    ],
+    "duty": 0.72
+   },
+   "voet_voet_cm": 3.3,
+   "slurf_m_s": 1.41
+  },
+  "21_heuvels": {
+   "ms": 9.09,
+   "schuif_mm": 0.0,
+   "los_max": 2,
+   "rek_max": 1.016,
+   "zak_max_cm": 18.0,
+   "zwaai_onder_mm": 0.3,
+   "acc_lijf": 4.45,
+   "acc_poot": 209.0,
+   "acc_waar": [
+    "onderarm_R",
+    11.28
+   ],
+   "hoek": {
+    "knie": [
+     -81,
+     3
+    ],
+    "elleboog": [
+     -6,
+     81
+    ],
+    "sprong": [
+     -41,
+     52
+    ],
+    "pols": [
+     -96,
+     19
+    ],
+    "heup": [
+     -33,
+     47
+    ],
+    "schouder": [
+     -45,
+     20
+    ]
+   },
+   "pas": {
+    "n": 23,
+    "lengte": [
+     1.86,
+     0.269
+    ],
+    "tijd": [
+     2.08,
+     0.156
+    ],
+    "duty": 0.75
+   },
+   "voet_voet_cm": 19.4,
+   "slurf_m_s": 2.39
+  }
+ },
+ "huid": {
+  "01_stilstand": {
+   "diepst": {
+    "mm": -0.3,
+    "t": 8.0,
+    "voet": 0,
+    "rol_graden": 0.0
+   },
+   "diep_mm": {
+    "p50": -0.4,
+    "p99": -0.3,
+    "max": -0.3
+   },
+   "zweef_mm": {
+    "p50": 0.1,
+    "p99": 0.3,
+    "max": 0.3
+   },
+   "schuif_huid_mm": {
+    "p99": 0.0,
+    "max": 0.0
+   },
+   "volume": [
+    0.992,
+    0.992
+   ],
+   "rek": [
+    0.85,
+    1.1
+   ]
+  },
+  "06_normaal": {
+   "diepst": {
+    "mm": 8.6,
+    "t": 2.23,
+    "voet": 0,
+    "rol_graden": 22.7
+   },
+   "diep_mm": {
+    "p50": -0.8,
+    "p99": 7.8,
+    "max": 8.6
+   },
+   "zweef_mm": {
+    "p50": 0.4,
+    "p99": 10.9,
+    "max": 10.9
+   },
+   "schuif_huid_mm": {
+    "p99": 2.6,
+    "max": 2.6
+   },
+   "volume": [
+    0.945,
+    1.016
+   ],
+   "rek": [
+    0.2,
+    1.91
+   ]
+  },
+  "11_snel_stoppen": {
+   "diepst": {
+    "mm": 8.3,
+    "t": 0.03,
+    "voet": 2,
+    "rol_graden": 23.7
+   },
+   "diep_mm": {
+    "p50": -0.4,
+    "p99": 7.3,
+    "max": 8.3
+   },
+   "zweef_mm": {
+    "p50": -0.0,
+    "p99": 10.9,
+    "max": 12.7
+   },
+   "schuif_huid_mm": {
+    "p99": 11.3,
+    "max": 11.3
+   },
+   "volume": [
+    0.915,
+    1.006
+   ],
+   "rek": [
+    0.2,
+    2.33
+   ]
+  },
+  "16_opzij": {
+   "diepst": {
+    "mm": 0.8,
+    "t": 12.0,
+    "voet": 0,
+    "rol_graden": -0.0
+   },
+   "diep_mm": {
+    "p50": -0.3,
+    "p99": 0.7,
+    "max": 0.8
+   },
+   "zweef_mm": {
+    "p50": -0.1,
+    "p99": 0.4,
+    "max": 3.3
+   },
+   "schuif_huid_mm": {
+    "p99": 12.0,
+    "max": 12.9
+   },
+   "volume": [
+    0.952,
+    1.02
+   ],
+   "rek": [
+    0.45,
+    1.51
+   ]
+  },
+  "19b_stenen": {
+   "diepst": {
+    "mm": 29.1,
+    "t": 8.97,
+    "voet": 2,
+    "rol_graden": -0.0
+   },
+   "diep_mm": {
+    "p50": -0.5,
+    "p99": 28.8,
+    "max": 29.1
+   },
+   "zweef_mm": {
+    "p50": 0.1,
+    "p99": 33.4,
+    "max": 62.7
+   },
+   "schuif_huid_mm": {
+    "p99": 8.6,
+    "max": 10.9
+   },
+   "volume": [
+    0.933,
+    1.027
+   ],
+   "rek": [
+    0.2,
+    2.0
+   ]
+  },
+  "02_gewicht": {
+   "diepst": {
+    "mm": 0.9,
+    "t": 6.33,
+    "voet": 0,
+    "rol_graden": 0.0
+   },
+   "diep_mm": {
+    "p50": -0.4,
+    "p99": 0.7,
+    "max": 0.9
+   },
+   "zweef_mm": {
+    "p50": 0.1,
+    "p99": 0.3,
+    "max": 0.3
+   },
+   "schuif_huid_mm": {
+    "p99": 11.8,
+    "max": 11.8
+   },
+   "volume": [
+    0.989,
+    0.999
+   ],
+   "rek": [
+    0.74,
+    1.16
+   ]
+  },
+  "07_stevig": {
+   "diepst": {
+    "mm": 8.2,
+    "t": 6.47,
+    "voet": 0,
+    "rol_graden": 20.5
+   },
+   "diep_mm": {
+    "p50": -2.5,
+    "p99": 7.9,
+    "max": 8.2
+   },
+   "zweef_mm": {
+    "p50": 1.8,
+    "p99": 10.9,
+    "max": 12.8
+   },
+   "schuif_huid_mm": {
+    "p99": 0.9,
+    "max": 1.0
+   },
+   "volume": [
+    0.932,
+    1.008
+   ],
+   "rek": [
+    0.2,
+    2.19
+   ]
+  },
+  "12_afbuigen": {
+   "diepst": {
+    "mm": 8.8,
+    "t": 9.2,
+    "voet": 0,
+    "rol_graden": 24.1
+   },
+   "diep_mm": {
+    "p50": -0.4,
+    "p99": 7.9,
+    "max": 8.8
+   },
+   "zweef_mm": {
+    "p50": -0.1,
+    "p99": 10.8,
+    "max": 10.9
+   },
+   "schuif_huid_mm": {
+    "p99": 3.6,
+    "max": 3.6
+   },
+   "volume": [
+    0.944,
+    1.016
+   ],
+   "rek": [
+    0.2,
+    1.93
+   ]
+  },
+  "17_bergop": {
+   "diepst": {
+    "mm": 8.5,
+    "t": 6.87,
+    "voet": 0,
+    "rol_graden": 19.1
+   },
+   "diep_mm": {
+    "p50": -0.6,
+    "p99": 7.2,
+    "max": 8.5
+   },
+   "zweef_mm": {
+    "p50": 0.2,
+    "p99": 11.3,
+    "max": 13.2
+   },
+   "schuif_huid_mm": {
+    "p99": 5.7,
+    "max": 7.2
+   },
+   "volume": [
+    0.924,
+    1.016
+   ],
+   "rek": [
+    0.16,
+    2.01
+   ]
+  },
+  "20_boomstam": {
+   "diepst": {
+    "mm": 8.6,
+    "t": 11.53,
+    "voet": 0,
+    "rol_graden": 23.6
+   },
+   "diep_mm": {
+    "p50": -0.5,
+    "p99": 7.5,
+    "max": 8.6
+   },
+   "zweef_mm": {
+    "p50": 0.1,
+    "p99": 16.5,
+    "max": 51.6
+   },
+   "schuif_huid_mm": {
+    "p99": 6.7,
+    "max": 7.1
+   },
+   "volume": [
+    0.919,
+    1.034
+   ],
+   "rek": [
+    0.16,
+    2.41
+   ]
+  },
+  "03_beginnen": {
+   "diepst": {
+    "mm": 8.9,
+    "t": 2.77,
+    "voet": 1,
+    "rol_graden": 24.0
+   },
+   "diep_mm": {
+    "p50": -0.4,
+    "p99": 7.9,
+    "max": 8.9
+   },
+   "zweef_mm": {
+    "p50": 0.1,
+    "p99": 10.9,
+    "max": 13.2
+   },
+   "schuif_huid_mm": {
+    "p99": 7.9,
+    "max": 7.9
+   },
+   "volume": [
+    0.942,
+    1.015
+   ],
+   "rek": [
+    0.22,
+    2.05
+   ]
+  },
+  "08_snel": {
+   "diepst": {
+    "mm": 8.4,
+    "t": 4.87,
+    "voet": 0,
+    "rol_graden": 21.5
+   },
+   "diep_mm": {
+    "p50": -3.5,
+    "p99": 7.7,
+    "max": 8.4
+   },
+   "zweef_mm": {
+    "p50": 2.4,
+    "p99": 11.3,
+    "max": 13.4
+   },
+   "schuif_huid_mm": {
+    "p99": 0.9,
+    "max": 1.2
+   },
+   "volume": [
+    0.92,
+    1.003
+   ],
+   "rek": [
+    0.2,
+    2.37
+   ]
+  },
+  "13_bochten": {
+   "diepst": {
+    "mm": 8.5,
+    "t": 3.5,
+    "voet": 0,
+    "rol_graden": 21.7
+   },
+   "diep_mm": {
+    "p50": -0.3,
+    "p99": 7.7,
+    "max": 8.5
+   },
+   "zweef_mm": {
+    "p50": -0.2,
+    "p99": 10.3,
+    "max": 10.9
+   },
+   "schuif_huid_mm": {
+    "p99": 6.4,
+    "max": 6.7
+   },
+   "volume": [
+    0.949,
+    1.018
+   ],
+   "rek": [
+    0.21,
+    1.87
+   ]
+  },
+  "17b_bergop_15": {
+   "diepst": {
+    "mm": 8.6,
+    "t": 2.43,
+    "voet": 0,
+    "rol_graden": 22.4
+   },
+   "diep_mm": {
+    "p50": -0.4,
+    "p99": 7.5,
+    "max": 8.6
+   },
+   "zweef_mm": {
+    "p50": 0.0,
+    "p99": 10.7,
+    "max": 13.3
+   },
+   "schuif_huid_mm": {
+    "p99": 8.0,
+    "max": 18.4
+   },
+   "volume": [
+    0.921,
+    1.016
+   ],
+   "rek": [
+    0.11,
+    2.05
+   ]
+  },
+  "21_heuvels": {
+   "diepst": {
+    "mm": 8.4,
+    "t": 2.43,
+    "voet": 0,
+    "rol_graden": 21.5
+   },
+   "diep_mm": {
+    "p50": -1.5,
+    "p99": 6.9,
+    "max": 8.4
+   },
+   "zweef_mm": {
+    "p50": 1.1,
+    "p99": 12.3,
+    "max": 16.5
+   },
+   "schuif_huid_mm": {
+    "p99": 5.6,
+    "max": 15.5
+   },
+   "volume": [
+    0.892,
+    1.015
+   ],
+   "rek": [
+    0.14,
+    2.19
+   ]
+  },
+  "04_zeer_langzaam": {
+   "diepst": {
+    "mm": 7.2,
+    "t": 9.73,
+    "voet": 0,
+    "rol_graden": 14.5
+   },
+   "diep_mm": {
+    "p50": -0.3,
+    "p99": 6.1,
+    "max": 7.2
+   },
+   "zweef_mm": {
+    "p50": -0.2,
+    "p99": 4.6,
+    "max": 4.8
+   },
+   "schuif_huid_mm": {
+    "p99": 8.3,
+    "max": 9.1
+   },
+   "volume": [
+    0.962,
+    1.008
+   ],
+   "rek": [
+    0.23,
+    1.77
+   ]
+  },
+  "09_versnellen": {
+   "diepst": {
+    "mm": 8.3,
+    "t": 3.13,
+    "voet": 0,
+    "rol_graden": 20.8
+   },
+   "diep_mm": {
+    "p50": -0.9,
+    "p99": 7.6,
+    "max": 8.3
+   },
+   "zweef_mm": {
+    "p50": 0.5,
+    "p99": 11.8,
+    "max": 13.8
+   },
+   "schuif_huid_mm": {
+    "p99": 6.9,
+    "max": 6.9
+   },
+   "volume": [
+    0.919,
+    1.012
+   ],
+   "rek": [
+    0.21,
+    2.39
+   ]
+  },
+  "14_op_de_plaats": {
+   "diepst": {
+    "mm": 0.7,
+    "t": 13.93,
+    "voet": 2,
+    "rol_graden": 0.0
+   },
+   "diep_mm": {
+    "p50": -0.3,
+    "p99": 0.7,
+    "max": 0.7
+   },
+   "zweef_mm": {
+    "p50": -0.1,
+    "p99": 0.4,
+    "max": 2.6
+   },
+   "schuif_huid_mm": {
+    "p99": 11.6,
+    "max": 11.9
+   },
+   "volume": [
+    0.971,
+    0.993
+   ],
+   "rek": [
+    0.54,
+    1.38
+   ]
+  },
+  "18_bergaf": {
+   "diepst": {
+    "mm": 8.4,
+    "t": 8.23,
+    "voet": 0,
+    "rol_graden": 24.0
+   },
+   "diep_mm": {
+    "p50": -0.5,
+    "p99": 7.6,
+    "max": 8.4
+   },
+   "zweef_mm": {
+    "p50": 0.1,
+    "p99": 11.4,
+    "max": 14.5
+   },
+   "schuif_huid_mm": {
+    "p99": 6.0,
+    "max": 6.4
+   },
+   "volume": [
+    0.927,
+    1.018
+   ],
+   "rek": [
+    0.19,
+    1.95
+   ]
+  },
+  "22_sneeuw": {
+   "diepst": {
+    "mm": 8.8,
+    "t": 4.9,
+    "voet": 0,
+    "rol_graden": 23.6
+   },
+   "diep_mm": {
+    "p50": -0.6,
+    "p99": 7.8,
+    "max": 8.8
+   },
+   "zweef_mm": {
+    "p50": 0.1,
+    "p99": 10.9,
+    "max": 12.0
+   },
+   "schuif_huid_mm": {
+    "p99": 3.3,
+    "max": 3.3
+   },
+   "volume": [
+    0.948,
+    1.019
+   ],
+   "rek": [
+    0.21,
+    1.89
+   ]
+  },
+  "05_ontspannen": {
+   "diepst": {
+    "mm": 8.5,
+    "t": 7.6,
+    "voet": 0,
+    "rol_graden": 22.0
+   },
+   "diep_mm": {
+    "p50": -0.5,
+    "p99": 7.4,
+    "max": 8.5
+   },
+   "zweef_mm": {
+    "p50": 0.1,
+    "p99": 10.9,
+    "max": 10.9
+   },
+   "schuif_huid_mm": {
+    "p99": 3.8,
+    "max": 3.9
+   },
+   "volume": [
+    0.949,
+    1.016
+   ],
+   "rek": [
+    0.22,
+    1.88
+   ]
+  },
+  "10_afremmen": {
+   "diepst": {
+    "mm": 8.3,
+    "t": 2.4,
+    "voet": 2,
+    "rol_graden": 24.0
+   },
+   "diep_mm": {
+    "p50": -0.4,
+    "p99": 7.1,
+    "max": 8.3
+   },
+   "zweef_mm": {
+    "p50": -0.0,
+    "p99": 10.9,
+    "max": 15.0
+   },
+   "schuif_huid_mm": {
+    "p99": 9.3,
+    "max": 9.6
+   },
+   "volume": [
+    0.926,
+    1.013
+   ],
+   "rek": [
+    0.2,
+    2.19
+   ]
+  },
+  "15_achteruit": {
+   "diepst": {
+    "mm": 9.4,
+    "t": 6.53,
+    "voet": 0,
+    "rol_graden": 24.0
+   },
+   "diep_mm": {
+    "p50": -0.3,
+    "p99": 7.8,
+    "max": 9.4
+   },
+   "zweef_mm": {
+    "p50": -0.1,
+    "p99": 2.4,
+    "max": 3.4
+   },
+   "schuif_huid_mm": {
+    "p99": 8.5,
+    "max": 9.0
+   },
+   "volume": [
+    0.944,
+    1.025
+   ],
+   "rek": [
+    0.34,
+    1.79
+   ]
+  },
+  "19_oneffen": {
+   "diepst": {
+    "mm": 8.2,
+    "t": 10.47,
+    "voet": 0,
+    "rol_graden": 23.0
+   },
+   "diep_mm": {
+    "p50": -5.1,
+    "p99": 4.4,
+    "max": 8.2
+   },
+   "zweef_mm": {
+    "p50": 3.4,
+    "p99": 22.7,
+    "max": 26.1
+   },
+   "schuif_huid_mm": {
+    "p99": 4.9,
+    "max": 5.1
+   },
+   "volume": [
+    0.929,
+    1.019
+   ],
+   "rek": [
+    0.21,
+    2.05
+   ]
+  }
+ },
+ "zonder_terreinkennis": {
+  "17b_bergop_15": {
+   "zonder_diep": 475,
+   "zonder_zweef": 591,
+   "met_diep": 0.2
+  },
+  "19_oneffen": {
+   "zonder_diep": 109,
+   "zonder_zweef": 120,
+   "met_diep": 0.6
+  },
+  "19b_stenen": {
+   "zonder_diep": 130,
+   "zonder_zweef": 0,
+   "met_diep": 2.4
+  },
+  "20_boomstam": {
+   "zonder_diep": 0,
+   "zonder_zweef": 0,
+   "met_diep": 0.0
+  }
+ }
+}

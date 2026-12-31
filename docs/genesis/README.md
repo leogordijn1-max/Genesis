@@ -103,6 +103,31 @@ Voor een keten die zelf zijn vorm houdt, iets bereikt, ergens op ligt of iets va
 
 Alleen een staart die naslingert heeft dit niet nodig. De kern zelf is getoetst met een losse keten (`toets.py slurf`), maar nog niet op een ander dier.
 
+## Lopen
+
+Voor een dier op vier poten dat zelf over een wereld loopt. Zie [fase 8B](../fase8b/README.md).
+
+| Laag | Bestand | Weet van het dier |
+|---|---|---|
+| Rekenkern: klok, voetplaatsing, romp, poten, naveren | `rig/gang_kern.py` | niets; krijgt maten, gewrichten en tempo |
+| Rijgedrag: optrekken, remmen, draaien | `rig/gang_regie.py` | leest grenzen uit het profiel |
+| Gegevens uit de rig | `rig/gang_gegevens.py` | leest botten en `GANG`, `SPIEREN`, `VEREN` |
+| Spiervormen | `rig/spieren.py` | leest `SPIEREN` |
+| Terrein als formule en als net | `rig/terrein.py`, `rig/terrein_mesh.py` | niets |
+| Proeven | `rig/profielen/proeven_gang.py` | snelheden en startplekken |
+| Unreal: rig, level, spel, meting | `unreal/loop_rig.py`, `loop_lab.py`, `loop_spel.py`, `loop_speel.py`, `loop_meet.py` | camera's en testtraject |
+| Traagheid van de vacht | `unreal/loop_vacht.py` | stijfheid en demping |
+
+1. Zoek metingen van het dier of een levende verwant. Schrijf een profiel zoals `rig/profielen/mammoet_gang.py` en zet bij elk getal of het gemeten, omgerekend of verzonnen is.
+2. `gang_gegevens.py`, dan `gang_reeks.py`: alle proeven in een halve minuut, zonder Blender. Regel hier af.
+3. `gang_huid.py meet` op de echte huid. Geloof stap 2 pas als deze stap het bevestigt.
+4. `unreal.py script unreal/loop_rig.py`, dan `loop_lab.py`. Niet tegelijk: het level laadt de rig.
+5. `looplab.py gelijk` vergelijkt met Python, `film` neemt op, `meet` meet, `speel` start.
+
+**Per dier opnieuw onderzoeken:** volgorde en tempo van de voeten, of er een zweeffase is, gewrichtsbereik, hoe de voet landt en afrolt, gewicht voor en achter, wat naslingert.
+
+**Verwachting, niet getest:** olifant en neushoorn liggen dichtbij, omdat ze zwaar zijn en vlak neerkomen. Nijlpaard en beer vragen een andere voet. Wolf en katachtigen lopen op hun tenen en draven of galopperen; de kern kent alleen een stap waarbij er altijd een voet staat. Tweevoeters passen niet: de kern gaat uit van vier poten.
+
 Een verbeterde versie krijgt een eigen naam, zoals `MammoetV2`. Zo blijft de goedgekeurde versie heel en kun je beide in hetzelfde level vergelijken. De scripts die een spel starten zijn beveiligd met `gpuwacht.py`.
 
 Alles wat bij een dier hoort staat in het profiel. Een nieuw dier krijgt een nieuw profiel, geen nieuwe scripts.
