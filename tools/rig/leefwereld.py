@@ -5,6 +5,7 @@ Geen definitieve omgeving: een speelplaats om gedrag, route en contact te testen
 import math
 from terrein import Vlak, Steen, Stam, glad, rond, met
 RAND = 42.          # tot hier komt het dier
+VELD = (-62, 62, -62, 62)          # x en y van het getekende veld
 
 
 class Wereld(Vlak):

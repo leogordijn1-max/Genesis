@@ -3,12 +3,13 @@
 `Dier` is de brug tussen het rijgedrag (tools/rig/gang_regie.py) en de Control Rig: elk beeld gaan plek, koers, snelheid en tijdstap samen naar de actor en de rig. Voor elk viervoeterprofiel bruikbaar.
 Soorten: speel (loop_speel.py), film (vaste tijdstap, beelden wegschrijven), gelijk (standen wegschrijven om met Python te vergelijken), meet (loop_meet.py).
 """
-import json, math, re, sys
+import importlib, json, math, re, sys
 from pathlib import Path
 import unreal
 H = Path(__file__).resolve().parent; sys.path[:0] = [str(H), str(H.parent / "rig"), str(H.parent / "rig/profielen")]
-import slurf_spel as S, gang_regie as GR, terrein as T, mammoet_gang as PG, proeven_gang as PM
+import slurf_spel as S, gang_regie as GR, proeven_gang as PM
 from slurf_spel import B, O, UIT, RG, SKC, vs, rij, fs, wereld
+T = importlib.import_module(O.get("terrein", "terrein")); PG = importlib.import_module(O.get("gang", "mammoet_gang")); WM = O.get("wereldmap", "/Game/Genesis/LoopWereld"); SX0, SX1 = getattr(T.Wereld, "SNEEUW_X", (-30., 24.))
 V = unreal.Vector; ZN = unreal.DrawDebugTrace.NONE; VIS = unreal.TraceTypeQuery.TRACE_TYPE_QUERY1; SLURF = dict(krul=6., tonus=.55, traag=.6, zwaar=1., wrijving=.6)
 CAM = dict(zij=((0, -9.5, 1.5), (0, 0, 1.45), 42), voor=((-9.5, -1.2, 1.7), (0, 0, 1.5), 45), achter=((9.5, -1.2, 1.7), (0, 0, 1.45), 45), schuin=((-7.2, -7.4, 2.0), (-.3, 0, 1.45), 40), schuinachter=((7.0, -6.6, 2.2), (0, 0, 1.4), 40), laag=((-.2, -5.2, .7), (0, 0, .75), 38), voet=((-2.0, -3.4, .45), (-.85, -.4, .3), 42), hiel=((2.6, -3.0, .5), (1.2, -.3, .35), 42), ver=((-9.5, -12., 4.2), (0, 0, 1.2), 40), kop=((-6.0, -3.6, 2.3), (-2.0, 0, 1.9), 42), schouder=((-1.6, -5.0, 2.0), (-.55, 0, 1.75), 45))
 
@@ -48,7 +49,7 @@ class Dier:
         s.z = g(k.x, k.y); s.zet(dt); s.sneeuw()
     def sneeuw(s):
         """Hoger optillen in de sneeuw, en een afdruk waar een voet neerkomt."""
-        y0, y1 = T.Wereld.SNEEUW; nu = y0 - 1 < s.k.y < y1 + 1 and -31 < s.k.x < 25
+        y0, y1 = T.Wereld.SNEEUW; nu = y0 - 1 < s.k.y < y1 + 1 and SX0 - 1 < s.k.x < SX1 + 1
         if nu != s.in_sneeuw: s.in_sneeuw = nu; m = s.l.getal("gMaat"); f = PG.GANG; m[10], m[11] = (f["hoog_v"] + T.Wereld.DIEP * .8, f["hoog_a"] + T.Wereld.DIEP * .75) if nu else (f["hoog_v"], f["hoog_a"]); s.l.r.set_variable_from_string("gMaat", rij(fs, m))
         if not nu: return
         los = [int(v) for v in s.l.getal("gLos")]; P = s.l.rijen("gVP", 3) if los != s.los else None
@@ -58,12 +59,19 @@ class Dier:
 
 
 def spoor(x, y):
-    y0, y1 = T.Wereld.SNEEUW; u, v = (x + 30.) / 54., (-y + y1 + .6) / (y1 - y0 + 1.2)
+    y0, y1 = T.Wereld.SNEEUW; u, v = (x - SX0) / (SX1 - SX0), (-y + y1 + .6) / (y1 - y0 + 1.2)
     if not (0 < u < 1 and 0 < v < 1): return
-    rt = unreal.load_object(None, "/Game/Genesis/LoopWereld/RT_spoor.RT_spoor"); R = unreal.RenderingLibrary; c, m, x_ = R.begin_draw_canvas_to_render_target(B.wereld(), rt); p = unreal.Vector2D(u * m.x, v * m.y); px = m.x / 54.
+    rt = unreal.load_object(None, WM + "/RT_spoor.RT_spoor"); R = unreal.RenderingLibrary; c, m, x_ = R.begin_draw_canvas_to_render_target(B.wereld(), rt); p = unreal.Vector2D(u * m.x, v * m.y); px = m.x / (SX1 - SX0)
     if c is None: return          # zonder videokaart (gelijk) is er niets om op te tekenen
     for r, d, w in ((.40, 0., .25), (.37, 0., .7), (.34, 0., 1.), (.315, .25, .9), (.295, .6, .5), (.275, .85, .1), (.25, 1., 0.)): c.draw_polygon(None, p, unreal.Vector2D(r * px, r * px), 32, unreal.LinearColor(d, w, 0, 1))
     R.end_draw_canvas_to_render_target(B.wereld(), x_)
+
+
+def maat(d, variant):
+    """Andere gangvariant op hetzelfde dier (mammoet_leeft.VARIANTEN), voor vergelijkingen."""
+    global PG
+    if variant is None: return
+    import mammoet_gang as A8, gang_kern as K; basis = importlib.import_module(O["gang"]); PG = type("P", (), {**{k: getattr(basis, k) for k in dir(basis) if k.isupper()}, "GANG": {**A8.GANG, **basis.VARIANTEN[variant]}, **(dict(WACHT=0., SAMEN=0.) if variant == "A" else {})}); d.l.r.set_variable_from_string("gMaat", rij(fs, [float(PG.GANG[k]) for k in K.MAAT]))
 
 
 class Proef:
@@ -98,7 +106,7 @@ def haarveer(g, **w):
 
 def klaar(pc, vacht):
     """Zet het level klaar: kijker stil, licht, vacht. Geeft het dier terug. De grondstof wordt hier gezet omdat de kijkregels bij de start hun eigen grijze grond terugzetten."""
-    global VACHT; D = B.met("dier"); w = pc.get_controlled_pawn(); w and (w.set_actor_tick_enabled(False), w.disable_input(pc)); B.stil(pc); [B.cmd(q) for q in O["opdrachten"]]; m = B.MID; g = B.met("grond").static_mesh_component; g.set_material(0, unreal.load_asset("/Game/Genesis/LoopWereld/M_grond")); m["grond"] = g.create_dynamic_material_instance(0); B.licht("dag"); VACHT = D.get_component_by_class(unreal.GroomComponent); vacht and B.haar(VACHT, vacht); VACHT.set_visibility(bool(vacht)); haarveer(VACHT, aan=vacht == "400000"); c = D.get_component_by_class(SKC); c.set_forced_lod(1); B.met("meetcamera").camera_component.set_editor_property("constrain_aspect_ratio", False); pc.set_view_target_with_blend(B.met("meetcamera"), 0.); unreal.RenderingLibrary.clear_render_target2d(B.wereld(), unreal.load_object(None, "/Game/Genesis/LoopWereld/RT_spoor.RT_spoor"), unreal.LinearColor(0, 0, 0, 1)); return D
+    global VACHT; D = B.met("dier"); w = pc.get_controlled_pawn(); w and (w.set_actor_tick_enabled(False), w.disable_input(pc)); B.stil(pc); [B.cmd(q) for q in O["opdrachten"]]; m = B.MID; g = B.met("grond").static_mesh_component; g.set_material(0, unreal.load_asset(WM + "/M_grond")); m["grond"] = g.create_dynamic_material_instance(0); B.licht("dag"); VACHT = D.get_component_by_class(unreal.GroomComponent); vacht and B.haar(VACHT, vacht); VACHT.set_visibility(bool(vacht)); haarveer(VACHT, aan=vacht == "400000"); c = D.get_component_by_class(SKC); c.set_forced_lod(1); B.met("meetcamera").camera_component.set_editor_property("constrain_aspect_ratio", False); pc.set_view_target_with_blend(B.met("meetcamera"), 0.); unreal.RenderingLibrary.clear_render_target2d(B.wereld(), unreal.load_object(None, WM + "/RT_spoor.RT_spoor"), unreal.LinearColor(0, 0, 0, 1)); return D
 
 
 def reeks():
@@ -112,7 +120,7 @@ def reeks():
         if Z["a"].get_component_by_class(SKC) != d.l.c: raise RuntimeError("Het dier is tijdens het spel opnieuw opgebouwd; de code bestuurt een oud onderdeel")
         if Z["p"] is None:
             if Z["n"] >= len(L): (UIT / f"{O['soort']}.json").write_text(json.dumps(Z["uit"] if O["soort"] == "gelijk" else Z["log"])); B.cmd("quit"); return False
-            q = L[Z["n"]]; Z["p"] = Proef(d, q["proef"], dt); Z["rec"] = []; Z["v"] = Volg(d); "vacht" in q and VACHT.set_visibility(q["vacht"]); haarveer(VACHT, **q.get("haar", {})); [x.set_actor_hidden_in_game(not q.get("palen", 0)) for x in B.GS.get_all_actors_with_tag(B.wereld(), "paal")]; return True
+            q = L[Z["n"]]; maat(d, q.get("variant")); Z["p"] = Proef(d, q["proef"], dt); Z["rec"] = []; Z["v"] = Volg(d); "vacht" in q and VACHT.set_visibility(q["vacht"]); haarveer(VACHT, **q.get("haar", {})); [x.set_actor_hidden_in_game(not q.get("palen", 0)) for x in B.GS.get_all_actors_with_tag(B.wereld(), "paal")]; return True
         p, q = Z["p"], L[Z["n"]]; f0 = p.f
         if O["soort"] == "gelijk" and f0 > 1: Z["rec"].append(dict(t=(f0 - 1) * dt, VP=d.l.rijen("gVP", 3), RP=d.l.rijen("gRP", 3)[0], P=d.l.rijen("P", 3)[-1], K=d.l.rijen("gRP", 3)[8], los=d.l.getal("gLos")))
         verder = p.stap(); film = O["soort"] == "film"
@@ -124,5 +132,5 @@ def reeks():
     S.bewaak(tik)
 
 
-if __name__ == "loop_spel": reeks() if O["soort"] in ("film", "gelijk") else __import__("loop_" + O["soort"])
+if __name__ == "loop_spel": __import__("leef_spel").film() if O["soort"] == "film" and O.get("soort_film") == "leef" else reeks() if O["soort"] in ("film", "gelijk") else __import__(O["soort"] if O["soort"].startswith("leef") else "loop_" + O["soort"])
 else: import loop_spel

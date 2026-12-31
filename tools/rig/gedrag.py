@@ -16,7 +16,7 @@ NAMEN = {"staan": "rustig stilstaan", "kijken": "omgeving bekijken", "wandelen":
 class Brein:
     def __init__(s, geest, W, kaart, zaad=0, eigen=None):
         s.g, s.W, s.k = geest, W, kaart; s.r = random.Random(zaad * 13 + 1); s.e = dict(tempo=1., nieuws=1., schrik=1., eetlust=1.) | (eigen or {}); r = s.r
-        s.nood = dict(honger=r.uniform(.3, .6), dorst=r.uniform(0, .3), rust=r.uniform(0, .3), nieuws=r.uniform(.3, .7), energie=0.); s.t = 0.; s.alert = 0.; s.gedrag, s.sinds, s.stapnaam = "staan", 0., "staan"; s.gedaan = {}; s.gezien = {}; s.mislukt = {}; s.voer = {}; s.log = []; s.wens = dict(v=0., draai=0., zij=0., nood=False); s.blik = None; s.kauwt = 0.; s.moe = 0.; s.slurf = None; s.doel = None; s.weg = []; s.bezig = None; s.kans = 0.; s.punt = None; s.stil_op = (0., 0., 0.); s.prikkel = None; s.gewend = {}; s.vast = 0; s.route_n = 0; s.recent = []; s.opzij = None; s.hervat = None
+        s.nood = dict(honger=r.uniform(.3, .6), dorst=r.uniform(0, .3), rust=r.uniform(0, .3), nieuws=r.uniform(.3, .7), energie=0.); s.t = 0.; s.alert = 0.; s.gedrag, s.sinds, s.stapnaam = "staan", 0., "staan"; s.gedaan = {}; s.gezien = {}; s.mislukt = {}; s.voer = {}; s.log = []; s.wens = dict(v=0., draai=0., zij=0., nood=False); s.blik = None; s.kauwt = 0.; s.moe = 0.; s.slurf = None; s.doel = None; s.weg = []; s.bezig = None; s.kans = 0.; s.punt = None; s.stil_op = (0., 0., 0.); s.prikkel = None; s.gewend = {}; s.vast = 0; s.route_n = 0; s.recent = []; s.opzij = None; s.hervat = None; s.plan = []; s.wie = zaad          # plan: gedragingen die eerst aan de beurt komen (demonstratie, proeven)
         for i, q in enumerate(W.VOER): s.voer[i] = dict(x=q[0], y=q[1], koers=q[2], wat=q[3], op=False)
     # ---- hulpjes
     def meld(s, naam, **k):
@@ -153,7 +153,7 @@ class Brein:
         """Voedsel dat hij kan zien: dichtbij en niet achter zijn rug, of eerder gezien."""
         K = []
         for i, q in s.voer.items():
-            if q["op"] or s.t - s.mislukt.get(("v", i), -999) < 300: continue
+            if q["op"] or q.get("van", s.wie) != s.wie or s.t - s.mislukt.get(("v", i), -999) < 300: continue
             d = math.hypot(q["x"] - s.z["x"], q["y"] - s.z["y"])
             if d < s.g.ZICHT and (abs(s.richting(q["x"], q["y"])) < 2.3 or d < 6 or q.get("gezien")): q["gezien"] = True; K.append((d + 3 * abs(s.richting(q["x"], q["y"])), i))
         return sorted(K)
@@ -164,7 +164,7 @@ class Brein:
         if not K: s.nood["zoek"] = s.t; yield from s._wandelen("zoeken", (10., 24.)); return
         i = K[0][1]; v = s.voer[i]; s.doel = (v["x"], v["y"]); p = s.standplaats(v["x"], v["y"], [v["koers"] + math.pi / 2 + a for a in (0., math.pi, .3, -.3, math.pi + .3, math.pi - .3)])
         if p is None: s.mislukt["v", i] = s.t; s.meld("ontwijken", doel=i, reden="hij past er niet bij"); e = s.t + 3.5; yield from s.sta_stil(); s.kijk(v["x"], v["y"], .1); yield from s.wacht(2.); return
-        s.meld("naar_voer", doel=i); ok = yield from s.loop(p[:2], s.g.SNELHEID["doel"], .55, p[2])
+        v["van"] = s.wie; s.meld("naar_voer", doel=i); ok = yield from s.loop(p[:2], s.g.SNELHEID["doel"], .55, p[2])
         if not ok: s.mislukt["v", i] = s.t; return
         yield from s.draai_naar(p[2], .10); ok = yield from s.schuif(v["x"], v["y"], s.g.REIK); yield from s.sta_stil()
         for poging in range(3):
@@ -220,9 +220,16 @@ class Brein:
         s.hervat = s.gedrag if s.gedrag in ("eten", "onderzoeken", "drinken", "wandelen", "elders") else None; s.prikkel = nu; s.wissel("volgen" if nu[0] == "beweging" else "luisteren")
     def wissel(s, naam):
         if s.bezig: s.bezig.close()
+        [q.pop("van") for q in s.voer.values() if q.get("van") == s.wie]
         s.gedaan[s.gedrag] = s.t; s.gedrag, s.sinds = naam, s.t; s.kauwt = 0.; s.punt = None; s.moe = 0. if naam != "rusten" else s.moe; s.weg = []; opruimen = s.z.get("slurf_bezig") and naam != "eten"; s.stop(); s.blik = None
         if opruimen: s.slurf = ("terug", {})
         s.bezig = getattr(s, "_" + naam)()
+    def wijk(s, dt):
+        """Andere dieren: inhouden als er een vlak voor de kop loopt, en na een paar seconden iets anders gaan doen."""
+        voor = [d for x, y in s.z.get("anderen", ()) if (d := math.hypot(x - s.z["x"], y - s.z["y"])) < 7.5 and abs(s.richting(x, y)) < .75]
+        if voor and s.wens["v"] > 0: s.wens = dict(s.wens, v=s.wens["v"] * klem((min(voor) - 5.4) / 2., 0., 1.)); s.kans += dt
+        else: s.kans = max(s.kans - dt, 0.)
+        if s.kans > 5 and s.gedrag != "volgen": s.kans = 0.; s.plan = ["elders"] if s.r.random() < .5 else ["kijken", "elders"]; s.wissel("herstellen")
     def stap(s, dt, zicht):
         s.t += dt; s.z = zicht; n, N = s.nood, s.g.NOOD; loopt = min(abs(zicht["v"]) / 1.2, 1.5)
         for k in ("honger", "dorst", "nieuws"): n[k] = min(n[k] + dt * N[k], 1.)
@@ -235,8 +242,9 @@ class Brein:
         except StopIteration:
             S = s.scores()
             if s.hervat: S[s.hervat] += .45; s.hervat = None          # weer verder met waar hij mee bezig was
-            s.wissel(max(S, key=S.get)); s.keuze = S
+            s.wissel(s.plan.pop(0) if s.plan else max(S, key=S.get)); s.keuze = S
             try: next(s.bezig)
             except StopIteration: pass
+        s.wijk(dt)
         if s.opzij: s.opzij = s.opzij if s.t < s.opzij[2] else None
         return dict(wens=s.wens, blik=(klem(s.richting(*s.opzij[:2]), -1.2, 1.2), 0.) if s.opzij else s.blik, alert=s.alert, moe=s.moe, kauwt=s.kauwt, slurf=s.slurf, gedrag=NAMEN[s.stapnaam])

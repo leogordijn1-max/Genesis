@@ -14,17 +14,22 @@ BEK_IN = (.52, 0., .26)
 
 
 class Leefdier:
-    def __init__(s, profiel, geest, W, kaart, N, zaad=0, eigen=None, vloer=None, L=None):
+    def __init__(s, profiel, geest, W, kaart, N, zaad=0, eigen=None, vloer=None, L=None, samen=None):
         e = eigen or {}; s.W, s.zaad, s.N, s.L = W, zaad, N, L; s.hoog = vloer or (lambda x, y: kaart.w.hoogte(x, y)); s.brein = gedrag.Brein(geest, W, kaart, zaad, e.get("geest")); s.leven = leven.Leven(profiel, zaad, e.get("leven")); s.doen = slurf_doen.Doen(zaad); s.merk = []; s.regie = None; s.i = None; s.tk = 0.; s.gepakt = 0; s.log = []; s.ding = {i: s.leg(q) for i, q in s.brein.voer.items()}; s.t = 0.; s.verlies = 0
+        if samen: s.brein.voer, s.ding = samen.brein.voer, samen.ding          # hetzelfde voer als een ander dier in deze wereld
     def leg(s, q): c, n, h = math.cos(q["koers"]) * TAK[0] / 2, math.sin(q["koers"]) * TAK[0] / 2, TAK[1]; return dict(a=(q["x"] - c, q["y"] - n, s.hoog(q["x"] - c, q["y"] - n) + h), b=(q["x"] + c, q["y"] + n, s.hoog(q["x"] + c, q["y"] + n) + h), r=h, wat="takje", grijp=True, weg=False)
     @property
     def greep(s): return s.regie is not None and s.regie.d["voer"]["staat"] == "vast"
     def pak(s, i): s.i = i; d = s.ding[i]; s.regie = RG.Regie(dict(sleutels=[], dingen=dict(voer={k: d[k] for k in ("a", "b", "r", "wat", "grijp")})), RG.STANDAARD, s.N); s.regie.vloer = s.hoog; s.regie.L = s.L; s.doen.voer = s.regie.d["voer"]
-    def voor(s, dt, x, y, z, koers, v, prikkels=(), last=0.):
-        s.t += dt; s.plek = (x, y, z, koers); B, D = s.brein, s.doen
+    def voor(s, dt, x, y, z, koers, v, prikkels=(), last=0., hand=None, anderen=()):
+        """hand: iemand anders stuurt (dict met wens en eventueel slurf en blik); adem, ogen, oren en staart blijven leven."""
+        s.t += dt; s.dt = dt; s.plek = (x, y, z, koers); B, D = s.brein, s.doen
         for i, q in B.voer.items():
             if q.pop("terug", None): s.ding[i] = s.leg(q)
-        u = B.stap(dt, dict(x=x, y=y, z=z, koers=koers, v=v, prikkels=prikkels, greep=s.greep, slurf=s.merk, slurf_bezig=D.bezig)); s.merk = []
+        zicht = dict(x=x, y=y, z=z, koers=koers, v=v, prikkels=prikkels, greep=s.greep, slurf=s.merk, slurf_bezig=D.bezig, anderen=anderen)
+        if hand is None: u = B.stap(dt, zicht)
+        else: B.z = zicht; B.bezig = None; B.blik = None; u = dict(dict(blik=None, alert=0., moe=0., kauwt=0., slurf=None, gedrag="handbediening"), **hand)
+        s.merk = []
         if u["slurf"]:
             n, a = u["slurf"]; a = dict(a)
             if "voer" in a: s.pak(a.pop("voer"))
